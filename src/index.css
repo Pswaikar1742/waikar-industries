@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="vice"] {
+  --void: #080A0F;
+  --surface: #131721;
+  --surface-elevated: #1A202E;
+  --grid: #00E5FF;
+  --vice: #FF4FA3;
+  --sunset: #FF9955;
+  --gold: #D4B477;
+  --text: #F4F0F6;
+  --muted: #A7AFBD;
+  --border: #2B3142;
+}
+
+[data-theme="2002"] {
+  --void: #120818;
+  --surface: #1F1029;
+  --surface-elevated: #2D183B;
+  --grid: #2CE6E0;
+  --vice: #FF59C7;
+  --sunset: #FFB347;
+  --gold: #F5D76E;
+  --text: #FFF5FB;
+  --muted: #C6B2D4;
+  --border: #48285C;
+}
+
+[data-theme="lux"] {
+  --void: #0A0608;
+  --surface: #150C10;
+  --surface-elevated: #211218;
+  --grid: #D4B477;
+  --vice: #E11D48;
+  --sunset: #F59E0B;
+  --gold: #EAB308;
+  --text: #FAF5F7;
+  --muted: #B8A3AA;
+  --border: #3B2029;
+}
+
+[data-theme="grid"] {
+  --void: #02060D;
+  --surface: #071220;
+  --surface-elevated: #0D1E33;
+  --grid: #00E5FF;
+  --vice: #38BDF8;
+  --sunset: #FF7A00;
+  --gold: #7DD3FC;
+  --text: #ECFEFF;
+  --muted: #94B8D0;
+  --border: #16324F;
+}
+
+[data-theme="upside-down"] {
+  --void: #09070A;
+  --surface: #141016;
+  --surface-elevated: #1E1721;
+  --grid: #EF4444;
+  --vice: #DC2626;
+  --sunset: #F97316;
+  --gold: #9CA3AF;
+  --text: #F3F4F6;
+  --muted: #9CA3AF;
+  --border: #372329;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--void);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
