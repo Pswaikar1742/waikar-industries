@@ -83,11 +83,25 @@ const CREDITS: CreditItem[] = [
   },
   {
     asset: 'lost-memories-forest.webp',
-    author: 'Geograph contributor',
+    author: 'Mick Garratt (Geograph Britain and Ireland)',
     license: 'CC BY-SA 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sunlight_peeks_through_the_ethereal_mist,_through_the_towering_columns_of_trees_-_geograph.org.uk_-_7706553.jpg',
     modifications: 'Resized (900px) and converted to WebP',
+  },
+  {
+    asset: 'bamc-seminar-1..3.webp',
+    author: 'Prathmesh Waikar (BAMC JNEC)',
+    license: 'Owner Event Photos — Authorized for Publication',
+    sourceUrl: 'https://www.linkedin.com/company/blackbox-ai-mavericks-club-jnec/',
+    modifications: 'Resized (1200px), converted to WebP; audience non-identifiable',
+  },
+  {
+    asset: 'spotify-wrapped-1..2.webp & gta-vi-memorabilia.webp',
+    author: 'Prathmesh Waikar',
+    license: 'Personal Memorabilia — Owner Authorized',
+    sourceUrl: 'https://github.com/Pswaikar1742/waikar-industries',
+    modifications: 'Cropped status bar, share UI, and identifiers; converted to WebP',
   },
 ];
 

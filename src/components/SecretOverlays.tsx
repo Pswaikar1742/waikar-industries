@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { X, Sparkles, ShieldAlert, Save, DoorOpen } from 'lucide-react';
 import { useDiscovery, type SectorId } from '../context/DiscoveryContext';
 
@@ -346,6 +347,16 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               />
             </div>
 
+            <div className="rounded-xl border border-[var(--gold)]/25 bg-[var(--gold)]/[0.04] p-4">
+              <h3 className="font-display text-sm font-semibold text-[var(--gold)] mb-1">
+                40/40 Grand Finale — The Platinum Protocol
+              </h3>
+              <p className="text-xs text-[var(--muted)] leading-relaxed">
+                Discovering all 40 active Easter eggs unlocks The Platinum Protocol: a mission
+                completion sequence, Vice City sunset credits, and the Music Enthusiast archive.
+              </p>
+            </div>
+
             <div className="rounded-xl bg-white/[0.03] p-4">
               <h3 className="font-display text-sm font-semibold text-[var(--gold)] mb-1">
                 Terminal Command Reference
@@ -474,17 +485,23 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
   }
 
   if (activeOverlay === 'briefing') {
+    const lines = [
+      'OPERATION: VICE CITY AFTER DARK',
+      'OPERATOR: PRATHMESH SURESH WAIKAR // THE ARCHITECT',
+      'OBJECTIVE: INSPECT COMPLETED SYSTEMS, OPERATIONS & ACCEPTED PAPERS',
+      'SECONDARY: EXPLORE ATLAS & UNLOCK 40 CULTURAL REFERENCES',
+    ];
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
         role="dialog"
         aria-modal="true"
         aria-label="Optional Mission Briefing"
       >
-        <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#0A0D14] p-6 shadow-2xl">
+        <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--grid)]/40 bg-[#080A0F] p-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="flex items-center gap-2 font-mono-tech text-xs text-[var(--grid)]">
-              <Sparkles className="h-4 w-4" /> OPTIONAL BRIEFING // COD-013
+              <Sparkles className="h-4 w-4" /> TACTICAL BRIEFING // COD-013
             </span>
             <button
               type="button"
@@ -494,17 +511,20 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               Skip Briefing
             </button>
           </div>
-          <div className="mt-4 space-y-2 text-sm text-[var(--text)]/90 leading-relaxed">
-            <p className="font-mono-tech text-xs text-[var(--sunset)]">
-              OPERATION: VICE CITY AFTER DARK
-            </p>
-            <p>Inspect verified engineering builds, operations, and national podiums.</p>
-            <p className="text-xs text-[var(--muted)]">
-              Switch to Explore Mode or open the Terminal (~) anytime to uncover hidden cultural
-              references.
-            </p>
+          <div className="mt-4 space-y-2.5 font-mono-tech text-xs leading-relaxed">
+            {lines.map((line, i) => (
+              <motion.p
+                key={line}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.14, duration: 0.25 }}
+                className={i === 0 ? 'text-[var(--sunset)] font-semibold' : 'text-[var(--text)]/90'}
+              >
+                &gt; {line}
+              </motion.p>
+            ))}
           </div>
-          <div className="mt-5 flex justify-end">
+          <div className="mt-6 flex justify-end">
             <button
               type="button"
               onClick={() => setActiveOverlay('none')}

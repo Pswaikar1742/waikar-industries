@@ -14,7 +14,8 @@ export type OverlayId =
   | 'dossier'
   | 'typewriter'
   | 'raven'
-  | 'lost-memories';
+  | 'lost-memories'
+  | 'platinum';
 
 export interface DiscoveryToast {
   uid: string;
@@ -31,6 +32,7 @@ interface PersistedState {
   visitedSectors: string[];
   readProjects: string[];
   theme: ThemeId;
+  platinumSeen: boolean;
 }
 
 const STORAGE_KEY = 'waikar_discovery_v1';
@@ -41,6 +43,7 @@ const DEFAULT_PERSISTED: PersistedState = {
   visitedSectors: ['00'],
   readProjects: [],
   theme: 'vice',
+  platinumSeen: false,
 };
 
 function loadPersisted(): PersistedState {
@@ -66,6 +69,7 @@ function loadPersisted(): PersistedState {
       theme: ['vice', '2002', 'lux', 'grid', 'upside-down'].includes(parsed.theme)
         ? parsed.theme
         : 'vice',
+      platinumSeen: Boolean(parsed.platinumSeen),
     };
   } catch {
     return DEFAULT_PERSISTED;
@@ -115,6 +119,7 @@ interface DiscoveryContextValue {
   implementedCount: number;
   discoveredCount: number;
   devRoomUnlocked: boolean;
+  platinumUnlocked: boolean;
 }
 
 const DiscoveryContext = createContext<DiscoveryContextValue | null>(null);
@@ -212,14 +217,24 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [pushToast]
   );
 
+  const implementedCount = EASTER_EGGS.filter((e) => e.implemented).length;
+  const discoveredCount = persisted.discoveredIds.length;
   const devRoomUnlocked =
     persisted.discoveredIds.includes('EE-086') || persisted.discoveredIds.length >= 7;
+  const platinumUnlocked = persisted.discoveredIds.length >= implementedCount;
 
   useEffect(() => {
     if (persisted.discoveredIds.length >= 7 && !discoveredRef.current.has('EE-086')) {
       unlockEgg('EE-086');
     }
   }, [persisted.discoveredIds.length, unlockEgg]);
+
+  useEffect(() => {
+    if (persisted.discoveredIds.length >= implementedCount && !persisted.platinumSeen) {
+      setPersisted((prev) => (prev.platinumSeen ? prev : { ...prev, platinumSeen: true }));
+      setActiveOverlay('platinum');
+    }
+  }, [persisted.discoveredIds.length, persisted.platinumSeen, implementedCount]);
 
   const setTheme = useCallback((theme: ThemeId) => {
     setPersisted((prev) => ({ ...prev, theme }));
@@ -475,15 +490,33 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       }
 
+      if (cmd === 'PLATINUM') {
+        if (platinumUnlocked) {
+          setActiveOverlay('platinum');
+          return {
+            ok: true,
+            output: ['[THE PLATINUM PROTOCOL] Launching 40/40 Mission Completion Finale...'],
+          };
+        }
+        return {
+          ok: false,
+          output: [
+            `The Platinum Protocol locked (${persisted.discoveredIds.length}/${implementedCount} discoveries required).`,
+          ],
+        };
+      }
+
       return { ok: false, output: [`Unknown command: "${cmd}". Type HELP for public commands.`] };
     },
     [
       devRoomUnlocked,
+      implementedCount,
       mode,
       persisted.collectedOrbs.length,
       persisted.discoveredIds.length,
       persisted.theme,
       persisted.visitedSectors.length,
+      platinumUnlocked,
       playCue,
       setTheme,
       unlockEgg,
@@ -498,9 +531,6 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setGuidingWind(false);
     setWinterMode(false);
   }, []);
-
-  const implementedCount = EASTER_EGGS.filter((e) => e.implemented).length;
-  const discoveredCount = persisted.discoveredIds.length;
 
   return (
     <DiscoveryContext.Provider
@@ -540,6 +570,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         implementedCount,
         discoveredCount,
         devRoomUnlocked,
+        platinumUnlocked,
       }}
     >
       {children}

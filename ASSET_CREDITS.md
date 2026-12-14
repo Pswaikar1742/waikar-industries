@@ -13,7 +13,7 @@ All raster assets in `public/assets/images/` are locally bundled, optimized WebP
 | `vintage-typewriter.webp` | Florian Klauer (Unsplash) | https://commons.wikimedia.org/wiki/File:Vintage_typewriter_(Unsplash).jpg | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Resized (900px), converted to WebP |
 | `datacenter-racks.webp` | Carl Lender | https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Resized (1400px), converted to WebP |
 | `raven-perched.webp` | Diliff | https://commons.wikimedia.org/wiki/File:Corvus_corax_(Common_Raven),_Yosemite_NP,_CA,_US_-_Diliff.jpg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Resized (900px), converted to WebP |
-| `lost-memories-forest.webp` | Geograph contributor | https://commons.wikimedia.org/wiki/File:Sunlight_peeks_through_the_ethereal_mist,_through_the_towering_columns_of_trees_-_geograph.org.uk_-_7706553.jpg | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Resized (900px), converted to WebP |
+| `lost-memories-forest.webp` | Mick Garratt (Geograph Britain and Ireland) | https://commons.wikimedia.org/wiki/File:Sunlight_peeks_through_the_ethereal_mist,_through_the_towering_columns_of_trees_-_geograph.org.uk_-_7706553.jpg | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Resized (900px), converted to WebP |
 | `seaquel-ui.webp` | Prathmesh Waikar | https://github.com/Pswaikar1742/SeaQuel | Owner Project | Live Streamlit capture, converted to WebP |
 | `aegis-verify-ui.webp` | Prathmesh Waikar | https://github.com/Pswaikar1742/Aegis-Verify-Finale | Owner Project | Live deployment capture, converted to WebP |
 | `ragbuster-arch.webp` | Prathmesh Waikar | https://github.com/Pswaikar1742/Wings_RAGBuster | Owner Project | Repository diagram, converted to WebP |
@@ -21,5 +21,7 @@ All raster assets in `public/assets/images/` are locally bundled, optimized WebP
 | `qmarl-plot.webp` | Prathmesh Waikar | Local `QMARL/` repository | Owner Project | Simulation plot, converted to WebP |
 | `koala-arch.webp` | Prathmesh Waikar | Local `Koala/` repository | Owner Project | Architecture diagram, converted to WebP |
 | `kamehouse-preview.webp` | Prathmesh Waikar | Local `KameHousePortfolio/` | Owner Project | Historical preview, converted to WebP |
+| `bamc-seminar-1..3.webp` | Prathmesh Waikar | `PSW Talks` (BAMC JNEC) | Owner Event Photos (Published with speaker/owner authorization) | Resized (1200px), converted to WebP; audience non-identifiable |
+| `spotify-wrapped-1..2.webp` | Prathmesh Waikar | Personal Spotify Wrapped | Personal Memorabilia | Cropped status bar & share UI, converted to WebP |
 | `gta-vi-memorabilia.webp` | Prathmesh Waikar | User-supplied screenshot | Personal Memorabilia | Resized (700px), converted to WebP |
 | `public/assets/icons/*.svg`, `audio/*.wav` | Prathmesh Waikar | `Waikar_Industries_Asset_Reference_Pack.zip` | Original Author | Unmodified generic icons & audio cues |

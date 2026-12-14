@@ -155,23 +155,79 @@ try {
   await page.getByRole('button', { name: /Inspect Devil Coin/i }).click();
   await page.getByRole('button', { name: /C Projects/i }).click();
 
-  // Explore Mode: Character Switch (EE-006), Chocolate Egg (EE-008), Guiding Wind (EE-047), All 9 Sectors (EE-041)
+  // Explore Mode: Character Switch (EE-006), Chocolate Egg (EE-008), Guiding Wind (EE-047), Sectors 00-07 (39/40)
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await page.waitForSelector('h1:has-text("Vice City Atlas")');
   await page.getByRole('button', { name: /Inspect inconspicuous Ocean Drive window/i }).click();
   await page.getByRole('button', { name: /Guiding Wind/i }).click();
-  for (const sec of ['00', '01', '02', '03', '04', '05', '06', '07', '08']) {
+  for (const sec of ['00', '01', '02', '03', '04', '05', '06', '07']) {
     await page.getByRole('button', { name: new RegExp(`^${sec}\\s`) }).click();
   }
 
-  // Assert ALL 40 of 40 implemented Easter eggs discovered & persisted across reload!
+  // Assert 39/40: Secret Developer Room is UNLOCKED (>=7), but The Platinum Protocol is LOCKED
+  const label39 = await page.getByRole('button', { name: /Explorer Trophies/i }).getAttribute('aria-label');
+  assert.match(label39 || '', /39 of 40 discovered/, `Expected 39/40 discovered, got: ${label39}`);
+  await page.getByRole('button', { name: /Explorer Trophies/i }).click();
+  await page.waitForSelector('text=Secret Developer Room (UNLOCKED)');
+  await page.waitForSelector('text=The Platinum Protocol (39/40 discoveries)');
+  await page.keyboard.press('Escape');
+
+  // Verify 40th discovery (Sector 08) unlocks & auto-launches The Platinum Protocol
+  await page.getByRole('button', { name: /^08\s/ }).click();
+  // Wait for Platinum Protocol dialog (with reduced-motion already toggled on earlier, it opens in finale stage; toggle reduced-motion off first or test replay)
+  const finaleDialog = page.getByRole('dialog', { name: /The Platinum Protocol/i });
+  await finaleDialog.waitFor({ state: 'visible' });
+
+  // Test Replay Sequence -> COD Mission Completion Sequence -> Skip Sequence
+  await finaleDialog.getByRole('button', { name: /Replay Sequence/i }).click();
+  await finaleDialog.getByText(/Operation: Vice City After Dark \/\/ Mission Complete/i).waitFor({ state: 'visible' });
+  await finaleDialog.getByRole('button', { name: /Skip Sequence/i }).click();
+  await finaleDialog.getByText(/Vice City After Dark — Complete/i).waitFor({ state: 'visible' });
+  await finaleDialog.getByText(/End Credits \/\/ Waikar Industries/i).waitFor({ state: 'visible' });
+
+  // Audio controls: Synth must be muted initially, then enabled when unmuted; YouTube embed loads only on click
+  await finaleDialog.getByRole('button', { name: /Synth Muted/i }).waitFor({ state: 'visible' });
+  await finaleDialog.getByRole('button', { name: /Unmute audio cues/i }).click();
+  await finaleDialog.getByRole('button', { name: /Play Finale Synth/i }).waitFor({ state: 'visible' });
+  assert.equal(await finaleDialog.locator('iframe').count(), 0, 'YouTube iframe must not load before user click');
+  await finaleDialog.getByRole('button', { name: /Load YouTube Player/i }).click();
+  const ytSrc = await finaleDialog.locator('iframe').getAttribute('src');
+  assert.match(ytSrc || '', /youtube-nocookie\.com\/embed\/7rfORHOYT28/, 'Authorized YouTube embed must load on click');
+
+  await page.keyboard.press('Escape');
+  await finaleDialog.waitFor({ state: 'hidden' });
+
+  // Assert ALL 40 of 40 implemented Easter eggs discovered & persisted across reload without trapping in finale
   await page.reload({ waitUntil: 'networkidle' });
   const finalLabel = await page.getByRole('button', { name: /Explorer Trophies/i }).getAttribute('aria-label');
   assert.match(finalLabel || '', /40 of 40 discovered/, `Expected 40/40 discovered, got: ${finalLabel}`);
+  assert.equal(await finaleDialog.count(), 0, 'Finale must not auto-reopen on reload once seen');
 
-  // Verify Reset clears discoveries
+  // Verify Theme Switching across all 5 themes in Professional Mode with zero overflow
+  await page.getByRole('button', { name: 'Professional', exact: true }).click();
+  for (const [cmd, expectedTheme] of [
+    ['2002', '2002'],
+    ['LUX', 'lux'],
+    ['GRID', 'grid'],
+    ['UPSIDE DOWN', 'upside-down'],
+    ['THEME VICE', 'vice'],
+  ]) {
+    await page.getByRole('button', { name: /Open Command Terminal/i }).click();
+    const termInput = page.getByLabel('Terminal command input');
+    await termInput.fill(cmd);
+    await termInput.press('Enter');
+    await page.keyboard.press('Escape');
+    const activeTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    assert.equal(activeTheme, expectedTheme, `Theme command ${cmd} must set data-theme=${expectedTheme}`);
+    const themeOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.equal(themeOverflow, false, `Horizontal overflow in theme ${expectedTheme}`);
+  }
+
+  // Verify TrophyDrawer Launch Finale button & Reset clears discoveries + Platinum lock
   await page.getByRole('button', { name: /Explorer Trophies/i }).click();
+  await page.waitForSelector('text=The Platinum Protocol (UNLOCKED)');
   await page.getByRole('button', { name: /Reset Progress/i }).click();
+  await page.waitForSelector('text=The Platinum Protocol (0/40 discoveries)');
   await page.keyboard.press('Escape');
   const afterReset = await page.getByRole('button', { name: /Explorer Trophies/i }).getAttribute('aria-label');
   assert.match(afterReset || '', /0 of 40 discovered/, 'Reset must clear discoveries');

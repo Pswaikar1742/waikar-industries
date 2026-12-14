@@ -22,6 +22,7 @@ import { NEXUS_INITIATIVES } from '../../data/nexus';
 import { useDiscovery, type SectorId } from '../../context/DiscoveryContext';
 import { OrbHotspot } from '../OrbHotspot';
 import { ArchitectureVisual } from '../diagrams/ArchitectureVisual';
+import { SectorAtmosphere } from './SectorAtmosphere';
 
 interface ProfessionalSectionsProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
@@ -75,7 +76,26 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
   };
 
   const heroImage =
-    theme === '2002' ? '/assets/images/vice-2002-palms.webp' : '/assets/images/miami-sunset-hero.webp';
+    theme === '2002'
+      ? '/assets/images/vice-2002-palms.webp'
+      : theme === 'lux'
+      ? '/assets/images/lux-piano.webp'
+      : theme === 'grid'
+      ? '/assets/images/miami-aerial-night.webp'
+      : theme === 'upside-down'
+      ? '/assets/images/lost-memories-forest.webp'
+      : '/assets/images/miami-sunset-hero.webp';
+
+  const contactBg =
+    theme === '2002'
+      ? '/assets/images/boulevard-neon.webp'
+      : theme === 'lux'
+      ? '/assets/images/lux-piano.webp'
+      : theme === 'grid'
+      ? '/assets/images/miami-aerial-night.webp'
+      : theme === 'upside-down'
+      ? '/assets/images/lost-memories-forest.webp'
+      : '/assets/images/ocean-drive-neon.webp';
 
   return (
     <div>
@@ -86,7 +106,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
       >
         {/* Full-Bleed Coastal Sunset Backdrop with Responsive Mobile WebP & Directional Gradient */}
         <picture>
-          {theme !== '2002' && (
+          {theme === 'vice' && (
             <source media="(max-width: 640px)" srcSet="/assets/images/miami-sunset-hero-mobile.webp" />
           )}
           <img
@@ -101,11 +121,11 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
         {/* Vibrant Vice City Pink/Orange/Cyan Atmosphere + Directional Readability Gradient */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[var(--void)]/90 via-[var(--void)]/45 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-transparent to-[#FF4FA3]/15"
+          className="absolute inset-0 bg-gradient-to-t from-[var(--void)] via-transparent to-[var(--vice)]/15"
         />
 
         {/* Subtle Sunset Clickable Collectible */}
@@ -234,7 +254,9 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* 01 — ENGINEERING PROJECTS (Alternating Editorial Spreads) */}
-        <section id="sector-01" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-01" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="01" />
+          <div className="relative z-10">
           <SectionHeading
             index="01 // SELECTED ENGINEERING"
             title="Engineering Projects"
@@ -358,10 +380,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 : `View All Verified Projects (${PROJECTS.length})`}
             </button>
           </div>
+          </div>
         </section>
 
         {/* 02 — OPERATIONS */}
-        <section id="sector-02" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-02" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="02" />
+          <div className="relative z-10">
           <SectionHeading
             index="02 // OPERATIONS & LEADERSHIP"
             title="Operations"
@@ -420,10 +445,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 03 — HALL OF FAME (Real Professional Achievements ONLY) */}
-        <section id="sector-03" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-03" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="03" />
+          <div className="relative z-10">
           <SectionHeading
             index="03 // VERIFIED PODIUMS"
             title="Hall of Fame"
@@ -480,10 +508,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 04 — THE CODEX */}
-        <section id="sector-04" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-04" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="04" />
+          <div className="relative z-10">
           <SectionHeading
             index="04 // TECHNICAL WRITING & STUDIES"
             title="The Codex"
@@ -594,10 +625,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             ))}
           </div>
           </div>
+          </div>
         </section>
 
         {/* 05 — TECHNICAL LOADOUT */}
-        <section id="sector-05" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-05" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="05" />
+          <div className="relative z-10">
           <SectionHeading
             index="05 // DEMONSTRATED CAPABILITIES"
             title="Technical Loadout"
@@ -649,10 +683,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 06 — THE JOURNEY (Includes Academic Context & Timeline) */}
-        <section id="sector-06" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-06" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="06" />
+          <div className="relative z-10">
           <SectionHeading
             index="06 // PROGRESSION & ACADEMICS"
             title="The Journey"
@@ -764,10 +801,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 07 — THE NEXUS */}
-        <section id="sector-07" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-07" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="07" />
+          <div className="relative z-10">
           <SectionHeading
             index="07 // COMMUNITY & SQUADS"
             title="The Nexus"
@@ -775,21 +815,42 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             rightSlot={<OrbHotspot orbNumber={7} />}
           />
 
-          <div className="relative mb-10 h-40 sm:h-48 overflow-hidden rounded-2xl">
-            <img
-              src="/assets/images/boulevard-neon.webp"
-              alt="Neon Miami Beach Boulevard at night"
-              loading="lazy"
-              className="h-full w-full object-cover opacity-55"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent" />
-            <div className="absolute bottom-5 left-6">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--vice)]">
-                32+ Developers • 50+ Students Trained
+          <div className="mb-10 grid gap-4 sm:grid-cols-3">
+            <div className="relative h-56 overflow-hidden rounded-2xl bg-[#0B0E15]">
+              <img
+                src="/assets/images/bamc-seminar-1.webp"
+                alt="Prathmesh Waikar teaching Quantum gates at Blackbox AI Mavericks Club"
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--vice)]">
+                BAMC Session // Quantum Computing
               </span>
-              <p className="mt-1 font-display text-lg font-semibold text-white">
-                Blackbox AI Mavericks Club (JNEC) & National Hackathon Squads.
-              </p>
+            </div>
+            <div className="relative h-56 overflow-hidden rounded-2xl bg-[#0B0E15]">
+              <img
+                src="/assets/images/bamc-seminar-2.webp"
+                alt="Prathmesh Waikar presenting at JNEC auditorium workshop"
+                loading="lazy"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--grid)]">
+                Hands-On Workshop // JNEC
+              </span>
+            </div>
+            <div className="relative h-56 overflow-hidden rounded-2xl bg-[#0B0E15]">
+              <img
+                src="/assets/images/bamc-seminar-3.webp"
+                alt="Full student audience during BAMC technical seminar"
+                loading="lazy"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--sunset)]">
+                32+ Builders • 50+ Students Trained
+              </span>
             </div>
           </div>
 
@@ -815,18 +876,32 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                     <li key={i}>{h}</li>
                   ))}
                 </ul>
-                {init.repoUrl && (
-                  <a
-                    href={init.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--grid)] hover:underline"
-                  >
-                    Paradox Event Repo <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  {init.repoUrl && (
+                    <a
+                      href={init.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--grid)] hover:underline"
+                    >
+                      Paradox Event Repo <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {init.links?.map((lk) => (
+                    <a
+                      key={lk.url}
+                      href={lk.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--vice)] transition-colors"
+                    >
+                      {lk.label} <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
               </div>
             ))}
+          </div>
           </div>
         </section>
       </div>
@@ -834,14 +909,14 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
       {/* 08 — CONTACT (Atmospheric Closing Chapter) */}
       <section id="sector-08" className="relative overflow-hidden py-24 sm:py-28">
         <img
-          src="/assets/images/ocean-drive-neon.webp"
-          alt="Ocean Drive neon art-deco street at night"
+          src={contactBg}
+          alt="Atmospheric Vice City closing backdrop"
           loading="lazy"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition-opacity duration-500"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/85 to-[#080A0F]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--void)] via-[var(--void)]/85 to-[var(--void)]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
