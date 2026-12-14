@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Trophy, Lock, CheckCircle2, RotateCcw, X, DoorOpen, Package } from 'lucide-react';
+import { Trophy, Lock, CheckCircle2, RotateCcw, X, DoorOpen, Package, Sparkles } from 'lucide-react';
 import { useDiscovery } from '../context/DiscoveryContext';
 import { EASTER_EGGS } from '../data/easterEggs';
 
@@ -25,6 +25,7 @@ export const TrophyDrawer: React.FC = () => {
     implementedCount,
     discoveredCount,
     devRoomUnlocked,
+    platinumUnlocked,
     resetDiscovery,
   } = useDiscovery();
   const [tab, setTab] = useState<'trophies' | 'artifacts'>('trophies');
@@ -167,6 +168,32 @@ export const TrophyDrawer: React.FC = () => {
           >
             <DoorOpen className="h-3.5 w-3.5" />
             {devRoomUnlocked ? 'Enter Room' : 'Locked'}
+          </button>
+        </div>
+
+        {/* The Platinum Protocol Banner (40/40 Grand Finale) */}
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--gold)]/30 bg-[var(--gold)]/[0.04] p-3.5">
+          <div>
+            <p className="text-xs font-semibold text-[var(--gold)]">
+              The Platinum Protocol{' '}
+              {platinumUnlocked ? '(UNLOCKED)' : `(${discoveredCount}/${implementedCount} discoveries)`}
+            </p>
+            <p className="text-[11px] text-[var(--muted)]">
+              40/40 mission completion sequence, end credits & Music Enthusiast finale
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={!platinumUnlocked}
+            onClick={() => setActiveOverlay('platinum')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+              platinumUnlocked
+                ? 'bg-[var(--gold)] text-[#080A0F] hover:opacity-90'
+                : 'border border-white/10 text-[var(--muted)] opacity-50 cursor-not-allowed'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            {platinumUnlocked ? 'Launch Finale' : 'Locked'}
           </button>
         </div>
 

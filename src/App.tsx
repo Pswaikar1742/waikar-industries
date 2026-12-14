@@ -23,6 +23,9 @@ const SecretOverlays = lazy(() =>
 const CreditsModal = lazy(() =>
   import('./components/CreditsModal').then((m) => ({ default: m.CreditsModal }))
 );
+const PlatinumProtocolModal = lazy(() =>
+  import('./components/PlatinumProtocolModal').then((m) => ({ default: m.PlatinumProtocolModal }))
+);
 
 const VALID_SECTORS: SectorId[] = ['00', '01', '02', '03', '04', '05', '06', '07', '08'];
 
@@ -152,6 +155,7 @@ const PortfolioShell: React.FC = () => {
         <CommandTerminal />
         <TrophyDrawer />
         <SecretOverlays onNavigateSector={navigateSector} />
+        <PlatinumProtocolModal />
         <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
       </Suspense>
       <DiscoveryToastStack />

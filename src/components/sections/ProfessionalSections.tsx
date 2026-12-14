@@ -22,6 +22,7 @@ import { NEXUS_INITIATIVES } from '../../data/nexus';
 import { useDiscovery, type SectorId } from '../../context/DiscoveryContext';
 import { OrbHotspot } from '../OrbHotspot';
 import { ArchitectureVisual } from '../diagrams/ArchitectureVisual';
+import { SectorAtmosphere } from './SectorAtmosphere';
 
 interface ProfessionalSectionsProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
@@ -120,11 +121,11 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
         {/* Vibrant Vice City Pink/Orange/Cyan Atmosphere + Directional Readability Gradient */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[var(--void)]/90 via-[var(--void)]/45 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-transparent to-[#FF4FA3]/15"
+          className="absolute inset-0 bg-gradient-to-t from-[var(--void)] via-transparent to-[var(--vice)]/15"
         />
 
         {/* Subtle Sunset Clickable Collectible */}
@@ -253,7 +254,9 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* 01 — ENGINEERING PROJECTS (Alternating Editorial Spreads) */}
-        <section id="sector-01" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-01" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="01" />
+          <div className="relative z-10">
           <SectionHeading
             index="01 // SELECTED ENGINEERING"
             title="Engineering Projects"
@@ -377,10 +380,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 : `View All Verified Projects (${PROJECTS.length})`}
             </button>
           </div>
+          </div>
         </section>
 
         {/* 02 — OPERATIONS */}
-        <section id="sector-02" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-02" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="02" />
+          <div className="relative z-10">
           <SectionHeading
             index="02 // OPERATIONS & LEADERSHIP"
             title="Operations"
@@ -439,10 +445,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 03 — HALL OF FAME (Real Professional Achievements ONLY) */}
-        <section id="sector-03" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-03" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="03" />
+          <div className="relative z-10">
           <SectionHeading
             index="03 // VERIFIED PODIUMS"
             title="Hall of Fame"
@@ -499,10 +508,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 04 — THE CODEX */}
-        <section id="sector-04" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-04" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="04" />
+          <div className="relative z-10">
           <SectionHeading
             index="04 // TECHNICAL WRITING & STUDIES"
             title="The Codex"
@@ -613,10 +625,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             ))}
           </div>
           </div>
+          </div>
         </section>
 
         {/* 05 — TECHNICAL LOADOUT */}
-        <section id="sector-05" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-05" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="05" />
+          <div className="relative z-10">
           <SectionHeading
             index="05 // DEMONSTRATED CAPABILITIES"
             title="Technical Loadout"
@@ -668,10 +683,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 06 — THE JOURNEY (Includes Academic Context & Timeline) */}
-        <section id="sector-06" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-06" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="06" />
+          <div className="relative z-10">
           <SectionHeading
             index="06 // PROGRESSION & ACADEMICS"
             title="The Journey"
@@ -783,10 +801,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
 
         {/* 07 — THE NEXUS */}
-        <section id="sector-07" className="py-20 sm:py-24 border-b border-white/[0.08]">
+        <section id="sector-07" className="relative overflow-hidden py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectorAtmosphere sectorId="07" />
+          <div className="relative z-10">
           <SectionHeading
             index="07 // COMMUNITY & SQUADS"
             title="The Nexus"
@@ -881,6 +902,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             ))}
           </div>
+          </div>
         </section>
       </div>
 
@@ -894,7 +916,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/85 to-[#080A0F]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--void)] via-[var(--void)]/85 to-[var(--void)]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
