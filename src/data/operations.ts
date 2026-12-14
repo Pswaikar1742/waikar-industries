@@ -3,40 +3,37 @@ export interface OperationRecord {
   role: string;
   organization: string;
   period: string;
-  type: 'Internship' | 'Leadership' | 'Competitive Engineering';
-  verificationStatus: 'verified' | 'pending-record';
+  type: 'Leadership' | 'Competitive Engineering';
   summary: string;
   deliverables: string[];
-  note?: string;
 }
 
 export const OPERATIONS: OperationRecord[] = [
   {
-    id: 'reeba-life',
-    role: 'Backend & Platform Engineering Intern',
-    organization: 'Reeba Life',
-    period: 'Verification Pending',
-    type: 'Internship',
-    verificationStatus: 'pending-record',
-    summary:
-      'Completed internship engagement covering backend systems, automation, operational tooling, and infrastructure support.',
-    deliverables: [
-      'Publicly shareable deliverables, exact dates, and metrics are withheld until official internship records / résumé verification are attached.',
-    ],
-    note: 'Per Waikar Industries Content Policy, no unverified metrics, dates, or confidential client details are published.',
-  },
-  {
     id: 'bamc-lead',
     role: 'Founder & Head Maverick',
-    organization: 'Blackbox AI Mavericks Club (JNEC)',
+    organization: 'Blackbox AI Mavericks Club — JNEC, MGM University',
     period: 'Feb 2024 – Present',
     type: 'Leadership',
-    verificationStatus: 'verified',
     summary:
-      'Founded and lead the student AI engineering community at Jawaharlal Nehru Engineering College, MGM University.',
+      'Founded and lead the student-driven AI and systems engineering community at Jawaharlal Nehru Engineering College.',
     deliverables: [
-      'Organized technical events including Vortex and Paradox (1 & 2).',
-      'Conducted hands-on workshops on Agentic AI and practical engineering workflows for JNEC students.',
+      'Organized flagship campus technical events including Vortex and Paradox (1 & 2).',
+      'Delivered hands-on workshops on Agentic AI workflows and practical engineering tooling.',
+    ],
+  },
+  {
+    id: 'national-sprints',
+    role: 'Systems & Backend Architect',
+    organization: 'National Hackathon Engineering Squads (Team InnoVision & Finals)',
+    period: '2025 – 2026',
+    type: 'Competitive Engineering',
+    summary:
+      'Architected and shipped full-stack, SRE, and forensic AI prototypes under 24–48 hour national competition constraints.',
+    deliverables: [
+      '2nd Place National — Supervity Autopilot Hackathon (Sales Track Finale, Mumbai).',
+      'Grand Finalist (Top 12 / 400+ teams) — CodeLite 2.0 National Hackathon.',
+      '3rd Place National — C-DAC Quantum Brain-a-thon & CodeQuest 2026.',
     ],
   },
 ];

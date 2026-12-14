@@ -16,13 +16,17 @@ export const OrbHotspot: React.FC<OrbHotspotProps> = ({ orbNumber, className = '
       onClick={() => collectOrb(orbNumber)}
       title={collected ? `Orb #${orbNumber} collected` : `Collectible Orb #${orbNumber}`}
       aria-label={collected ? `Orb ${orbNumber} collected` : `Collect hidden orb ${orbNumber}`}
-      className={`inline-flex h-5 w-5 items-center justify-center rounded-full border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sunset)] ${
+      className={`inline-flex h-6 w-6 items-center justify-center rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sunset)] ${
         collected
-          ? 'border-[var(--sunset)] bg-[var(--sunset)]/25 text-[var(--sunset)] opacity-100'
-          : 'border-[var(--border)] bg-[var(--surface)]/60 text-[var(--muted)]/40 opacity-50 hover:opacity-100 hover:border-[var(--sunset)] hover:text-[var(--sunset)]'
+          ? 'opacity-100 scale-110 drop-shadow-[0_0_8px_rgba(255,153,85,0.6)]'
+          : 'opacity-45 hover:opacity-100 hover:scale-110'
       } ${className}`}
     >
-      <span className="font-mono-tech text-[9px] font-bold">{orbNumber}</span>
+      <img
+        src={`/assets/icons/orb-${orbNumber}.svg`}
+        alt={`Orb ${orbNumber}`}
+        className="h-5 w-5"
+      />
     </button>
   );
 };

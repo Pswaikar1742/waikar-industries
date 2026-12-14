@@ -6,12 +6,8 @@ import {
   Mail,
   FileText,
   Award,
-  Code2,
-  Terminal,
   BookOpen,
   Users,
-  Cpu,
-  Clock,
   ChevronRight,
   Sparkles,
 } from 'lucide-react';
@@ -25,27 +21,39 @@ import { JOURNEY } from '../../data/journey';
 import { NEXUS_INITIATIVES } from '../../data/nexus';
 import { useDiscovery, type SectorId } from '../../context/DiscoveryContext';
 import { OrbHotspot } from '../OrbHotspot';
+import { ArchitectureVisual } from '../diagrams/ArchitectureVisual';
 
 interface ProfessionalSectionsProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
   onNavigateSector: (id: SectorId) => void;
 }
 
-const SectionHeader: React.FC<{
-  code: string;
+const LOADOUT_ICONS: Record<string, string> = {
+  languages: '/assets/icons/chip.svg',
+  backend: '/assets/icons/terminal.svg',
+  infrastructure: '/assets/icons/grid.svg',
+  'applied-ai': '/assets/icons/flask.svg',
+  data: '/assets/icons/case.svg',
+  tooling: '/assets/icons/compass.svg',
+};
+
+const SectionHeading: React.FC<{
+  index: string;
   title: string;
   subtitle: string;
   rightSlot?: React.ReactNode;
-}> = ({ code, title, subtitle, rightSlot }) => (
-  <div className="mb-10 flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+}> = ({ index, title, subtitle, rightSlot }) => (
+  <div className="mb-12 flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-end sm:justify-between">
     <div>
-      <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--grid)]">
-        {code} // SECTOR
+      <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[var(--sunset)]">
+        {index}
       </span>
-      <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+      <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
         {title}
       </h2>
-      <p className="mt-1.5 max-w-2xl text-sm text-[var(--muted)]">{subtitle}</p>
+      <p className="mt-2 max-w-2xl text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+        {subtitle}
+      </p>
     </div>
     {rightSlot && <div className="shrink-0">{rightSlot}</div>}
   </div>
@@ -55,7 +63,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
   onSelectProject,
   onNavigateSector,
 }) => {
-  const { unlockEgg, setActiveOverlay, detectiveMode, setDetectiveMode, markProjectRead } =
+  const { unlockEgg, setActiveOverlay, detectiveMode, setDetectiveMode, markProjectRead, theme } =
     useDiscovery();
   const [showAllProjects, setShowAllProjects] = useState(false);
 
@@ -66,699 +74,628 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
     onSelectProject(p);
   };
 
+  const heroImage =
+    theme === '2002' ? '/assets/images/vice-2002-palms.webp' : '/assets/images/miami-sunset-hero.webp';
+
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6">
-      {/* 00 — WELCOME */}
+    <div>
+      {/* 00 — CINEMATIC HERO */}
       <section
         id="sector-00"
-        className="relative py-16 sm:py-24 border-b border-[var(--border)] overflow-hidden"
+        className="relative flex min-h-[84vh] items-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Subtle Vice City Sunset Accent Backdrop */}
+        {/* Full-Bleed Coastal Sunset Backdrop */}
+        <img
+          src={heroImage}
+          alt="Miami coastal skyline at sunset"
+          className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
+        />
+        {/* Editorial Vignette & Vice City Lighting */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,79,163,0.14),rgba(255,153,85,0.06)_50%,transparent_70%)] blur-2xl"
+          className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/45 via-[#080A0F]/65 to-[#080A0F]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent"
         />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-8 space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--grid)]/30 bg-[var(--surface)] px-3 py-1 font-mono-tech text-xs text-[var(--grid)]">
-                00 // WELCOME • {PROFILE.brand.toUpperCase()}
+        {/* Subtle Sunset Clickable Collectible */}
+        <button
+          type="button"
+          onClick={() => unlockEgg('EE-003')}
+          title="Vice City Sunset"
+          aria-label="Inspect Vice City sunset motif"
+          className="absolute right-6 top-6 z-20 flex items-center gap-2 rounded-full bg-black/45 px-3 py-1.5 backdrop-blur-md text-xs text-[var(--sunset)]/90 hover:bg-black/70 transition-colors"
+        >
+          <img src="/assets/icons/sunset.svg" alt="" className="h-4 w-4" />
+          <span className="hidden sm:inline">After Dark</span>
+        </button>
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-28 sm:px-8 sm:pb-20">
+          <div className="max-w-3xl border-l-2 border-[var(--gold)]/60 pl-6 sm:pl-8 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--sunset)]">
+                Waikar Industries • {PROFILE.alias}
               </span>
-              <button
-                type="button"
-                onClick={() => unlockEgg('EE-003')}
-                title="Vice City Sunset"
-                aria-label="Inspect Vice City sunset motif"
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--sunset)]/30 bg-[var(--sunset)]/10 px-2.5 py-1 font-mono-tech text-[11px] text-[var(--sunset)] hover:border-[var(--sunset)] transition-colors"
-              >
-                <span className="h-2 w-2 rounded-full bg-[var(--sunset)]" />
-                After Dark
-              </button>
               <OrbHotspot orbNumber={1} />
             </div>
 
-            <div>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text)] leading-[1.08]">
-                {PROFILE.name}
-              </h1>
-              <p className="mt-2 font-mono-tech text-sm sm:text-base text-[var(--vice)]">
-                Alias: {PROFILE.alias} • {PROFILE.tagline}
-              </p>
-            </div>
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.03]">
+              {PROFILE.name}
+            </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--muted)]">
+            <p className="text-lg sm:text-xl font-medium text-[var(--text)]/90">
+              {PROFILE.tagline}
+            </p>
+
+            <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--muted)]">
               {PROFILE.summary}
             </p>
 
-            {/* Primary Recruiter Links */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Primary & Secondary CTAs (non-monospace) */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#sector-01"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigateSector('01');
                 }}
-                className="inline-flex items-center gap-2 rounded-md bg-[var(--vice)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[#080A0F] hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[#080A0F] hover:bg-white transition-colors"
               >
-                Projects <ChevronRight className="h-4 w-4" />
+                Explore Projects <ChevronRight className="h-4 w-4" />
               </a>
-              <a
-                href="#sector-02"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateSector('02');
-                }}
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)] transition-colors"
-              >
-                Experience
-              </a>
-              <a
-                href={PROFILE.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)] transition-colors"
-              >
-                <Github className="h-4 w-4 text-[var(--grid)]" />
-                GitHub
-              </a>
-              <a
-                href={PROFILE.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)] transition-colors"
-              >
-                <Linkedin className="h-4 w-4 text-[var(--grid)]" />
-                LinkedIn
-              </a>
+
               <a
                 href={`mailto:${PROFILE.links.email}?subject=Resume%20Request%20%E2%80%94%20Prathmesh%20Waikar`}
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--gold)]/40 bg-[var(--surface)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--gold)] hover:border-[var(--gold)] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-[var(--gold)]/60 transition-colors"
                 title={PROFILE.links.resumeNote}
               >
-                <FileText className="h-4 w-4" />
+                <FileText className="h-4 w-4 text-[var(--gold)]" />
                 Request Résumé
               </a>
+
               <a
                 href="#sector-08"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigateSector('08');
                 }}
-                className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--vice)] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:text-white transition-colors"
               >
-                <Mail className="h-4 w-4 text-[var(--vice)]" />
+                <Mail className="h-4 w-4" />
                 Contact
               </a>
             </div>
-          </div>
 
-          {/* Right Identity Card */}
-          <div className="lg:col-span-4">
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--grid)]">
-                  Architect Dossier
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveOverlay('briefing')}
-                  className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--muted)] hover:text-[var(--sunset)]"
-                  title="Optional tactical briefing"
-                >
-                  <Sparkles className="h-3 w-3" /> Briefing
-                </button>
-              </div>
-              <dl className="space-y-3 text-xs">
-                <div>
-                  <dt className="font-mono-tech text-[10px] uppercase text-[var(--muted)]">
-                    Education
-                  </dt>
-                  <dd className="mt-0.5 font-medium text-[var(--text)]">
-                    {PROFILE.education.degree} ({PROFILE.education.minor})
-                  </dd>
-                  <dd className="text-[var(--muted)]">
-                    {PROFILE.education.institution}, {PROFILE.education.university}
-                  </dd>
-                </div>
-                <div className="flex justify-between border-t border-[var(--border)]/60 pt-2.5">
-                  <dt className="font-mono-tech text-[10px] uppercase text-[var(--muted)]">
-                    Graduation
-                  </dt>
-                  <dd className="font-mono-tech text-[var(--text)]">
-                    {PROFILE.education.expectedGraduation}
-                  </dd>
-                </div>
-                <div className="border-t border-[var(--border)]/60 pt-2.5">
-                  <dt className="font-mono-tech text-[10px] uppercase text-[var(--muted)] mb-1.5">
-                    Target Roles
-                  </dt>
-                  <dd className="flex flex-wrap gap-1.5">
-                    {PROFILE.interests.map((interest) => (
-                      <span
-                        key={interest}
-                        className="rounded border border-[var(--border)] bg-[var(--void)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--text)]/90"
-                      >
-                        {interest}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              </dl>
+            {/* Secondary Credibility Strip */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-xs text-[var(--muted)]">
+              <a
+                href={PROFILE.links.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Github className="h-3.5 w-3.5" /> github.com/Pswaikar1742
+              </a>
+              <a
+                href={PROFILE.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+              </a>
+              <button
+                type="button"
+                onClick={() => setActiveOverlay('briefing')}
+                className="inline-flex items-center gap-1 hover:text-[var(--sunset)] transition-colors"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Optional Briefing
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 01 — ENGINEERING PROJECTS */}
-      <section id="sector-01" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="01"
-          title="Engineering Projects"
-          subtitle="Verified completed builds and hackathon prototypes. Click any case study for architecture, limitations, and lessons learned."
-          rightSlot={
-            <div className="flex items-center gap-2">
-              <OrbHotspot orbNumber={2} />
-              <button
-                type="button"
-                onClick={() => {
-                  const next = !detectiveMode;
-                  setDetectiveMode(next);
-                  if (next) unlockEgg('EE-065');
-                }}
-                className={`rounded border px-2.5 py-1 font-mono-tech text-xs transition-colors ${
-                  detectiveMode
-                    ? 'border-[var(--grid)] bg-[var(--grid)]/15 text-[var(--grid)]'
-                    : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)]'
-                }`}
-              >
-                {detectiveMode ? 'Telemetry: ON' : 'Inspect Telemetry'}
-              </button>
-              <button
-                type="button"
-                onClick={() => unlockEgg('EE-042')}
-                className="rounded border border-[var(--border)] px-2.5 py-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--vice)]"
-                title="Viewpoint Sync"
-              >
-                Viewpoint
-              </button>
-            </div>
-          }
-        />
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {displayedProjects.map((project) => (
-            <article
-              key={project.id}
-              className={`group flex flex-col justify-between rounded-xl border bg-[var(--surface)] p-6 transition-colors ${
-                detectiveMode
-                  ? 'border-[var(--grid)]/60 shadow-[0_0_20px_rgba(0,229,255,0.08)]'
-                  : 'border-[var(--border)] hover:border-[var(--grid)]/50'
-              }`}
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="font-mono-tech text-xs text-[var(--grid)]">{project.code}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded border border-[var(--vice)]/40 bg-[var(--vice)]/10 px-2 py-0.5 font-mono-tech text-[10px] text-[var(--vice)]">
-                      {project.classification}
-                    </span>
-                    <span className="font-mono-tech text-[11px] text-[var(--muted)]">
-                      {project.timeframe}
-                    </span>
-                  </div>
-                </div>
-
-                <h3 className="font-display text-xl font-bold text-[var(--text)] group-hover:text-[var(--grid)] transition-colors">
-                  {project.name}
-                </h3>
-                <p className="mt-1 text-sm text-[var(--muted)]">{project.tagline}</p>
-
-                <p className="mt-4 text-sm leading-relaxed text-[var(--text)]/90">
-                  {project.problem}
-                </p>
-
-                {detectiveMode && (
-                  <div className="mt-3 rounded border border-[var(--grid)]/30 bg-[var(--void)]/70 p-2.5 font-mono-tech text-[11px] text-[var(--grid)]">
-                    ARCH: {project.architecture[0]}
-                  </div>
-                )}
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-[var(--border)] bg-[var(--void)] px-2 py-0.5 font-mono-tech text-[11px] text-[var(--muted)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)]/70 pt-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        {/* 01 — ENGINEERING PROJECTS (Alternating Editorial Spreads) */}
+        <section id="sector-01" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="01 // SELECTED ENGINEERING"
+            title="Engineering Projects"
+            subtitle="Completed builds and national hackathon prototypes. Each entry documents real architecture, actual results, and known engineering limitations."
+            rightSlot={
+              <div className="flex items-center gap-2.5">
+                <OrbHotspot orbNumber={2} />
                 <button
                   type="button"
-                  onClick={() => handleOpenProject(project)}
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--grid)] hover:underline"
-                >
-                  Read Case Study <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-                <div className="flex items-center gap-3">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--text)]"
-                    >
-                      Live <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--text)]"
-                  >
-                    <Github className="h-3.5 w-3.5" /> Repo
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAllProjects((s) => !s)}
-            className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)] transition-colors"
-          >
-            {showAllProjects
-              ? 'Show Flagship Builds Only (6)'
-              : `Show All Verified Projects (${PROJECTS.length})`}
-          </button>
-        </div>
-      </section>
-
-      {/* 02 — OPERATIONS */}
-      <section id="sector-02" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="02"
-          title="Operations"
-          subtitle="Completed internship engagements and technical leadership roles."
-          rightSlot={<OrbHotspot orbNumber={3} />}
-        />
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {OPERATIONS.map((op) => (
-            <div
-              key={op.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-tech text-xs uppercase text-[var(--sunset)]">
-                  {op.type}
-                </span>
-                <span
-                  className={`rounded px-2 py-0.5 font-mono-tech text-[10px] ${
-                    op.verificationStatus === 'verified'
-                      ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-                      : 'border border-amber-500/40 bg-amber-500/10 text-amber-300'
+                  onClick={() => {
+                    const next = !detectiveMode;
+                    setDetectiveMode(next);
+                    if (next) unlockEgg('EE-065');
+                  }}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                    detectiveMode
+                      ? 'bg-[var(--grid)]/15 text-[var(--grid)]'
+                      : 'bg-white/[0.04] text-[var(--muted)] hover:text-[var(--text)]'
                   }`}
                 >
-                  {op.verificationStatus === 'verified' ? 'Verified' : 'Record Pending'}
-                </span>
+                  {detectiveMode ? 'Telemetry: Active' : 'Inspect Telemetry'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-042')}
+                  className="rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--vice)] transition-colors"
+                  title="Viewpoint Sync"
+                >
+                  Viewpoint
+                </button>
               </div>
-              <div>
-                <h3 className="font-display text-xl font-bold text-[var(--text)]">{op.role}</h3>
-                <p className="font-mono-tech text-xs text-[var(--grid)] mt-0.5">
-                  {op.organization} • {op.period}
-                </p>
-              </div>
-              <p className="text-sm text-[var(--text)]/90 leading-relaxed">{op.summary}</p>
-              <ul className="space-y-1.5 text-sm text-[var(--muted)] list-disc pl-4">
-                {op.deliverables.map((d, i) => (
-                  <li key={i}>{d}</li>
-                ))}
-              </ul>
-              {op.note && (
-                <p className="border-t border-[var(--border)] pt-3 font-mono-tech text-[11px] text-[var(--muted)]">
-                  {op.note}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+            }
+          />
 
-      {/* 03 — HALL OF FAME (Real Professional Achievements ONLY) */}
-      <section id="sector-03" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="03"
-          title="Hall of Fame"
-          subtitle="Verified national hackathon podiums, finalist selections, and community leadership milestones."
-          rightSlot={
-            <span className="font-mono-tech text-xs text-[var(--gold)]">
-              Verified Real-World Record
-            </span>
-          }
-        />
+          <div className="space-y-16 sm:space-y-20">
+            {displayedProjects.map((project, index) => {
+              const visualFirst = index % 2 === 0;
+              return (
+                <article
+                  key={project.id}
+                  className="grid gap-8 lg:grid-cols-12 lg:items-center"
+                >
+                  <div className={`lg:col-span-6 ${visualFirst ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <ArchitectureVisual projectId={project.id} projectName={project.name} />
+                  </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {REAL_ACHIEVEMENTS.map((ach) => (
-            <div
-              key={ach.id}
-              className="flex flex-col justify-between rounded-xl border border-[var(--gold)]/30 bg-[var(--surface)] p-5"
+                  <div
+                    className={`lg:col-span-6 space-y-4 ${
+                      visualFirst ? 'lg:order-2 lg:pl-4' : 'lg:order-1 lg:pr-4'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-mono-tech text-xs text-[var(--grid)]">
+                        {project.code}
+                      </span>
+                      <span className="text-xs font-medium text-[var(--vice)]">
+                        {project.classification}
+                      </span>
+                      <span className="text-xs text-[var(--muted)]">{project.timeframe}</span>
+                    </div>
+
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text)]">
+                      {project.name}
+                    </h3>
+                    <p className="text-base font-medium text-[var(--text)]/85">
+                      {project.tagline}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[var(--muted)]">{project.problem}</p>
+
+                    {detectiveMode && (
+                      <div className="rounded-lg bg-[var(--grid)]/10 px-3.5 py-2.5 font-mono-tech text-xs text-[var(--grid)]">
+                        ARCH // {project.architecture[0]}
+                      </div>
+                    )}
+
+                    <p className="font-mono-tech text-xs text-[var(--muted)]">
+                      {project.stack.join(' · ')}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-5 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenProject(project)}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] hover:text-[var(--vice)] transition-colors"
+                      >
+                        Read Case Study <ChevronRight className="h-4 w-4" />
+                      </button>
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors"
+                      >
+                        <Github className="h-4 w-4" /> Repository
+                      </a>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-sm text-[var(--gold)] hover:underline"
+                        >
+                          Live Demo <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-14 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((s) => !s)}
+              className="rounded-lg border border-white/15 bg-white/[0.03] px-6 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-white/[0.08] transition-colors"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--gold)]">
-                    <Award className="h-4 w-4" />
-                    {ach.rank}
+              {showAllProjects
+                ? 'Show Flagship Spreads Only (6)'
+                : `View All Verified Projects (${PROJECTS.length})`}
+            </button>
+          </div>
+        </section>
+
+        {/* 02 — OPERATIONS */}
+        <section id="sector-02" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="02 // OPERATIONS & LEADERSHIP"
+            title="Operations"
+            subtitle="Completed engineering leadership and competitive sprint delivery."
+            rightSlot={<OrbHotspot orbNumber={3} />}
+          />
+
+          <div className="grid gap-10 md:grid-cols-2">
+            {OPERATIONS.map((op) => (
+              <div key={op.id} className="border-l-2 border-[var(--sunset)]/50 pl-6 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[var(--sunset)]">
+                    {op.type}
                   </span>
-                  <span className="font-mono-tech text-xs text-[var(--muted)]">{ach.year}</span>
+                  <span className="text-xs text-[var(--muted)]">{op.period}</span>
                 </div>
-                <h3 className="font-display text-lg font-bold text-[var(--text)]">{ach.title}</h3>
-                <p className="mt-0.5 font-mono-tech text-xs text-[var(--vice)]">{ach.event}</p>
-                <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{ach.detail}</p>
+                <h3 className="font-display text-2xl font-bold text-[var(--text)]">{op.role}</h3>
+                <p className="text-sm font-medium text-[var(--grid)]">{op.organization}</p>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">{op.summary}</p>
+                <ul className="space-y-1.5 text-sm text-[var(--text)]/90 list-disc pl-4 pt-1">
+                  {op.deliverables.map((d, i) => (
+                    <li key={i}>{d}</li>
+                  ))}
+                </ul>
               </div>
-              {ach.repoUrl && (
-                <div className="mt-4 pt-3 border-t border-[var(--border)]/60">
+            ))}
+          </div>
+        </section>
+
+        {/* 03 — HALL OF FAME (Real Professional Achievements ONLY) */}
+        <section id="sector-03" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="03 // VERIFIED PODIUMS"
+            title="Hall of Fame"
+            subtitle="National hackathon podiums, finalist selections, and community leadership milestones."
+            rightSlot={
+              <span className="font-mono-tech text-xs text-[var(--gold)]">
+                Real-World Record
+              </span>
+            }
+          />
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {REAL_ACHIEVEMENTS.map((ach) => (
+              <div
+                key={ach.id}
+                className="flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#151A25] to-[#0E1118] p-6 border-t-2 border-[var(--gold)]/60"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--gold)]">
+                      <Award className="h-4 w-4" />
+                      {ach.rank}
+                    </span>
+                    <span className="font-mono-tech text-xs text-[var(--muted)]">{ach.year}</span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[var(--text)]">{ach.title}</h3>
+                  <p className="mt-1 text-xs font-medium text-[var(--vice)]">{ach.event}</p>
+                  <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{ach.detail}</p>
+                </div>
+                {ach.repoUrl && (
+                  <div className="mt-5 pt-3 border-t border-white/[0.06]">
+                    <a
+                      href={ach.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--gold)] transition-colors"
+                    >
+                      Inspect Submission <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 04 — THE CODEX */}
+        <section id="sector-04" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="04 // TECHNICAL WRITING & STUDIES"
+            title="The Codex"
+            subtitle="Completed technical studies, interactive presentations, and quantum computing experiments."
+            rightSlot={
+              <div className="flex items-center gap-3">
+                <OrbHotspot orbNumber={4} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    unlockEgg('EE-035');
+                    setActiveOverlay('typewriter');
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--gold)] transition-colors"
+                  title="Safe Room Typewriter"
+                >
+                  <img src="/assets/icons/typewriter.svg" alt="" className="h-4 w-4" />
+                  Typewriter
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-070')}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--grid)] transition-colors"
+                  title="Archive Holocron"
+                >
+                  <img src="/assets/icons/holocron.svg" alt="" className="h-4 w-4" />
+                  Holocron
+                </button>
+              </div>
+            }
+          />
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {CODEX_ENTRIES.map((entry) => (
+              <div
+                key={entry.id}
+                className="flex flex-col justify-between rounded-2xl bg-[#10141E] p-6 hover:bg-[#141926] transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--grid)]">
+                      <BookOpen className="h-3.5 w-3.5" />
+                      {entry.kind}
+                    </span>
+                    <span className="font-mono-tech text-xs text-[var(--muted)]">{entry.year}</span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[var(--text)]">
+                    {entry.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
+                    {entry.summary}
+                  </p>
+                </div>
+                <div className="mt-5 flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                  <span className="font-mono-tech text-[11px] text-[var(--muted)]">
+                    {entry.topics.join(' · ')}
+                  </span>
                   <a
-                    href={ach.repoUrl}
+                    href={entry.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--grid)] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--grid)] shrink-0 ml-3"
                   >
-                    Inspect Submission <ArrowUpRight className="h-3.5 w-3.5" />
+                    Read <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* 04 — THE CODEX */}
-      <section id="sector-04" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="04"
-          title="The Codex"
-          subtitle="Completed technical studies, interactive presentations, and quantum computing experiments."
-          rightSlot={
-            <div className="flex items-center gap-2">
-              <OrbHotspot orbNumber={4} />
-              <button
-                type="button"
-                onClick={() => {
-                  unlockEgg('EE-035');
-                  setActiveOverlay('typewriter');
-                }}
-                className="rounded border border-[var(--border)] px-2.5 py-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--gold)]"
-                title="Safe Room Typewriter"
-              >
-                Typewriter
-              </button>
-              <button
-                type="button"
-                onClick={() => unlockEgg('EE-070')}
-                className="rounded border border-[var(--border)] px-2.5 py-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--grid)]"
-                title="Archive Holocron"
-              >
-                Holocron
-              </button>
-            </div>
-          }
-        />
+        {/* 05 — TECHNICAL LOADOUT */}
+        <section id="sector-05" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="05 // DEMONSTRATED CAPABILITIES"
+            title="Technical Loadout"
+            subtitle="Engineering capabilities mapped directly to shipped repositories and hackathon builds."
+            rightSlot={<OrbHotspot orbNumber={5} />}
+          />
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {CODEX_ENTRIES.map((entry) => (
-            <div
-              key={entry.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--grid)]">
-                    <BookOpen className="h-3.5 w-3.5" />
-                    {entry.kind}
-                  </span>
-                  <span className="font-mono-tech text-xs text-[var(--muted)]">{entry.year}</span>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {LOADOUT.map((cat) => (
+              <div key={cat.id} className="space-y-4">
+                <div className="flex items-center gap-2.5 border-b border-white/[0.08] pb-2.5">
+                  <img
+                    src={LOADOUT_ICONS[cat.id] ?? '/assets/icons/chip.svg'}
+                    alt=""
+                    className="h-4 w-4 opacity-85"
+                  />
+                  <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[var(--text)]">
+                    {cat.label}
+                  </h3>
                 </div>
-                <h3 className="font-display text-lg font-bold text-[var(--text)]">{entry.title}</h3>
-                <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">{entry.summary}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {entry.topics.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded border border-[var(--border)] bg-[var(--void)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--muted)]"
-                    >
-                      {t}
-                    </span>
+                <ul className="space-y-3">
+                  {cat.items.map((item) => (
+                    <li key={item.name}>
+                      <p className="text-sm font-medium text-[var(--text)]">{item.name}</p>
+                      <p className="text-xs text-[var(--muted)]">
+                        {item.demonstratedIn.join(', ')}
+                      </p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--border)]/60">
-                <a
-                  href={entry.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--grid)] hover:underline"
+            ))}
+          </div>
+        </section>
+
+        {/* 06 — THE JOURNEY (Includes Academic Context & Timeline) */}
+        <section id="sector-06" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="06 // PROGRESSION & ACADEMICS"
+            title="The Journey"
+            subtitle={`${PROFILE.education.degree} (${PROFILE.education.minor}) at ${PROFILE.education.institution}, ${PROFILE.education.university} — Expected ${PROFILE.education.expectedGraduation}.`}
+            rightSlot={
+              <div className="flex items-center gap-2.5">
+                <OrbHotspot orbNumber={6} />
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-024')}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)]"
+                  title="Three-Eyed Raven"
                 >
-                  View Repository <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                  <img src="/assets/icons/raven.svg" alt="" className="h-4 w-4" />
+                  Raven
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-031')}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--sunset)]"
+                  title="Firefly Light"
+                >
+                  <img src="/assets/icons/firefly.svg" alt="" className="h-4 w-4" />
+                  Firefly
+                </button>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            }
+          />
 
-      {/* 05 — TECHNICAL LOADOUT */}
-      <section id="sector-05" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="05"
-          title="Technical Loadout"
-          subtitle="Capabilities organized strictly by demonstrated project usage—no arbitrary proficiency percentages."
-          rightSlot={<OrbHotspot orbNumber={5} />}
-        />
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {LOADOUT.map((cat) => (
-            <div
-              key={cat.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
-            >
-              <h3 className="flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--vice)] mb-4">
-                <Cpu className="h-3.5 w-3.5" />
-                {cat.label}
-              </h3>
-              <ul className="space-y-3">
-                {cat.items.map((item) => (
-                  <li key={item.name} className="border-b border-[var(--border)]/50 pb-2.5 last:border-none last:pb-0">
-                    <p className="font-medium text-sm text-[var(--text)]">{item.name}</p>
-                    <p className="mt-0.5 font-mono-tech text-[11px] text-[var(--muted)]">
-                      Used in: {item.demonstratedIn.join(', ')}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 06 — THE JOURNEY */}
-      <section id="sector-06" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="06"
-          title="The Journey"
-          subtitle="Evidence-backed engineering and academic progression from early experiments to national hackathon builds."
-          rightSlot={
-            <div className="flex items-center gap-2">
-              <OrbHotspot orbNumber={6} />
-              <button
-                type="button"
-                onClick={() => unlockEgg('EE-024')}
-                className="rounded border border-[var(--border)] px-2.5 py-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--text)]"
-                title="Three-Eyed Raven"
-              >
-                Raven
-              </button>
-              <button
-                type="button"
-                onClick={() => unlockEgg('EE-031')}
-                className="rounded border border-[var(--border)] px-2.5 py-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--sunset)]"
-                title="Firefly Light"
-              >
-                Firefly
-              </button>
-            </div>
-          }
-        />
-
-        <div className="relative space-y-6 border-l border-[var(--border)] pl-6 ml-2">
-          {JOURNEY.map((m) => (
-            <div key={m.id} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--grid)] bg-[var(--void)]"
-              />
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--sunset)]">
-                    <Clock className="h-3.5 w-3.5" />
-                    {m.date}
-                  </span>
-                  <span className="rounded border border-[var(--border)] bg-[var(--void)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--muted)]">
-                    {m.category}
-                  </span>
+          <div className="relative space-y-8 border-l border-white/15 pl-7 ml-2">
+            {JOURNEY.map((m) => (
+              <div key={m.id} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--sunset)] ring-4 ring-[#080A0F]"
+                />
+                <div className="flex flex-wrap items-center gap-3 text-xs mb-1">
+                  <span className="font-mono-tech text-[var(--sunset)]">{m.date}</span>
+                  <span className="text-[var(--muted)]">• {m.category}</span>
                 </div>
                 <h3 className="font-display text-lg font-bold text-[var(--text)]">{m.title}</h3>
-                <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
+                <p className="mt-1 max-w-3xl text-sm text-[var(--muted)] leading-relaxed">
                   {m.description}
                 </p>
                 {m.lesson && (
-                  <p className="mt-2 font-mono-tech text-xs text-[var(--gold)]">
-                    Lesson: {m.lesson}
-                  </p>
+                  <p className="mt-1.5 text-xs italic text-[var(--gold)]">Lesson: {m.lesson}</p>
                 )}
                 {m.repoUrl && (
                   <a
                     href={m.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-3 inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--grid)] hover:underline"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[var(--grid)] hover:underline"
                   >
-                    <Code2 className="h-3.5 w-3.5" /> Source Repository
+                    Source Repository <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      {/* 07 — THE NEXUS */}
-      <section id="sector-07" className="py-16 sm:py-20 border-b border-[var(--border)]">
-        <SectionHeader
-          code="07"
-          title="The Nexus"
-          subtitle="Community leadership, workshops, campus events, and collaborative engineering squads."
-          rightSlot={<OrbHotspot orbNumber={7} />}
+        {/* 07 — THE NEXUS */}
+        <section id="sector-07" className="py-20 sm:py-24 border-b border-white/[0.08]">
+          <SectionHeading
+            index="07 // COMMUNITY & SQUADS"
+            title="The Nexus"
+            subtitle="Student technical community leadership, workshops, and collaborative hackathon squads."
+            rightSlot={<OrbHotspot orbNumber={7} />}
+          />
+
+          <div className="grid gap-8 md:grid-cols-2">
+            {NEXUS_INITIATIVES.map((init) => (
+              <div key={init.id} className="rounded-2xl bg-[#10141E] p-7 space-y-4">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[var(--vice)]">
+                    <Users className="h-4 w-4" />
+                    {init.role}
+                  </span>
+                  <span className="font-mono-tech text-[var(--muted)]">{init.timeframe}</span>
+                </div>
+                <div>
+                  <h3 className="font-display text-2xl font-bold text-[var(--text)]">
+                    {init.title}
+                  </h3>
+                  <p className="text-xs text-[var(--grid)] mt-1">{init.organization}</p>
+                </div>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">{init.description}</p>
+                <ul className="space-y-1.5 text-sm text-[var(--text)]/90 list-disc pl-4">
+                  {init.highlights.map((h, i) => (
+                    <li key={i}>{h}</li>
+                  ))}
+                </ul>
+                {init.repoUrl && (
+                  <a
+                    href={init.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--grid)] hover:underline"
+                  >
+                    Paradox Event Repo <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* 08 — CONTACT (Atmospheric Closing Chapter) */}
+      <section id="sector-08" className="relative overflow-hidden py-24 sm:py-28">
+        <img
+          src="/assets/images/ocean-drive-neon.webp"
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/85 to-[#080A0F]"
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {NEXUS_INITIATIVES.map((init) => (
-            <div
-              key={init.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4"
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+          <SectionHeading
+            index="08 // DIRECT CHANNELS"
+            title="Contact"
+            subtitle="Open to backend, platform engineering, SRE, and applied AI roles."
+            rightSlot={
+              <button
+                type="button"
+                onClick={() => {
+                  unlockEgg('EE-019');
+                  setActiveOverlay('lux');
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 bg-black/50 px-4 py-1.5 text-xs font-medium tracking-widest text-[var(--gold)] backdrop-blur-md hover:border-[var(--vice)] hover:text-[var(--vice)] transition-colors"
+                title="LUX Penthouse Lounge"
+              >
+                <img src="/assets/icons/lux.svg" alt="" className="h-3.5 w-3.5" />
+                LUX
+              </button>
+            }
+          />
+
+          <div className="grid gap-6 md:grid-cols-3">
+            <a
+              href={`mailto:${PROFILE.links.email}`}
+              className="rounded-2xl bg-[#10141E]/90 p-6 backdrop-blur-md hover:bg-[#171D2B] transition-colors"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--vice)]">
-                  <Users className="h-3.5 w-3.5" />
-                  {init.role}
-                </span>
-                <span className="font-mono-tech text-xs text-[var(--muted)]">{init.timeframe}</span>
-              </div>
-              <div>
-                <h3 className="font-display text-xl font-bold text-[var(--text)]">{init.title}</h3>
-                <p className="font-mono-tech text-xs text-[var(--grid)] mt-0.5">
-                  {init.organization}
-                </p>
-              </div>
-              <p className="text-sm text-[var(--muted)] leading-relaxed">{init.description}</p>
-              <ul className="space-y-1.5 text-sm text-[var(--text)]/90 list-disc pl-4">
-                {init.highlights.map((h, i) => (
-                  <li key={i}>{h}</li>
-                ))}
-              </ul>
-              {init.repoUrl && (
-                <a
-                  href={init.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--grid)] hover:underline"
-                >
-                  Paradox Event Repo <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 08 — CONTACT */}
-      <section id="sector-08" className="py-16 sm:py-24">
-        <SectionHeader
-          code="08"
-          title="Contact"
-          subtitle="Direct channels for backend, platform engineering, SRE, and applied AI opportunities."
-          rightSlot={
-            <button
-              type="button"
-              onClick={() => {
-                unlockEgg('EE-019');
-                setActiveOverlay('lux');
-              }}
-              className="rounded border border-[var(--gold)]/40 bg-[var(--surface)] px-3 py-1 font-mono-tech text-xs tracking-widest text-[var(--gold)] hover:border-[var(--vice)] hover:text-[var(--vice)] transition-colors"
-              title="LUX Penthouse Lounge"
+              <Mail className="h-5 w-5 text-[var(--vice)] mb-3" />
+              <p className="text-xs uppercase tracking-wider text-[var(--muted)]">Direct Email</p>
+              <p className="mt-1 font-display text-lg font-semibold text-[var(--text)] break-all">
+                {PROFILE.links.email}
+              </p>
+            </a>
+            <a
+              href={PROFILE.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-2xl bg-[#10141E]/90 p-6 backdrop-blur-md hover:bg-[#171D2B] transition-colors"
             >
-              LUX
-            </button>
-          }
-        />
-
-        <div className="grid gap-6 md:grid-cols-3">
-          <a
-            href={`mailto:${PROFILE.links.email}`}
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--vice)] transition-colors"
-          >
-            <Mail className="h-5 w-5 text-[var(--vice)] mb-3" />
-            <p className="font-mono-tech text-xs uppercase text-[var(--muted)]">Direct Email</p>
-            <p className="mt-1 font-display text-base font-semibold text-[var(--text)] break-all">
-              {PROFILE.links.email}
-            </p>
-          </a>
-          <a
-            href={PROFILE.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--grid)] transition-colors"
-          >
-            <Github className="h-5 w-5 text-[var(--grid)] mb-3" />
-            <p className="font-mono-tech text-xs uppercase text-[var(--muted)]">GitHub</p>
-            <p className="mt-1 font-display text-base font-semibold text-[var(--text)]">
-              github.com/Pswaikar1742
-            </p>
-          </a>
-          <a
-            href={PROFILE.links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 hover:border-[var(--grid)] transition-colors"
-          >
-            <Linkedin className="h-5 w-5 text-[var(--grid)] mb-3" />
-            <p className="font-mono-tech text-xs uppercase text-[var(--muted)]">LinkedIn</p>
-            <p className="mt-1 font-display text-base font-semibold text-[var(--text)]">
-              in/prathmesh-waikar
-            </p>
-          </a>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/60 p-5">
-          <p className="text-xs text-[var(--muted)]">
-            Want to explore the Vice City Atlas or test secret commands (`163H`, `2002`, `LUX`, `GRID`)?
-          </p>
-          <button
-            type="button"
-            onClick={() => setActiveOverlay('terminal')}
-            className="inline-flex items-center gap-2 rounded border border-[var(--grid)]/40 bg-[var(--void)] px-3.5 py-2 font-mono-tech text-xs text-[var(--grid)] hover:border-[var(--grid)]"
-          >
-            <Terminal className="h-3.5 w-3.5" />
-            Open Terminal (~)
-          </button>
+              <Github className="h-5 w-5 text-[var(--grid)] mb-3" />
+              <p className="text-xs uppercase tracking-wider text-[var(--muted)]">GitHub</p>
+              <p className="mt-1 font-display text-lg font-semibold text-[var(--text)]">
+                github.com/Pswaikar1742
+              </p>
+            </a>
+            <a
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-2xl bg-[#10141E]/90 p-6 backdrop-blur-md hover:bg-[#171D2B] transition-colors"
+            >
+              <Linkedin className="h-5 w-5 text-[var(--grid)] mb-3" />
+              <p className="text-xs uppercase tracking-wider text-[var(--muted)]">LinkedIn</p>
+              <p className="mt-1 font-display text-lg font-semibold text-[var(--text)]">
+                in/prathmesh-waikar
+              </p>
+            </a>
+          </div>
         </div>
       </section>
     </div>

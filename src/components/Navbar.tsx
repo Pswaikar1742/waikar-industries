@@ -1,16 +1,33 @@
-import React, { useState } from 'react';
-import { Compass, Terminal, Trophy, Volume2, VolumeX, Menu, X, Eye, Sparkles } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  Compass,
+  Terminal,
+  Trophy,
+  Volume2,
+  VolumeX,
+  Menu,
+  X,
+  ChevronDown,
+  Sparkles,
+} from 'lucide-react';
 import { useDiscovery, type SectorId } from '../context/DiscoveryContext';
 
-const SECTORS: { id: SectorId; label: string }[] = [
+const ALL_SECTORS: { id: SectorId; label: string }[] = [
   { id: '00', label: 'Welcome' },
   { id: '01', label: 'Projects' },
   { id: '02', label: 'Operations' },
   { id: '03', label: 'Hall of Fame' },
-  { id: '04', label: 'Codex' },
-  { id: '05', label: 'Loadout' },
-  { id: '06', label: 'Journey' },
-  { id: '07', label: 'Nexus' },
+  { id: '04', label: 'The Codex' },
+  { id: '05', label: 'Technical Loadout' },
+  { id: '06', label: 'The Journey' },
+  { id: '07', label: 'The Nexus' },
+  { id: '08', label: 'Contact' },
+];
+
+const PRIMARY_LINKS: { id: SectorId; label: string }[] = [
+  { id: '01', label: 'Projects' },
+  { id: '02', label: 'Experience' },
+  { id: '04', label: 'Writing' },
   { id: '08', label: 'Contact' },
 ];
 
@@ -29,20 +46,31 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
     discoveredCount,
     implementedCount,
     wantedStars,
-    detectiveMode,
-    setDetectiveMode,
   } = useDiscovery();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sectorsOpen, setSectorsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setSectorsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   const handleSectorClick = (id: SectorId) => {
     setMobileOpen(false);
+    setSectorsOpen(false);
     onNavigateSector(id);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--void)]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        {/* Brand */}
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#080A0F]/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8">
+        {/* Compact Identity */}
         <div className="flex items-center gap-3">
           <a
             href="#sector-00"
@@ -50,29 +78,29 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
               e.preventDefault();
               handleSectorClick('00');
             }}
-            className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--grid)] rounded"
+            className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--grid)] rounded"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded border border-[var(--grid)]/40 bg-[var(--surface)] font-mono-tech text-xs font-semibold text-[var(--grid)] transition-colors group-hover:border-[var(--vice)] group-hover:text-[var(--vice)]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-[var(--vice)]/20 to-[var(--sunset)]/20 border border-white/10 font-display text-xs font-bold tracking-wider text-[var(--text)] group-hover:border-[var(--vice)]/60 transition-colors">
               WI
             </span>
             <div className="leading-tight">
-              <span className="block font-display text-sm font-bold tracking-tight text-[var(--text)]">
-                WAIKAR INDUSTRIES
+              <span className="block font-display text-sm font-semibold tracking-tight text-[var(--text)] whitespace-nowrap">
+                Prathmesh Waikar
               </span>
-              <span className="block font-mono-tech text-[10px] uppercase tracking-widest text-[var(--muted)]">
-                The Architect
+              <span className="block text-[11px] text-[var(--muted)] whitespace-nowrap">
+                Waikar Industries
               </span>
             </div>
           </a>
 
           {wantedStars > 0 && (
             <div
-              className="hidden sm:flex items-center gap-0.5 rounded border border-[var(--sunset)]/40 bg-[var(--surface)] px-2 py-0.5 text-[var(--sunset)]"
+              className="hidden sm:flex items-center gap-0.5 rounded-full bg-[var(--sunset)]/15 px-2.5 py-0.5 text-[var(--sunset)]"
               title={`Wanted Level: ${wantedStars}/6`}
               aria-label={`Wanted Level ${wantedStars} of 6`}
             >
               {Array.from({ length: wantedStars }).map((_, i) => (
-                <span key={i} className="text-xs leading-none">
+                <span key={i} className="text-[11px] leading-none">
                   ★
                 </span>
               ))}
@@ -80,45 +108,75 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
           )}
         </div>
 
-        {/* Desktop Sector Links */}
-        <nav aria-label="Primary sections" className="hidden lg:flex items-center gap-1">
-          {SECTORS.map((s) => {
-            const active = activeSector === s.id;
+        {/* Clean Primary Navigation */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+          {PRIMARY_LINKS.map((link) => {
+            const active = activeSector === link.id;
             return (
               <a
-                key={s.id}
-                href={`#sector-${s.id}`}
+                key={link.id}
+                href={`#sector-${link.id}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleSectorClick(s.id);
+                  handleSectorClick(link.id);
                 }}
-                className={`rounded px-2.5 py-1.5 font-mono-tech text-xs transition-colors ${
-                  active
-                    ? 'bg-[var(--surface-elevated)] text-[var(--grid)] border border-[var(--grid)]/30'
-                    : 'text-[var(--muted)] hover:text-[var(--text)]'
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  active ? 'text-[var(--text)]' : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
-                <span className="opacity-60 mr-1">{s.id}</span>
-                {s.label}
+                {link.label}
               </a>
             );
           })}
+
+          {/* Secondary 9-Sector Index Dropdown */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setSectorsOpen((o) => !o)}
+              aria-expanded={sectorsOpen}
+              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] whitespace-nowrap transition-colors"
+            >
+              Index <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+            </button>
+            {sectorsOpen && (
+              <div className="absolute right-0 mt-3 w-56 rounded-xl border border-white/10 bg-[#11151F]/95 p-2 shadow-2xl backdrop-blur-xl">
+                {ALL_SECTORS.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#sector-${s.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSectorClick(s.id);
+                    }}
+                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors ${
+                      activeSector === s.id
+                        ? 'bg-white/10 text-[var(--text)] font-medium'
+                        : 'text-[var(--muted)] hover:bg-white/5 hover:text-[var(--text)]'
+                    }`}
+                  >
+                    <span>{s.label}</span>
+                    <span className="font-mono-tech text-[10px] opacity-50">{s.id}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
-        {/* Controls */}
-        <div className="flex items-center gap-2">
-          {/* Mode Switcher */}
+        {/* Mode Switcher + Discreet Utilities */}
+        <div className="flex items-center gap-2.5">
           <div
             role="group"
             aria-label="Experience mode"
-            className="flex items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            className="flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5"
           >
             <button
               type="button"
               onClick={() => setMode('professional')}
-              className={`rounded px-2.5 py-1 font-mono-tech text-xs transition-colors ${
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                 mode === 'professional'
-                  ? 'bg-[var(--vice)] text-[#080A0F] font-semibold'
+                  ? 'bg-[var(--text)] text-[#080A0F]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
@@ -127,9 +185,10 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
             <button
               type="button"
               onClick={() => setMode('explore')}
-              className={`flex items-center gap-1 rounded px-2.5 py-1 font-mono-tech text-xs transition-colors ${
+              aria-label="Explore"
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${
                 mode === 'explore'
-                  ? 'bg-[var(--grid)] text-[#080A0F] font-semibold'
+                  ? 'bg-gradient-to-r from-[var(--vice)] to-[var(--sunset)] text-[#080A0F]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
@@ -138,64 +197,51 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
             </button>
           </div>
 
-          {/* Trophies */}
-          <button
-            type="button"
-            onClick={() => setActiveOverlay('trophies')}
-            className="flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-mono-tech text-xs text-[var(--gold)] hover:border-[var(--gold)]/50 transition-colors"
-            title="Explorer Trophies & Secrets"
-            aria-label={`Explorer Trophies: ${discoveredCount} of ${implementedCount} discovered`}
-          >
-            <Trophy className="h-3.5 w-3.5" />
-            <span>
-              {discoveredCount}/{implementedCount}
-            </span>
-          </button>
+          {/* Discreet Utility Cluster */}
+          <div className="hidden sm:flex items-center gap-1 border-l border-white/10 pl-2.5">
+            <button
+              type="button"
+              onClick={() => setActiveOverlay('trophies')}
+              className="flex items-center gap-1 rounded-full px-2 py-1.5 text-xs text-[var(--muted)] hover:bg-white/5 hover:text-[var(--gold)] transition-colors"
+              title="Explorer Trophies & Secrets"
+              aria-label={`Explorer Trophies: ${discoveredCount} of ${implementedCount} discovered`}
+            >
+              <Trophy className="h-3.5 w-3.5" />
+              <span className="font-mono-tech text-[11px]">
+                {discoveredCount}/{implementedCount}
+              </span>
+            </button>
 
-          {/* Terminal */}
-          <button
-            type="button"
-            onClick={() => setActiveOverlay('terminal')}
-            className="hidden sm:flex items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--muted)] hover:text-[var(--grid)] hover:border-[var(--grid)]/50 transition-colors"
-            title="Open Command Terminal (~)"
-            aria-label="Open Command Terminal"
-          >
-            <Terminal className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setActiveOverlay('terminal')}
+              className="rounded-full p-1.5 text-[var(--muted)] hover:bg-white/5 hover:text-[var(--grid)] transition-colors"
+              title="Command Terminal (~)"
+              aria-label="Open Command Terminal"
+            >
+              <Terminal className="h-3.5 w-3.5" />
+            </button>
 
-          {/* Detective Mode */}
-          <button
-            type="button"
-            onClick={() => setDetectiveMode(!detectiveMode)}
-            className={`hidden md:flex items-center justify-center rounded border p-1.5 transition-colors ${
-              detectiveMode
-                ? 'border-[var(--grid)] bg-[var(--grid)]/15 text-[var(--grid)]'
-                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]'
-            }`}
-            title="Toggle Detective / Architecture Telemetry"
-            aria-label="Toggle Detective Mode"
-            aria-pressed={detectiveMode}
-          >
-            <Eye className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              onClick={toggleSound}
+              className="rounded-full p-1.5 text-[var(--muted)] hover:bg-white/5 hover:text-[var(--text)] transition-colors"
+              title={soundEnabled ? 'Mute sound cues' : 'Enable subtle sound cues'}
+              aria-label={soundEnabled ? 'Mute sound cues' : 'Enable sound cues'}
+              aria-pressed={soundEnabled}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5 text-[var(--grid)]" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
 
-          {/* Sound Toggle (Opt-in, Muted by default) */}
-          <button
-            type="button"
-            onClick={toggleSound}
-            className="hidden sm:flex items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--muted)] hover:text-[var(--text)] transition-colors"
-            title={soundEnabled ? 'Mute sound cues' : 'Enable subtle sound cues'}
-            aria-label={soundEnabled ? 'Mute sound cues' : 'Enable sound cues'}
-            aria-pressed={soundEnabled}
-          >
-            {soundEnabled ? <Volume2 className="h-4 w-4 text-[var(--grid)]" /> : <VolumeX className="h-4 w-4" />}
-          </button>
-
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="lg:hidden flex items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--text)]"
+            className="lg:hidden rounded-lg border border-white/10 p-1.5 text-[var(--text)]"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -204,11 +250,11 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+        <div className="lg:hidden border-t border-white/10 bg-[#0D111A] px-4 py-4">
           <div className="grid grid-cols-2 gap-1.5 mb-3">
-            {SECTORS.map((s) => (
+            {ALL_SECTORS.map((s) => (
               <a
                 key={s.id}
                 href={`#sector-${s.id}`}
@@ -216,24 +262,24 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
                   e.preventDefault();
                   handleSectorClick(s.id);
                 }}
-                className={`rounded px-3 py-2 font-mono-tech text-xs ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium ${
                   activeSector === s.id
-                    ? 'bg-[var(--surface-elevated)] text-[var(--grid)] border border-[var(--grid)]/30'
+                    ? 'bg-white/10 text-[var(--text)]'
                     : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
-                {s.id} // {s.label}
+                {s.label}
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 setActiveOverlay('terminal');
               }}
-              className="flex items-center gap-1.5 rounded border border-[var(--border)] px-2.5 py-1.5 font-mono-tech text-xs text-[var(--text)]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <Terminal className="h-3.5 w-3.5 text-[var(--grid)]" />
               Terminal
@@ -241,15 +287,19 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
             <button
               type="button"
               onClick={toggleSound}
-              className="flex items-center gap-1.5 rounded border border-[var(--border)] px-2.5 py-1.5 font-mono-tech text-xs text-[var(--text)]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-[var(--text)]"
             >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[var(--grid)]" /> : <VolumeX className="h-3.5 w-3.5" />}
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5 text-[var(--grid)]" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
               {soundEnabled ? 'Sound On' : 'Sound Off'}
             </button>
             <button
               type="button"
               onClick={toggleReducedMotion}
-              className="flex items-center gap-1.5 rounded border border-[var(--border)] px-2.5 py-1.5 font-mono-tech text-xs text-[var(--text)]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-[var(--text)]"
             >
               <Sparkles className="h-3.5 w-3.5 text-[var(--sunset)]" />
               {reducedMotion ? 'Motion: Reduced' : 'Motion: Standard'}

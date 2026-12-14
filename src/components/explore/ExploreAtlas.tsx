@@ -10,6 +10,7 @@ import { CODEX_ENTRIES } from '../../data/codex';
 import { LOADOUT } from '../../data/loadout';
 import { JOURNEY } from '../../data/journey';
 import { NEXUS_INITIATIVES } from '../../data/nexus';
+import { ArchitectureVisual } from '../diagrams/ArchitectureVisual';
 
 interface AtlasNode {
   id: SectorId;
@@ -17,19 +18,18 @@ interface AtlasNode {
   district: string;
   x: number;
   y: number;
-  accent: string;
 }
 
 const ATLAS_NODES: AtlasNode[] = [
-  { id: '00', label: 'Welcome', district: 'Ocean Beach', x: 18, y: 26, accent: 'var(--vice)' },
-  { id: '01', label: 'Projects', district: 'Downtown Grid', x: 48, y: 22, accent: 'var(--grid)' },
-  { id: '02', label: 'Operations', district: 'Port Ops', x: 78, y: 28, accent: 'var(--sunset)' },
-  { id: '03', label: 'Hall of Fame', district: 'Star Island', x: 24, y: 54, accent: 'var(--gold)' },
-  { id: '04', label: 'Codex', district: 'Observatory', x: 52, y: 50, accent: 'var(--grid)' },
-  { id: '05', label: 'Loadout', district: 'Armory Bay', x: 82, y: 56, accent: 'var(--vice)' },
-  { id: '06', label: 'Journey', district: 'Causeway', x: 20, y: 80, accent: 'var(--sunset)' },
-  { id: '07', label: 'Nexus', district: 'Maverick Plaza', x: 52, y: 78, accent: 'var(--vice)' },
-  { id: '08', label: 'Contact', district: 'LUX Penthouse', x: 80, y: 82, accent: 'var(--gold)' },
+  { id: '00', label: 'Welcome', district: 'Ocean Beach', x: 18, y: 26 },
+  { id: '01', label: 'Projects', district: 'Downtown Grid', x: 48, y: 22 },
+  { id: '02', label: 'Operations', district: 'Port Ops', x: 78, y: 28 },
+  { id: '03', label: 'Hall of Fame', district: 'Star Island', x: 24, y: 54 },
+  { id: '04', label: 'Codex', district: 'Observatory', x: 52, y: 50 },
+  { id: '05', label: 'Loadout', district: 'Armory Bay', x: 82, y: 56 },
+  { id: '06', label: 'Journey', district: 'Causeway', x: 20, y: 80 },
+  { id: '07', label: 'Nexus', district: 'Maverick Plaza', x: 52, y: 78 },
+  { id: '08', label: 'Contact', district: 'LUX Penthouse', x: 80, y: 82 },
 ];
 
 interface ExploreAtlasProps {
@@ -48,9 +48,11 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
     setMode,
     setActiveOverlay,
     markProjectRead,
+    discoveredIds,
   } = useDiscovery();
 
   const [transitionPhase, setTransitionPhase] = useState<'idle' | 'zoom-out' | 'dive-in'>('idle');
+  const [chocolateFound, setChocolateFound] = useState(() => discoveredIds.includes('EE-008'));
 
   const handleSectorSwitch = (targetId: SectorId) => {
     unlockEgg('EE-006');
@@ -70,20 +72,19 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
   const syncPct = Math.round((visitedSectors.length / ATLAS_NODES.length) * 100);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
-      {/* Atlas Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--grid)]/40 bg-[var(--void)] text-[var(--grid)]">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 space-y-8">
+      {/* Atlas Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#10141E] p-5 border border-white/[0.06]">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--vice)]/20 to-[var(--grid)]/20 text-[var(--grid)]">
             <Compass className="h-5 w-5" />
           </div>
           <div>
             <h1 className="font-display text-lg font-bold text-[var(--text)]">
               Vice City Atlas — Explore Mode
             </h1>
-            <p className="font-mono-tech text-xs text-[var(--muted)]">
-              Synchronization: {syncPct}% ({visitedSectors.length}/9 sectors) • Active: {currentNode.id}{' '}
-              {currentNode.district}
+            <p className="text-xs text-[var(--muted)]">
+              Synchronization: <span className="text-[var(--grid)] font-medium">{syncPct}%</span> ({visitedSectors.length}/9 districts) • Active: {currentNode.district}
             </p>
           </div>
         </div>
@@ -95,10 +96,10 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
               setGuidingWind(!guidingWind);
               unlockEgg('EE-047');
             }}
-            className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 font-mono-tech text-xs transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               guidingWind
-                ? 'border-[var(--grid)] bg-[var(--grid)]/15 text-[var(--grid)]'
-                : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)]'
+                ? 'bg-[var(--grid)]/15 text-[var(--grid)]'
+                : 'bg-white/[0.04] text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >
             <Wind className="h-3.5 w-3.5" />
@@ -107,7 +108,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           <button
             type="button"
             onClick={() => setActiveOverlay('terminal')}
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-white/[0.08]"
           >
             <Terminal className="h-3.5 w-3.5 text-[var(--grid)]" />
             Terminal
@@ -115,7 +116,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           <button
             type="button"
             onClick={() => setMode('professional')}
-            className="inline-flex items-center gap-1.5 rounded bg-[var(--vice)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[#080A0F]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text)] px-3.5 py-1.5 text-xs font-semibold text-[#080A0F]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Professional View
@@ -123,70 +124,86 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
         </div>
       </div>
 
-      {/* Interactive Atlas Map */}
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--grid)]/30 bg-[#080A0F] p-4 sm:p-6">
-        {/* Tron / Vice City SVG Grid */}
+      {/* Cinematic Coastal Night Atlas Map */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080A0F] p-5 sm:p-8 shadow-2xl">
+        {/* Aerial Coastal Night Map Photo */}
+        <img
+          src="/assets/images/miami-aerial-night.webp"
+          alt="Aerial coastal night view of Miami districts"
+          loading="lazy"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080A0F]/65 via-[#080A0F]/45 to-[#080A0F]/90"
+        />
+
+        {/* Tron District Grid Overlay */}
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
         >
           <defs>
-            <pattern id="atlasGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <pattern id="atlasGrid" width="12.5" height="12.5" patternUnits="userSpaceOnUse">
               <path
-                d="M 10 0 L 0 0 0 10"
+                d="M 12.5 0 L 0 0 0 12.5"
                 fill="none"
                 stroke="var(--grid)"
-                strokeWidth="0.15"
-                strokeOpacity="0.45"
+                strokeWidth="0.14"
+                strokeOpacity="0.4"
               />
             </pattern>
-            <linearGradient id="viceGlow" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="var(--vice)" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="var(--sunset)" stopOpacity="0.06" />
-            </linearGradient>
           </defs>
-          <rect width="100" height="100" fill="url(#viceGlow)" />
           <rect width="100" height="100" fill="url(#atlasGrid)" />
-          {/* Transit lines between nodes */}
           <polyline
             points="18,26 48,22 78,28 82,56 52,50 24,54 20,80 52,78 80,82"
             fill="none"
             stroke="var(--grid)"
             strokeWidth="0.35"
             strokeDasharray="1.5 1.5"
-            strokeOpacity="0.55"
+            strokeOpacity="0.65"
           />
         </svg>
 
-        {/* Guiding Wind subtle drifting particles */}
+        {/* Guiding Wind drifting particles */}
         {guidingWind && !reducedMotion && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             {[1, 2, 3, 4, 5].map((i) => (
               <motion.span
                 key={i}
                 initial={{ x: '-10%', y: `${i * 18}%`, opacity: 0 }}
-                animate={{ x: '110%', y: `${i * 18 - 6}%`, opacity: [0, 0.7, 0] }}
+                animate={{ x: '110%', y: `${i * 18 - 6}%`, opacity: [0, 0.75, 0] }}
                 transition={{ duration: 4 + i * 0.6, repeat: Infinity, ease: 'linear' }}
-                className="absolute h-1 w-8 rounded-full bg-gradient-to-r from-transparent via-[var(--grid)] to-transparent"
+                className="absolute h-1 w-10 rounded-full bg-gradient-to-r from-transparent via-[var(--grid)] to-transparent"
               />
             ))}
           </div>
         )}
 
-        {/* Inconspicuous Vice City Building Window (EE-008 Chocolate Egg) */}
+        {/* Concealed Ocean Drive Building Window (EE-008 Chocolate Egg) */}
         <button
           type="button"
-          onClick={() => unlockEgg('EE-008')}
+          onClick={() => {
+            setChocolateFound(true);
+            unlockEgg('EE-008');
+          }}
           title="Inconspicuous Ocean Drive Window"
           aria-label="Inspect inconspicuous Ocean Drive window"
-          className="absolute right-3 top-3 z-20 flex h-6 w-5 items-center justify-center rounded-t-sm border border-[var(--sunset)]/30 bg-[var(--surface)]/80 text-[10px] text-[var(--sunset)]/60 hover:border-[var(--sunset)] hover:text-[var(--sunset)] transition-colors"
+          className="absolute right-4 top-4 z-20 flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-[11px] text-[var(--sunset)] backdrop-blur-md hover:border-[var(--sunset)] transition-colors"
         >
-          ▪
+          {chocolateFound ? (
+            <>
+              <img src="/assets/icons/egg.svg" alt="Chocolate Egg" className="h-4 w-4" />
+              <span>Chocolate Egg</span>
+            </>
+          ) : (
+            <span>Ocean Drive Window</span>
+          )}
         </button>
 
-        <div className="relative z-10 h-64 sm:h-80 w-full">
+        <div className="relative z-10 h-72 sm:h-96 w-full">
           {ATLAS_NODES.map((node) => {
             const isActive = node.id === activeSector;
             const visited = visitedSectors.includes(node.id);
@@ -196,20 +213,20 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
                 type="button"
                 onClick={() => handleSectorSwitch(node.id)}
                 style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center focus:outline-none`}
+                className="absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center focus:outline-none"
               >
                 <span
-                  className={`flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 font-mono-tech text-xs font-bold transition-transform ${
+                  className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 font-display text-xs font-bold transition-all ${
                     isActive
-                      ? 'scale-110 border-[var(--vice)] bg-[var(--vice)] text-[#080A0F] shadow-[0_0_20px_rgba(255,79,163,0.45)]'
+                      ? 'scale-110 border-[var(--vice)] bg-[var(--vice)] text-[#080A0F] shadow-[0_0_24px_rgba(255,79,163,0.6)]'
                       : visited
-                      ? 'border-[var(--grid)] bg-[var(--surface)] text-[var(--grid)] group-hover:scale-105'
-                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] group-hover:border-[var(--text)]'
+                      ? 'border-[var(--grid)] bg-[#0B101B]/90 text-[var(--grid)] group-hover:scale-105'
+                      : 'border-white/25 bg-[#0B101B]/80 text-[var(--muted)] group-hover:border-white/60'
                   }`}
                 >
                   {node.id}
                 </span>
-                <span className="mt-1 rounded bg-[#080A0F]/90 px-1.5 py-0.5 font-mono-tech text-[10px] text-[var(--text)] whitespace-nowrap border border-[var(--border)]/60">
+                <span className="mt-1.5 rounded-md bg-[#080A0F]/90 px-2 py-0.5 text-[11px] font-medium text-[var(--text)] whitespace-nowrap backdrop-blur-sm">
                   {node.label}
                 </span>
               </button>
@@ -218,7 +235,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
         </div>
       </div>
 
-      {/* GTA V/VI Spatial Camera Transition Sector Content */}
+      {/* GTA V/VI Spatial Camera Transition Destination Panel */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeSector}
@@ -230,56 +247,60 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           }}
           exit={reducedMotion ? undefined : { opacity: 0, scale: 0.94 }}
           transition={{ duration: reducedMotion ? 0 : 0.25, ease: 'easeOut' }}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
+          className="rounded-2xl bg-[#10141E] p-6 sm:p-8 border border-white/[0.06]"
         >
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
             <div>
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[var(--grid)]">
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-[var(--sunset)]">
                 SECTOR {currentNode.id} // {currentNode.district}
               </span>
               <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[var(--text)]">
                 {currentNode.label}
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--sunset)]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--grid)]">
               <Sparkles className="h-3.5 w-3.5" />
-              Shared Verified Content
+              Verified Content
             </span>
           </div>
 
           {activeSector === '00' && (
             <div className="space-y-4">
-              <p className="text-lg font-display font-semibold text-[var(--text)]">{PROFILE.name}</p>
-              <p className="text-sm text-[var(--muted)] max-w-2xl">{PROFILE.summary}</p>
-              <p className="font-mono-tech text-xs text-[var(--vice)]">
-                {PROFILE.education.degree} • {PROFILE.education.institution} ({PROFILE.education.expectedGraduation})
+              <p className="text-xl font-display font-bold text-[var(--text)]">{PROFILE.name}</p>
+              <p className="text-sm text-[var(--muted)] max-w-2xl leading-relaxed">
+                {PROFILE.summary}
+              </p>
+              <p className="text-xs font-medium text-[var(--sunset)]">
+                {PROFILE.education.degree} • {PROFILE.education.institution} (
+                {PROFILE.education.expectedGraduation})
               </p>
             </div>
           )}
 
           {activeSector === '01' && (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2">
               {PROJECTS.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--void)]/60 p-4 flex flex-col justify-between"
+                  className="rounded-xl bg-[#0A0D14] p-4 flex flex-col justify-between space-y-4"
                 >
+                  <ArchitectureVisual projectId={p.id} projectName={p.name} />
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono-tech mb-1">
-                      <span className="text-[var(--grid)]">{p.code}</span>
+                    <div className="flex items-center justify-between text-xs mb-1">
+                      <span className="font-mono-tech text-[var(--grid)]">{p.code}</span>
                       <span className="text-[var(--muted)]">{p.timeframe}</span>
                     </div>
                     <h3 className="font-display text-lg font-bold text-[var(--text)]">{p.name}</h3>
                     <p className="mt-1 text-xs text-[var(--muted)]">{p.tagline}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between">
+                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.06]">
                     <button
                       type="button"
                       onClick={() => {
                         markProjectRead(p.id);
                         onSelectProject(p);
                       }}
-                      className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--grid)] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text)] hover:text-[var(--vice)]"
                     >
                       Case Study <ChevronRight className="h-3.5 w-3.5" />
                     </button>
@@ -287,7 +308,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
                       href={p.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--text)]"
+                      className="inline-flex items-center gap-1 text-xs text-[var(--muted)] hover:text-[var(--text)]"
                     >
                       <Github className="h-3.5 w-3.5" /> Repo
                     </a>
@@ -298,14 +319,14 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           )}
 
           {activeSector === '02' && (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2">
               {OPERATIONS.map((op) => (
-                <div key={op.id} className="rounded-xl border border-[var(--border)] bg-[var(--void)]/60 p-4">
+                <div key={op.id} className="border-l-2 border-[var(--sunset)]/50 pl-4 space-y-1.5">
                   <h3 className="font-display text-lg font-bold text-[var(--text)]">{op.role}</h3>
-                  <p className="font-mono-tech text-xs text-[var(--grid)]">
+                  <p className="text-xs font-medium text-[var(--grid)]">
                     {op.organization} • {op.period}
                   </p>
-                  <p className="mt-2 text-sm text-[var(--muted)]">{op.summary}</p>
+                  <p className="text-sm text-[var(--muted)]">{op.summary}</p>
                 </div>
               ))}
             </div>
@@ -314,9 +335,16 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           {activeSector === '03' && (
             <div className="grid gap-4 sm:grid-cols-2">
               {REAL_ACHIEVEMENTS.map((a) => (
-                <div key={a.id} className="rounded-xl border border-[var(--gold)]/30 bg-[var(--void)]/60 p-4">
-                  <p className="font-mono-tech text-xs text-[var(--gold)]">{a.rank} • {a.year}</p>
-                  <h3 className="font-display text-base font-bold text-[var(--text)] mt-1">{a.title}</h3>
+                <div
+                  key={a.id}
+                  className="rounded-xl bg-[#0A0D14] p-4 border-t-2 border-[var(--gold)]/60"
+                >
+                  <p className="text-xs font-semibold text-[var(--gold)]">
+                    {a.rank} • {a.year}
+                  </p>
+                  <h3 className="font-display text-base font-bold text-[var(--text)] mt-1">
+                    {a.title}
+                  </h3>
                   <p className="text-xs text-[var(--muted)] mt-1">{a.detail}</p>
                 </div>
               ))}
@@ -326,9 +354,13 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           {activeSector === '04' && (
             <div className="grid gap-4 sm:grid-cols-2">
               {CODEX_ENTRIES.map((c) => (
-                <div key={c.id} className="rounded-xl border border-[var(--border)] bg-[var(--void)]/60 p-4">
-                  <p className="font-mono-tech text-xs text-[var(--grid)]">{c.kind} • {c.year}</p>
-                  <h3 className="font-display text-base font-bold text-[var(--text)] mt-1">{c.title}</h3>
+                <div key={c.id} className="rounded-xl bg-[#0A0D14] p-4">
+                  <p className="text-xs font-medium text-[var(--grid)]">
+                    {c.kind} • {c.year}
+                  </p>
+                  <h3 className="font-display text-base font-bold text-[var(--text)] mt-1">
+                    {c.title}
+                  </h3>
                   <p className="text-xs text-[var(--muted)] mt-1">{c.summary}</p>
                 </div>
               ))}
@@ -336,10 +368,12 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           )}
 
           {activeSector === '05' && (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {LOADOUT.map((cat) => (
-                <div key={cat.id} className="rounded-xl border border-[var(--border)] bg-[var(--void)]/60 p-4">
-                  <h3 className="font-mono-tech text-xs uppercase text-[var(--vice)] mb-2">{cat.label}</h3>
+                <div key={cat.id} className="space-y-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--vice)]">
+                    {cat.label}
+                  </h3>
                   <ul className="space-y-1 text-xs text-[var(--text)]">
                     {cat.items.map((item) => (
                       <li key={item.name}>• {item.name}</li>
@@ -351,12 +385,12 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           )}
 
           {activeSector === '06' && (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {JOURNEY.map((j) => (
-                <div key={j.id} className="rounded-xl border border-[var(--border)] bg-[var(--void)]/60 p-4">
+                <div key={j.id} className="border-l border-white/15 pl-4">
                   <span className="font-mono-tech text-xs text-[var(--sunset)]">{j.date}</span>
                   <h3 className="font-display text-base font-bold text-[var(--text)]">{j.title}</h3>
-                  <p className="text-xs text-[var(--muted)] mt-1">{j.description}</p>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">{j.description}</p>
                 </div>
               ))}
             </div>
@@ -365,9 +399,11 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           {activeSector === '07' && (
             <div className="grid gap-4 sm:grid-cols-2">
               {NEXUS_INITIATIVES.map((n) => (
-                <div key={n.id} className="rounded-xl border border-[var(--border)] bg-[var(--void)]/60 p-4">
-                  <span className="font-mono-tech text-xs text-[var(--vice)]">{n.role}</span>
-                  <h3 className="font-display text-lg font-bold text-[var(--text)] mt-1">{n.title}</h3>
+                <div key={n.id} className="rounded-xl bg-[#0A0D14] p-4">
+                  <span className="text-xs font-medium text-[var(--vice)]">{n.role}</span>
+                  <h3 className="font-display text-lg font-bold text-[var(--text)] mt-1">
+                    {n.title}
+                  </h3>
                   <p className="text-xs text-[var(--muted)] mt-1">{n.description}</p>
                 </div>
               ))}
@@ -378,7 +414,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
             <div className="flex flex-wrap gap-4">
               <a
                 href={`mailto:${PROFILE.links.email}`}
-                className="rounded-lg border border-[var(--border)] bg-[var(--void)] px-4 py-3 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--vice)]"
+                className="rounded-xl bg-[#0A0D14] px-4 py-3 text-xs font-medium text-[var(--text)] hover:text-[var(--vice)]"
               >
                 {PROFILE.links.email}
               </a>
@@ -386,7 +422,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
                 href={PROFILE.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--void)] px-4 py-3 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A0D14] px-4 py-3 text-xs font-medium text-[var(--text)] hover:text-[var(--grid)]"
               >
                 GitHub <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -394,7 +430,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
                 href={PROFILE.links.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--void)] px-4 py-3 font-mono-tech text-xs text-[var(--text)] hover:border-[var(--grid)]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A0D14] px-4 py-3 text-xs font-medium text-[var(--text)] hover:text-[var(--grid)]"
               >
                 LinkedIn <ExternalLink className="h-3.5 w-3.5" />
               </a>
