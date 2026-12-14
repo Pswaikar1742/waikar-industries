@@ -45,12 +45,29 @@ try {
 
   const meta = await page.evaluate(() => ({
     ogTitle: document.querySelector('meta[property="og:title"]')?.getAttribute('content'),
+    ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content'),
+    canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
     twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content'),
     icon: document.querySelector('link[rel="icon"]')?.getAttribute('href'),
   }));
   assert.ok(meta.ogTitle && meta.ogTitle.includes('Prathmesh'), 'OG title missing');
+  assert.ok(meta.ogImage && meta.ogImage.startsWith('https://'), 'OG image must be absolute URL');
+  assert.ok(meta.canonical && meta.canonical.startsWith('https://'), 'Canonical URL missing');
   assert.equal(meta.twitterCard, 'summary_large_image', 'Twitter card missing');
   assert.equal(meta.icon, '/assets/icons/grid.svg', 'Favicon missing');
+
+  for (const path of ['robots.txt', 'sitemap.xml']) {
+    const r = await page.request.get(`${BASE}${path}`);
+    assert.equal(r.status(), 200, `${path} must return HTTP 200`);
+  }
+
+  // Shareable project URL check (?project=teleduct)
+  const sharePage = await ctx.newPage();
+  await sharePage.goto(`${BASE}?project=teleduct`, { waitUntil: 'networkidle' });
+  await sharePage.waitForSelector('#project-drawer-title');
+  const sharedTitle = await sharePage.locator('#project-drawer-title').textContent();
+  assert.equal(sharedTitle, 'TeleDuct', 'Shareable URL ?project=teleduct must open TeleDuct drawer');
+  await sharePage.close();
 
   const pdfResp = await page.request.get(`${BASE}Prathmesh_Waikar_Resume.pdf`);
   assert.equal(pdfResp.status(), 200, 'Resume PDF must return HTTP 200');

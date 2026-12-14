@@ -3,7 +3,7 @@ import { DiscoveryProvider, useDiscovery, type SectorId } from './context/Discov
 import { Navbar } from './components/Navbar';
 import { ProfessionalSections } from './components/sections/ProfessionalSections';
 import { DiscoveryToastStack } from './components/DiscoveryToast';
-import type { ProjectCaseStudy } from './data/projects';
+import { PROJECTS, type ProjectCaseStudy } from './data/projects';
 
 const ExploreAtlas = lazy(() =>
   import('./components/explore/ExploreAtlas').then((m) => ({ default: m.ExploreAtlas }))
@@ -27,10 +27,27 @@ const CreditsModal = lazy(() =>
 const VALID_SECTORS: SectorId[] = ['00', '01', '02', '03', '04', '05', '06', '07', '08'];
 
 const PortfolioShell: React.FC = () => {
-  const { mode, markSectorVisited, reducedMotion, toggleReducedMotion, soundEnabled, toggleSound } =
+  const { mode, markSectorVisited, reducedMotion, toggleReducedMotion, soundEnabled, toggleSound, winterMode } =
     useDiscovery();
-  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const slug = new URLSearchParams(window.location.search).get('project');
+    return slug ? (PROJECTS.find((p) => p.id === slug) ?? null) : null;
+  });
   const [creditsOpen, setCreditsOpen] = useState(false);
+
+  const handleSelectProject = useCallback((project: ProjectCaseStudy | null) => {
+    setSelectedProject(project);
+    const url = new URL(window.location.href);
+    if (project) {
+      url.searchParams.set('project', project.id);
+      document.title = `${project.name} — Prathmesh Suresh Waikar | Waikar Industries`;
+    } else {
+      url.searchParams.delete('project');
+      document.title = 'Prathmesh Suresh Waikar — The Architect | Waikar Industries';
+    }
+    window.history.pushState(null, '', url.toString());
+  }, []);
 
   // Idle-prefetch ExploreAtlas chunk after initial paint so mode switching is instant
   useEffect(() => {
@@ -91,7 +108,7 @@ const PortfolioShell: React.FC = () => {
       <main id="main-content" className="flex-1 min-h-[84vh]">
         {mode === 'professional' ? (
           <ProfessionalSections
-            onSelectProject={setSelectedProject}
+            onSelectProject={handleSelectProject}
             onNavigateSector={navigateSector}
           />
         ) : (
@@ -102,7 +119,7 @@ const PortfolioShell: React.FC = () => {
               </div>
             }
           >
-            <ExploreAtlas onSelectProject={setSelectedProject} />
+            <ExploreAtlas onSelectProject={handleSelectProject} />
           </Suspense>
         )}
       </main>
@@ -131,13 +148,19 @@ const PortfolioShell: React.FC = () => {
       </footer>
 
       <Suspense fallback={null}>
-        <ProjectDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <ProjectDrawer project={selectedProject} onClose={() => handleSelectProject(null)} />
         <CommandTerminal />
         <TrophyDrawer />
         <SecretOverlays onNavigateSector={navigateSector} />
         <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
       </Suspense>
       <DiscoveryToastStack />
+      {winterMode && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-30 border-4 border-sky-200/20 shadow-[inset_0_0_80px_rgba(186,230,253,0.16)]"
+        />
+      )}
     </div>
   );
 };

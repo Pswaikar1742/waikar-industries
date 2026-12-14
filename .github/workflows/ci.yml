@@ -2,12 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main, 'phase-5/**']
+    branches: [main, 'phase-5/**', 'v1.1/**']
   pull_request:
     branches: [main]
 
 jobs:
-  build-and-typecheck:
+  build-and-e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +18,5 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
+      - run: npx playwright install chromium
+      - run: npm run test:e2e

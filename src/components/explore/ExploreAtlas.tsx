@@ -126,13 +126,16 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
 
       {/* Cinematic Coastal Night Atlas Map */}
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080A0F] p-5 sm:p-8 shadow-2xl">
-        {/* Aerial Coastal Night Map Photo */}
-        <img
-          src="/assets/images/miami-aerial-night.webp"
-          alt="Aerial coastal night view of Miami districts"
-          loading="lazy"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-        />
+        {/* Aerial Coastal Night Map Photo (Mobile Optimized) */}
+        <picture>
+          <source media="(max-width: 640px)" srcSet="/assets/images/miami-aerial-night-mobile.webp" />
+          <img
+            src="/assets/images/miami-aerial-night.webp"
+            alt="Aerial coastal night view of Miami districts"
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          />
+        </picture>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080A0F]/65 via-[#080A0F]/45 to-[#080A0F]/90"
@@ -182,7 +185,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           </div>
         )}
 
-        {/* Concealed Ocean Drive Building Window (EE-008 Chocolate Egg) */}
+        {/* Illustrated Art-Deco Building Facade & Concealed Window (EE-008 Chocolate Egg) */}
         <button
           type="button"
           onClick={() => {
@@ -191,15 +194,22 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
           }}
           title="Inconspicuous Ocean Drive Window"
           aria-label="Inspect inconspicuous Ocean Drive window"
-          className="absolute right-4 top-4 z-20 flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-[11px] text-[var(--sunset)] backdrop-blur-md hover:border-[var(--sunset)] transition-colors"
+          className="group absolute right-4 top-4 z-20 flex flex-col items-center rounded-t-xl border border-[var(--vice)]/40 bg-[#120D1A]/85 px-3 py-2 backdrop-blur-md hover:border-[var(--sunset)] transition-colors"
         >
+          <svg viewBox="0 0 48 24" className="h-5 w-10 mb-1" aria-hidden="true">
+            <rect x="2" y="4" width="44" height="18" rx="2" fill="#1C1429" stroke="#FF4FA3" strokeWidth="1.2" />
+            <rect x="8" y="8" width="10" height="10" fill={chocolateFound ? '#FF9955' : '#00E5FF'} fillOpacity={chocolateFound ? 0.9 : 0.35} />
+            <rect x="30" y="8" width="10" height="10" fill="#00E5FF" fillOpacity="0.3" />
+          </svg>
           {chocolateFound ? (
-            <>
-              <img src="/assets/icons/egg.svg" alt="Chocolate Egg" className="h-4 w-4" />
-              <span>Chocolate Egg</span>
-            </>
+            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[var(--sunset)]">
+              <img src="/assets/icons/egg.svg" alt="Chocolate Egg" className="h-3.5 w-3.5" />
+              Chocolate Egg
+            </span>
           ) : (
-            <span>Ocean Drive Window</span>
+            <span className="text-[10px] text-[var(--muted)] group-hover:text-white">
+              Ocean View
+            </span>
           )}
         </button>
 

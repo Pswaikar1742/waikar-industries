@@ -16,6 +16,7 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
   const { activeOverlay, setActiveOverlay, soundEnabled, discoveredIds, setTheme, unlockEgg } =
     useDiscovery();
   const [savedStamp, setSavedStamp] = useState<string | null>(null);
+  const [station, setStation] = useState<'Wave 103' | 'Fever 105' | 'Flash FM'>('Wave 103');
 
   useEffect(() => {
     if (activeOverlay === 'none' || activeOverlay === 'terminal' || activeOverlay === 'trophies') return;
@@ -110,7 +111,32 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               ))}
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-[#3B2029] pt-4">
+            {/* Vice FM Station Switcher */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/[0.03] px-3.5 py-2.5">
+              <span className="font-mono-tech text-[11px] text-[var(--vice)]">VICE FM // {station}</span>
+              <div className="flex items-center gap-1.5">
+                {(['Wave 103', 'Fever 105', 'Flash FM'] as const).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => {
+                      setStation(st);
+                      playNote(st === 'Wave 103' ? 220 : st === 'Fever 105' ? 277.18 : 329.63);
+                      unlockEgg('EE-022');
+                    }}
+                    className={`rounded px-2 py-1 text-[10px] font-medium transition-colors ${
+                      station === st
+                        ? 'bg-[#E11D48] text-white'
+                        : 'bg-white/5 text-[#B8A3AA] hover:text-white'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between border-t border-[#3B2029] pt-4">
               <button
                 type="button"
                 onClick={() => setTheme('vice')}

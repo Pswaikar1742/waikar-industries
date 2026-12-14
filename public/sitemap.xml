@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://waikar-industries.vercel.app/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://waikar-industries.vercel.app/?project=teleduct</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waikar-industries.vercel.app/?project=greenscale</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waikar-industries.vercel.app/?project=seaquel</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waikar-industries.vercel.app/?project=aegis-verify</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://waikar-industries.vercel.app/?project=auditforge</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>
