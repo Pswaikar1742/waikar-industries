@@ -111,7 +111,9 @@ try {
   await page.getByRole('button', { name: 'Holocron', exact: true }).click();
   await page.getByRole('button', { name: /Inspect Companion Cube/i }).click();
   await page.getByRole('button', { name: 'Raven', exact: true }).click();
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Firefly', exact: true }).click();
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: /Light Bonfire Checkpoint/i }).click();
   await page.getByRole('button', { name: /Inspect Vintage Journal/i }).click();
   await page.getByRole('button', { name: /Inspect Field Intel/i }).click();

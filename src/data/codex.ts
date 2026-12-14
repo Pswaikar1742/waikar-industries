@@ -1,14 +1,42 @@
 export interface CodexEntry {
   id: string;
   title: string;
-  kind: 'Accepted Paper (Pending Publication)' | 'Technical Study' | 'Interactive Presentation' | 'Quantum Experiment';
+  kind:
+    | 'Published Book'
+    | 'Technical Handbook'
+    | 'Accepted Paper (Pending Publication)'
+    | 'Technical Study'
+    | 'Interactive Presentation'
+    | 'Quantum Experiment';
   year: string;
   summary: string;
   topics: string[];
   repoUrl: string;
+  downloadUrl?: string;
 }
 
 export const CODEX_ENTRIES: CodexEntry[] = [
+  {
+    id: 'daccs-codex-book',
+    title: 'THE DAACCS CODEX — The Engineer’s Field Manual for the AI Era',
+    kind: 'Published Book',
+    year: '2026',
+    summary:
+      '27-page technical field manual authored by Prathmesh Suresh Waikar (First Edition, 2026) covering Agentic AI, RAG, Vector Databases, MCP, Function Calling, Agentic Security & Governance, and DevOps/Infrastructure.',
+    topics: ['Agentic AI', 'MCP', 'RAG', 'DevOps & Infrastructure', '27 Pages'],
+    repoUrl: 'https://github.com/Pswaikar1742',
+    downloadUrl: '/DACCS_Codex_Book.pdf',
+  },
+  {
+    id: 'systems-model-handbook',
+    title: 'The Systems & Model Intelligence Handbook',
+    kind: 'Technical Handbook',
+    year: 'Nov 2026',
+    summary:
+      '18-module engineering reference spanning neural-network mathematics, Transformer Q/K/V mechanics, GPU serving physics, Linux/Kubernetes, eBPF/OpenTelemetry SRE, and AI infrastructure governance.',
+    topics: ['Transformers', 'GPU Serving', 'Kubernetes', 'eBPF / OTel', '18 Modules'],
+    repoUrl: 'https://github.com/Pswaikar1742',
+  },
   {
     id: 'punecon-30',
     title: 'IEEE PuneCon 2026 Paper #30 — Enterprise Agentic AI Architectural Bottlenecks',

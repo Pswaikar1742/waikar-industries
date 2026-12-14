@@ -13,8 +13,16 @@ const PIANO_NOTES = [
 export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
   onNavigateSector,
 }) => {
-  const { activeOverlay, setActiveOverlay, soundEnabled, discoveredIds, setTheme, unlockEgg } =
-    useDiscovery();
+  const {
+    activeOverlay,
+    setActiveOverlay,
+    soundEnabled,
+    discoveredIds,
+    setTheme,
+    unlockEgg,
+    winterMode,
+    setWinterMode,
+  } = useDiscovery();
   const [savedStamp, setSavedStamp] = useState<string | null>(null);
   const [station, setStation] = useState<'Wave 103' | 'Fever 105' | 'Flash FM'>('Wave 103');
 
@@ -347,6 +355,118 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
                 LEAVEMEALONE • 115 • IDDQD • OVERCLOCK
               </p>
             </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeOverlay === 'raven') {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Raven and Sealed Letter"
+        onClick={() => setActiveOverlay('none')}
+      >
+        <div
+          className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-[#0D1017] shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="relative h-48 w-full overflow-hidden">
+            <img
+              src="/assets/images/raven-perched.webp"
+              alt="Common Raven perched"
+              className="h-full w-full object-cover opacity-75"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0D1017]" />
+            <button
+              type="button"
+              onClick={() => setActiveOverlay('none')}
+              className="absolute right-4 top-4 rounded-full bg-black/60 p-1.5 text-[var(--muted)] hover:text-white"
+              aria-label="Close raven letter"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <span className="absolute bottom-3 left-6 font-mono-tech text-xs uppercase tracking-widest text-[var(--gold)]">
+              Citadel Dispatch // EE-024
+            </span>
+          </div>
+          <div className="p-6 pt-3 space-y-4">
+            <p className="text-sm italic text-[var(--text)]/90 leading-relaxed">
+              “A system’s architecture is judged not by its happiest path, but by how its
+              guardrails hold when winter arrives.”
+            </p>
+            <div className="flex items-center justify-between pt-2 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  unlockEgg('EE-025');
+                  setWinterMode(!winterMode);
+                }}
+                className="rounded-lg bg-sky-500/20 border border-sky-400/40 px-3.5 py-2 text-xs font-medium text-sky-200 hover:bg-sky-500/30"
+              >
+                {winterMode ? 'Disable Winter Frost' : 'Summon Winter Frost'}
+              </button>
+              <span className="font-mono-tech text-[11px] text-[var(--muted)]">Valar Morghulis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeOverlay === 'lost-memories') {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Lost Memories Archive"
+        onClick={() => setActiveOverlay('none')}
+      >
+        <div
+          className="w-full max-w-lg overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#0B100E] shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="relative h-48 w-full overflow-hidden">
+            <img
+              src="/assets/images/lost-memories-forest.webp"
+              alt="Sunlight filtering through forest mist"
+              className="h-full w-full object-cover opacity-70"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0B100E]" />
+            <button
+              type="button"
+              onClick={() => setActiveOverlay('none')}
+              className="absolute right-4 top-4 rounded-full bg-black/60 p-1.5 text-[var(--muted)] hover:text-white"
+              aria-label="Close lost memories"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <span className="absolute bottom-3 left-6 font-mono-tech text-xs uppercase tracking-widest text-emerald-400">
+              Firefly Archive // EE-031
+            </span>
+          </div>
+          <div className="p-6 pt-3 space-y-3">
+            <h3 className="font-display text-lg font-bold text-white">
+              Early Experiments & Forgotten Builds
+            </h3>
+            <ul className="space-y-2 text-xs text-[var(--muted)] list-disc pl-4">
+              <li>
+                <strong className="text-[var(--text)]">DOOM (1993) Python Raycaster (Apr 2025):</strong>{' '}
+                Pygame pseudo-3D renderer with enemy AI and controller input.
+              </li>
+              <li>
+                <strong className="text-[var(--text)]">DAA Mind-Map Editor (Apr 2025):</strong>{' '}
+                Built an interactive browser mind-map editor instead of studying Algorithms manually.
+              </li>
+              <li>
+                <strong className="text-[var(--text)]">KubeGreen Evaluation (Jan 2026):</strong>{' '}
+                First Kubernetes sleep/wake testbed that led directly to GreenScale.
+              </li>
+            </ul>
           </div>
         </div>
       </div>

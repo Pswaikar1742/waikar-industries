@@ -12,7 +12,9 @@ export type OverlayId =
   | 'dev-room'
   | 'briefing'
   | 'dossier'
-  | 'typewriter';
+  | 'typewriter'
+  | 'raven'
+  | 'lost-memories';
 
 export interface DiscoveryToast {
   uid: string;

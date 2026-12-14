@@ -581,12 +581,13 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                     {entry.topics.join(' · ')}
                   </span>
                   <a
-                    href={entry.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={entry.downloadUrl ?? entry.repoUrl}
+                    target={entry.downloadUrl ? undefined : '_blank'}
+                    rel={entry.downloadUrl ? undefined : 'noreferrer'}
+                    download={entry.downloadUrl ? 'DACCS_Codex_Book.pdf' : undefined}
                     className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--grid)] shrink-0 ml-3"
                   >
-                    Read <ArrowUpRight className="h-3.5 w-3.5" />
+                    {entry.downloadUrl ? 'Download PDF' : 'Read'} <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -661,7 +662,10 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 <OrbHotspot orbNumber={6} />
                 <button
                   type="button"
-                  onClick={() => unlockEgg('EE-024')}
+                  onClick={() => {
+                    unlockEgg('EE-024');
+                    setActiveOverlay('raven');
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)]"
                   title="Three-Eyed Raven"
                 >
@@ -670,7 +674,10 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => unlockEgg('EE-031')}
+                  onClick={() => {
+                    unlockEgg('EE-031');
+                    setActiveOverlay('lost-memories');
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--sunset)]"
                   title="Firefly Light"
                 >
