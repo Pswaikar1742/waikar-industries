@@ -1,97 +1,96 @@
 export interface RadioTrack {
   id: string;
   title: string;
-  subtitle: string;
-  bpm: number;
-  wave: OscillatorType;
-  notes: number[];
+  artist: string;
+  album: string;
   durationLabel: string;
+  youtubeId: string;
+  officialUrl: string;
 }
 
 /**
- * 9 original Web Audio API synthwave & orchestral motifs for Vice FM.
- * Authored in-repo with zero third-party copyrighted audio recordings.
+ * Curated 9-track Vice FM playlist using authorized YouTube embeds and official listening links.
  */
 export const RADIO_TRACKS: RadioTrack[] = [
   {
     id: 'my-only-vice',
     title: 'My Only Vice',
-    subtitle: 'Original Synthwave Motif',
-    bpm: 112,
-    wave: 'triangle',
-    notes: [220, 261.63, 329.63, 392.0, 440, 392.0, 329.63, 293.66],
-    durationLabel: '0:16',
+    artist: 'Justice & The Weeknd',
+    album: 'Grand Theft Auto VI: Original Score',
+    durationLabel: '5:00',
+    youtubeId: '8HbTVEnDTAU',
+    officialUrl: 'https://www.youtube.com/watch?v=8HbTVEnDTAU',
   },
   {
     id: 'run-away-with-me',
     title: 'Run Away With Me',
-    subtitle: 'Original Neon Sax-Synth',
-    bpm: 120,
-    wave: 'sawtooth',
-    notes: [246.94, 293.66, 369.99, 440, 493.88, 440, 369.99, 293.66],
-    durationLabel: '0:16',
+    artist: 'Carly Rae Jepsen',
+    album: 'Emotion (Deluxe Expanded Edition)',
+    durationLabel: '4:12',
+    youtubeId: 'TeccAtqd5K8',
+    officialUrl: 'https://www.youtube.com/watch?v=TeccAtqd5K8',
   },
   {
     id: 'cry-for-me',
     title: 'Cry For Me',
-    subtitle: 'Original Midnight Arp',
-    bpm: 108,
-    wave: 'triangle',
-    notes: [196.0, 233.08, 293.66, 349.23, 392.0, 349.23, 293.66, 233.08],
-    durationLabel: '0:16',
+    artist: 'The Weeknd',
+    album: 'Hurry Up Tomorrow',
+    durationLabel: '3:44',
+    youtubeId: 'wnTz65qqxI0',
+    officialUrl: 'https://www.youtube.com/watch?v=wnTz65qqxI0',
   },
   {
     id: 'flower-in-a-hurricane',
-    title: 'Flower in a Hurricane',
-    subtitle: 'Original Ambient Pulse',
-    bpm: 102,
-    wave: 'sine',
-    notes: [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63],
-    durationLabel: '0:16',
+    title: 'Flower In A Hurricane',
+    artist: 'Justice, Tame Impala, SZA & King Gizzard',
+    album: 'From GTAVI',
+    durationLabel: '3:41',
+    youtubeId: 'vUw0fWWWP1Y',
+    officialUrl: 'https://www.youtube.com/watch?v=vUw0fWWWP1Y',
   },
   {
     id: 'odenango',
-    title: 'Odenango',
-    subtitle: 'Original Coastal Groove',
-    bpm: 118,
-    wave: 'triangle',
-    notes: [220, 277.18, 329.63, 440, 329.63, 277.18, 246.94, 220],
-    durationLabel: '0:16',
+    title: 'Odnogo (Slowed)',
+    artist: 'DJ BRATT',
+    album: 'Odnogo (Slowed & Sped Up Edition)',
+    durationLabel: '2:47',
+    youtubeId: 'QCRQ-o-vWE0',
+    officialUrl: 'https://www.youtube.com/watch?v=QCRQ-o-vWE0',
   },
   {
     id: 'pepas',
     title: 'Pepas',
-    subtitle: 'Original High-Tempo Brass Synth',
-    bpm: 128,
-    wave: 'sawtooth',
-    notes: [293.66, 349.23, 440, 523.25, 587.33, 523.25, 440, 349.23],
-    durationLabel: '0:16',
+    artist: 'Farruko',
+    album: 'Pepas',
+    durationLabel: '4:54',
+    youtubeId: 'y8trd3gjJt0',
+    officialUrl: 'https://www.youtube.com/watch?v=y8trd3gjJt0',
   },
   {
     id: 'major-iqbal-entry',
     title: 'Major Iqbal Entry',
-    subtitle: 'Original Tactical Theme',
-    bpm: 110,
-    wave: 'square',
-    notes: [164.81, 196.0, 246.94, 293.66, 329.63, 293.66, 246.94, 196.0],
-    durationLabel: '0:16',
+    artist: 'RED',
+    album: 'Dhurandhar (ISI Theme)',
+    durationLabel: '0:23',
+    youtubeId: '_DWBB9IdGK4',
+    officialUrl: 'https://www.youtube.com/watch?v=_DWBB9IdGK4',
   },
   {
     id: 'goty-orchestra-2026',
     title: 'Game of the Year Orchestra 2026',
-    subtitle: 'Original Overture Pad',
-    bpm: 96,
-    wave: 'triangle',
-    notes: [196.0, 246.94, 293.66, 392.0, 493.88, 392.0, 293.66, 246.94],
-    durationLabel: '0:16',
+    artist: 'The Game Awards Orchestra',
+    album: 'The Game Awards 2026',
+    durationLabel: '3:53',
+    youtubeId: '7rfORHOYT28',
+    officialUrl: 'https://www.youtube.com/watch?v=7rfORHOYT28',
   },
   {
     id: 'orchestra-goty',
     title: 'Orchestra Game of the Year',
-    subtitle: 'Original Finale Fanfare',
-    bpm: 100,
-    wave: 'triangle',
-    notes: [261.63, 329.63, 392.0, 523.25, 659.25, 523.25, 392.0, 329.63],
-    durationLabel: '0:16',
+    artist: 'The Game Awards Orchestra',
+    album: 'The Game Awards 2025',
+    durationLabel: '3:52',
+    youtubeId: 'VpMqNkRu1CA',
+    officialUrl: 'https://www.youtube.com/watch?v=VpMqNkRu1CA',
   },
 ];

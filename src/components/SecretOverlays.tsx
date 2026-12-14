@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { X, Sparkles, ShieldAlert, Save, DoorOpen, Radio, Play, Pause, SkipBack, SkipForward } from 'lucide-react';
+import { X, Sparkles, ShieldAlert, Save, DoorOpen, Radio, Play, Pause, SkipBack, SkipForward, ExternalLink } from 'lucide-react';
 import { useDiscovery, type SectorId } from '../context/DiscoveryContext';
 import { RADIO_TRACKS } from '../data/radio';
 
@@ -26,6 +26,7 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
     setWinterMode,
     radioPlaying,
     radioTrackIndex,
+    radioError,
     currentRadioTrack,
     toggleRadio,
     selectRadioTrack,
@@ -375,8 +376,21 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
                     <p className="font-display text-sm font-semibold text-white truncate">
                       {currentRadioTrack.title}
                     </p>
+                    <p className="text-[11px] text-white/75 truncate">
+                      {currentRadioTrack.artist} • {currentRadioTrack.album}
+                    </p>
                   </div>
                   <div className="flex items-center gap-1.5">
+                    <a
+                      href={currentRadioTrack.officialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-lg border border-white/15 bg-black/50 p-1.5 text-white hover:border-[var(--grid)]"
+                      title="Open official recording on YouTube"
+                      aria-label="Open official recording on YouTube"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
                     <button
                       type="button"
                       onClick={prevRadioTrack}
@@ -405,6 +419,19 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
                   </div>
                 </div>
               </div>
+              {radioError && (
+                <div className="mx-3 mt-2 flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-[11px] text-amber-200">
+                  <span>{radioError}</span>
+                  <a
+                    href={currentRadioTrack.officialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="shrink-0 underline hover:text-white"
+                  >
+                    Listen Officially
+                  </a>
+                </div>
+              )}
               <div className="grid gap-1.5 p-3 sm:grid-cols-3">
                 {RADIO_TRACKS.map((track, idx) => {
                   const active = idx === radioTrackIndex;

@@ -123,11 +123,48 @@ interface DiscoveryContextValue {
   platinumUnlocked: boolean;
   radioPlaying: boolean;
   radioTrackIndex: number;
+  radioError: string | null;
   currentRadioTrack: RadioTrack;
   toggleRadio: () => void;
+  pauseRadio: () => void;
   selectRadioTrack: (index: number) => void;
   nextRadioTrack: () => void;
   prevRadioTrack: () => void;
+  finaleEmbedOpen: boolean;
+  setFinaleEmbedOpen: (open: boolean) => void;
+}
+
+interface YTPlayerInstance {
+  loadVideoById: (videoId: string) => void;
+  playVideo: () => void;
+  pauseVideo: () => void;
+  mute: () => void;
+  unMute: () => void;
+  getPlayerState: () => number;
+  destroy: () => void;
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        el: HTMLElement,
+        opts: {
+          height?: string | number;
+          width?: string | number;
+          host?: string;
+          videoId: string;
+          playerVars?: Record<string, string | number>;
+          events?: {
+            onReady?: (e: { target: YTPlayerInstance }) => void;
+            onStateChange?: (e: { data: number; target: YTPlayerInstance }) => void;
+            onError?: () => void;
+          };
+        }
+      ) => YTPlayerInstance;
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
 }
 
 const DiscoveryContext = createContext<DiscoveryContextValue | null>(null);
@@ -151,9 +188,14 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [toasts, setToasts] = useState<DiscoveryToast[]>([]);
   const [radioPlaying, setRadioPlaying] = useState(false);
   const [radioTrackIndex, setRadioTrackIndex] = useState(0);
-  const radioCtxRef = useRef<AudioContext | null>(null);
-  const radioTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const radioStepRef = useRef(0);
+  const [radioActivated, setRadioActivated] = useState(false);
+  const [radioError, setRadioError] = useState<string | null>(null);
+  const [finaleEmbedOpen, setFinaleEmbedOpenState] = useState(false);
+  const ytHostRef = useRef<HTMLDivElement | null>(null);
+  const ytPlayerRef = useRef<YTPlayerInstance | null>(null);
+  const ytReadyRef = useRef(false);
+  const desiredPlayRef = useRef(false);
+  const loadedTrackIdRef = useRef<string | null>(null);
 
   // Keep synchronous ref aligned with persisted state
   useEffect(() => {
@@ -536,33 +578,27 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     ]
   );
 
-  const unlockRadioAudio = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!radioCtxRef.current || radioCtxRef.current.state === 'closed') {
-        radioCtxRef.current = new AudioCtx();
+  const pauseRadio = useCallback(() => {
+    desiredPlayRef.current = false;
+    setRadioPlaying(false);
+    if (ytReadyRef.current && ytPlayerRef.current) {
+      try {
+        ytPlayerRef.current.pauseVideo();
+      } catch {
+        // ignore player errors
       }
-      if (radioCtxRef.current.state === 'suspended') {
-        void radioCtxRef.current.resume().catch(() => {});
-      }
-    } catch {
-      // ignore WebAudio restrictions
     }
   }, []);
 
-  const stopRadioEngine = useCallback(() => {
-    if (radioTimerRef.current) {
-      clearInterval(radioTimerRef.current);
-      radioTimerRef.current = null;
-    }
-    if (radioCtxRef.current && radioCtxRef.current.state === 'running') {
-      void radioCtxRef.current.suspend().catch(() => {});
-    }
-  }, []);
+  const setFinaleEmbedOpen = useCallback(
+    (open: boolean) => {
+      if (open) {
+        pauseRadio();
+      }
+      setFinaleEmbedOpenState(open);
+    },
+    [pauseRadio]
+  );
 
   const resetDiscovery = useCallback(() => {
     discoveredRef.current = new Set();
@@ -571,122 +607,183 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setDetectiveMode(false);
     setGuidingWind(false);
     setWinterMode(false);
-    setRadioPlaying(false);
+    setRadioError(null);
+    setFinaleEmbedOpenState(false);
+    pauseRadio();
     setRadioTrackIndex(0);
-    radioStepRef.current = 0;
-    stopRadioEngine();
-  }, [stopRadioEngine]);
+    loadedTrackIdRef.current = null;
+  }, [pauseRadio]);
 
-  // Persistent original Web Audio Vice FM Radio synthesizer (loops sequentially across all 9 tracks)
+  // Mount persistent authorized YouTube IFrame Player API only after first user radio interaction
   useEffect(() => {
-    if (!radioPlaying || !soundEnabled) {
-      stopRadioEngine();
+    if (!radioActivated || typeof window === 'undefined') return;
+
+    const initPlayer = () => {
+      if (!ytHostRef.current || ytPlayerRef.current || !window.YT?.Player) return;
+      const initialTrack = RADIO_TRACKS[radioTrackIndex] ?? RADIO_TRACKS[0];
+      loadedTrackIdRef.current = initialTrack.youtubeId;
+      ytPlayerRef.current = new window.YT.Player(ytHostRef.current, {
+        height: 1,
+        width: 1,
+        host: 'https://www.youtube-nocookie.com',
+        videoId: initialTrack.youtubeId,
+        playerVars: {
+          autoplay: desiredPlayRef.current ? 1 : 0,
+          controls: 0,
+          rel: 0,
+          playsinline: 1,
+          enablejsapi: 1,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady: (e) => {
+            ytReadyRef.current = true;
+            if (!soundEnabled) {
+              e.target.mute();
+            } else {
+              e.target.unMute();
+            }
+            if (desiredPlayRef.current) {
+              e.target.playVideo();
+            }
+          },
+          onStateChange: (e) => {
+            // 0 = ENDED, 1 = PLAYING, 2 = PAUSED
+            if (e.data === 1) {
+              setRadioPlaying(true);
+              setRadioError(null);
+            } else if (e.data === 2) {
+              setRadioPlaying(false);
+            } else if (e.data === 0) {
+              desiredPlayRef.current = true;
+              setRadioTrackIndex((idx) => (idx + 1) % RADIO_TRACKS.length);
+            }
+          },
+          onError: () => {
+            setRadioPlaying(false);
+            desiredPlayRef.current = false;
+            setRadioError('Embedded playback unavailable for this track — open official link.');
+          },
+        },
+      });
+    };
+
+    if (window.YT?.Player) {
+      initPlayer();
       return;
     }
 
+    const prevCb = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prevCb?.();
+      initPlayer();
+    };
+
+    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => {
+        setRadioPlaying(false);
+        desiredPlayRef.current = false;
+        setRadioError('YouTube player script blocked or offline — use official track link.');
+      };
+      document.head.appendChild(script);
+    }
+  }, [radioActivated]);
+
+  // Sync track changes & play/pause/mute with YouTube IFrame Player
+  useEffect(() => {
+    if (!ytReadyRef.current || !ytPlayerRef.current) return;
+    const player = ytPlayerRef.current;
     const track = RADIO_TRACKS[radioTrackIndex] ?? RADIO_TRACKS[0];
-    const stepMs = Math.round((60 / track.bpm / 2) * 1000);
-    radioStepRef.current = 0;
-
-    const playStep = () => {
-      const ctx = radioCtxRef.current;
-      if (!ctx || ctx.state !== 'running') return;
-      try {
-        const step = radioStepRef.current;
-        const noteFreq = track.notes[step % track.notes.length];
-        const now = ctx.currentTime;
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = track.wave;
-        osc.frequency.setValueAtTime(noteFreq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.18, stepMs / 1000 - 0.02));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + Math.max(0.2, stepMs / 1000));
-
-        // Subtle bass pulse on every 4th step
-        if (step % 4 === 0) {
-          const bass = ctx.createOscillator();
-          const bassGain = ctx.createGain();
-          bass.type = 'sine';
-          bass.frequency.setValueAtTime(track.notes[0] / 2, now);
-          bassGain.gain.setValueAtTime(0.001, now);
-          bassGain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
-          bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          bass.connect(bassGain);
-          bassGain.connect(ctx.destination);
-          bass.start(now);
-          bass.stop(now + 0.38);
+    try {
+      if (!soundEnabled) {
+        player.mute();
+        player.pauseVideo();
+        return;
+      }
+      player.unMute();
+      if (loadedTrackIdRef.current !== track.youtubeId) {
+        loadedTrackIdRef.current = track.youtubeId;
+        setRadioError(null);
+        if (desiredPlayRef.current) {
+          player.loadVideoById(track.youtubeId);
         }
-      } catch {
-        // ignore audio scheduling errors
+      } else if (desiredPlayRef.current) {
+        player.playVideo();
+      } else {
+        player.pauseVideo();
       }
-
-      radioStepRef.current += 1;
-      if (radioStepRef.current >= 32) {
-        radioStepRef.current = 0;
-        setRadioTrackIndex((idx) => (idx + 1) % RADIO_TRACKS.length);
-      }
-    };
-
-    playStep();
-    radioTimerRef.current = setInterval(playStep, stepMs);
-    return () => {
-      if (radioTimerRef.current) {
-        clearInterval(radioTimerRef.current);
-        radioTimerRef.current = null;
-      }
-    };
-  }, [radioPlaying, radioTrackIndex, soundEnabled, stopRadioEngine]);
+    } catch {
+      // ignore player sync errors
+    }
+  }, [radioTrackIndex, radioPlaying, soundEnabled]);
 
   useEffect(() => {
     if (!soundEnabled && radioPlaying) {
+      desiredPlayRef.current = false;
       setRadioPlaying(false);
     }
   }, [soundEnabled, radioPlaying]);
 
   const toggleRadio = useCallback(() => {
-    unlockRadioAudio();
+    setFinaleEmbedOpenState(false);
+    setRadioActivated(true);
+    setRadioError(null);
     setRadioPlaying((prev) => {
       const next = !prev;
+      desiredPlayRef.current = next;
       if (next && !soundEnabled) {
         setSoundEnabled(true);
       }
+      if (ytReadyRef.current && ytPlayerRef.current) {
+        try {
+          if (next) {
+            ytPlayerRef.current.unMute();
+            ytPlayerRef.current.playVideo();
+          } else {
+            ytPlayerRef.current.pauseVideo();
+          }
+        } catch {
+          // ignore
+        }
+      }
       return next;
     });
-  }, [soundEnabled, unlockRadioAudio]);
+  }, [soundEnabled]);
 
   const selectRadioTrack = useCallback(
     (index: number) => {
-      unlockRadioAudio();
       const safe = ((index % RADIO_TRACKS.length) + RADIO_TRACKS.length) % RADIO_TRACKS.length;
-      radioStepRef.current = 0;
+      setFinaleEmbedOpenState(false);
+      setRadioActivated(true);
+      setRadioError(null);
+      desiredPlayRef.current = true;
       setRadioTrackIndex(safe);
       setRadioPlaying(true);
       if (!soundEnabled) setSoundEnabled(true);
+      const track = RADIO_TRACKS[safe];
+      if (ytReadyRef.current && ytPlayerRef.current && track) {
+        try {
+          loadedTrackIdRef.current = track.youtubeId;
+          ytPlayerRef.current.unMute();
+          ytPlayerRef.current.loadVideoById(track.youtubeId);
+        } catch {
+          // ignore
+        }
+      }
     },
-    [soundEnabled, unlockRadioAudio]
+    [soundEnabled]
   );
 
   const nextRadioTrack = useCallback(() => {
-    unlockRadioAudio();
-    radioStepRef.current = 0;
-    setRadioTrackIndex((idx) => (idx + 1) % RADIO_TRACKS.length);
-    setRadioPlaying(true);
-    if (!soundEnabled) setSoundEnabled(true);
-  }, [soundEnabled, unlockRadioAudio]);
+    selectRadioTrack(radioTrackIndex + 1);
+  }, [radioTrackIndex, selectRadioTrack]);
 
   const prevRadioTrack = useCallback(() => {
-    unlockRadioAudio();
-    radioStepRef.current = 0;
-    setRadioTrackIndex((idx) => (idx - 1 + RADIO_TRACKS.length) % RADIO_TRACKS.length);
-    setRadioPlaying(true);
-    if (!soundEnabled) setSoundEnabled(true);
-  }, [soundEnabled, unlockRadioAudio]);
+    selectRadioTrack(radioTrackIndex - 1);
+  }, [radioTrackIndex, selectRadioTrack]);
 
   return (
     <DiscoveryContext.Provider
@@ -701,8 +798,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         toggleSound: () => {
           if (soundEnabled) {
             setSoundEnabled(false);
-            setRadioPlaying(false);
-            stopRadioEngine();
+            pauseRadio();
           } else {
             setSoundEnabled(true);
           }
@@ -737,14 +833,26 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         platinumUnlocked,
         radioPlaying,
         radioTrackIndex,
+        radioError,
         currentRadioTrack: RADIO_TRACKS[radioTrackIndex] ?? RADIO_TRACKS[0],
         toggleRadio,
+        pauseRadio,
         selectRadioTrack,
         nextRadioTrack,
         prevRadioTrack,
+        finaleEmbedOpen,
+        setFinaleEmbedOpen,
       }}
     >
       {children}
+      {radioActivated && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0"
+        >
+          <div ref={ytHostRef} id="vice-fm-yt-host" />
+        </div>
+      )}
     </DiscoveryContext.Provider>
   );
 };
