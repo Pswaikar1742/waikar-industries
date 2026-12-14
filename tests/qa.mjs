@@ -173,9 +173,14 @@ try {
   await page.waitForSelector('text=The Platinum Protocol (39/40 discoveries)');
   await page.getByRole('button', { name: /Enter Room/i }).click();
   await page.waitForSelector('text=Exclusive Dev Room Radio');
-  // Verify Dev Room Radio: Play, Next, Prev, Pause
+  // Verify Dev Room Radio: Play mounts authorized YouTube IFrame host, Next, Prev, Pause
   await page.getByRole('button', { name: 'Play Dev Room Radio' }).click();
   await page.getByRole('button', { name: 'Pause Dev Room Radio' }).waitFor({ state: 'visible' });
+  assert.equal(
+    await page.locator('script[src="https://www.youtube.com/iframe_api"]').count(),
+    1,
+    'YouTube IFrame API script must load on explicit Play'
+  );
   await page.getByRole('button', { name: 'Next radio track' }).click();
   await page.waitForSelector('text=Run Away With Me');
   await page.getByRole('button', { name: 'Previous radio track' }).click();
@@ -197,15 +202,14 @@ try {
   await finaleDialog.getByText(/End Credits \/\/ Waikar Industries/i).waitFor({ state: 'visible' });
   assert.equal(await page.getByRole('button', { name: 'Site-wide Vice FM Radio' }).count(), 1, 'Site-wide Radio must unlock at 40/40');
 
-  // Audio controls: Mute -> Synth Muted, Unmute -> Play Finale Synth; YouTube embed loads only on click
-  await finaleDialog.getByRole('button', { name: /Mute audio cues/i }).click();
-  await finaleDialog.getByRole('button', { name: /Synth Muted/i }).waitFor({ state: 'visible' });
-  await finaleDialog.getByRole('button', { name: /Unmute audio cues/i }).click();
-  await finaleDialog.getByRole('button', { name: /Play Finale Synth/i }).waitFor({ state: 'visible' });
+  // Audio controls: Start Site Radio inside finale, then Load YouTube Player -> must pause Site Radio to prevent simultaneous playback
+  await finaleDialog.getByRole('button', { name: /Play Site Radio/i }).click();
+  await finaleDialog.getByRole('button', { name: /Pause Radio:/i }).waitFor({ state: 'visible' });
   assert.equal(await finaleDialog.locator('iframe').count(), 0, 'YouTube iframe must not load before user click');
   await finaleDialog.getByRole('button', { name: /Load YouTube Player/i }).click();
   const ytSrc = await finaleDialog.locator('iframe').getAttribute('src');
-  assert.match(ytSrc || '', /youtube-nocookie\.com\/embed\/7rfORHOYT28/, 'Authorized YouTube embed must load on click');
+  assert.match(ytSrc || '', /youtube-nocookie\.com\/embed\/8HbTVEnDTAU/, 'Authorized YouTube embed for My Only Vice must load on click');
+  await page.locator('[aria-label="Site-wide Vice FM Radio"][aria-pressed="false"]').waitFor({ state: 'visible' });
 
   await page.keyboard.press('Escape');
   await finaleDialog.waitFor({ state: 'hidden' });

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   X,
   Trophy,
@@ -6,7 +6,6 @@ import {
   SkipForward,
   Music,
   Play,
-  Square,
   VolumeX,
   Volume2,
   ExternalLink,
@@ -29,86 +28,30 @@ export const PlatinumProtocolModal: React.FC = () => {
     toggleSound,
     reducedMotion,
     radioPlaying,
+    radioError,
     currentRadioTrack,
     toggleRadio,
     nextRadioTrack,
+    finaleEmbedOpen,
+    setFinaleEmbedOpen,
   } = useDiscovery();
 
   const [stage, setStage] = useState<FinaleStage>('mission');
-  const [synthPlaying, setSynthPlaying] = useState(false);
-  const [embedLoaded, setEmbedLoaded] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-
-  const stopSynth = useCallback(() => {
-    if (audioCtxRef.current) {
-      try {
-        void audioCtxRef.current.close();
-      } catch {
-        // ignore close errors
-      }
-      audioCtxRef.current = null;
-    }
-    setSynthPlaying(false);
-  }, []);
-
-  const playFinaleSynth = useCallback(() => {
-    if (!soundEnabled) return;
-    stopSynth();
-    try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const ctx = new AudioCtx();
-      audioCtxRef.current = ctx;
-      setSynthPlaying(true);
-
-      // Original Vice City-inspired minor-9th synthwave arpeggio (A3 - C4 - E4 - G4 - B4 - E5 - B4 - G4)
-      const freqs = [220, 261.63, 329.63, 392.0, 493.88, 659.25, 493.88, 392.0];
-      const now = ctx.currentTime;
-      freqs.forEach((f, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(f, now + idx * 0.22);
-        gain.gain.setValueAtTime(0.001, now + idx * 0.22);
-        gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.22 + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.48);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + idx * 0.22);
-        osc.stop(now + idx * 0.22 + 0.52);
-      });
-
-      const totalMs = freqs.length * 220 + 550;
-      setTimeout(() => {
-        if (audioCtxRef.current === ctx) {
-          stopSynth();
-        }
-      }, totalMs);
-    } catch {
-      setSynthPlaying(false);
-    }
-  }, [soundEnabled, stopSynth]);
-
-  // Stop synth immediately if sound is muted or modal closes
-  useEffect(() => {
-    if (!soundEnabled || activeOverlay !== 'platinum') {
-      stopSynth();
-    }
-  }, [soundEnabled, activeOverlay, stopSynth]);
 
   // Focus management & stage reset when opening
   useEffect(() => {
     if (activeOverlay === 'platinum') {
       previousFocusRef.current = document.activeElement as HTMLElement | null;
       setStage(reducedMotion ? 'finale' : 'mission');
-      setEmbedLoaded(false);
+      setFinaleEmbedOpen(false);
       setTimeout(() => closeBtnRef.current?.focus(), 20);
     } else if (previousFocusRef.current) {
       previousFocusRef.current.focus();
       previousFocusRef.current = null;
     }
-  }, [activeOverlay, reducedMotion]);
+  }, [activeOverlay, reducedMotion, setFinaleEmbedOpen]);
 
   // Auto-advance COD mission sequence when not reduced-motion
   useEffect(() => {
@@ -351,44 +294,17 @@ export const PlatinumProtocolModal: React.FC = () => {
                   >
                     Next Track
                   </button>
-                  {soundEnabled ? (
-                    <button
-                      type="button"
-                      onClick={synthPlaying ? stopSynth : playFinaleSynth}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--vice)] px-3.5 py-2 text-xs font-semibold text-[#080A0F] hover:opacity-90"
-                    >
-                      {synthPlaying ? (
-                        <>
-                          <Square className="h-3.5 w-3.5" /> Stop Finale Synth
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-3.5 w-3.5" /> Play Finale Synth
-                        </>
-                      )}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-[var(--muted)] cursor-not-allowed"
-                      title="Unmute sound above to play synth cue"
-                    >
-                      <VolumeX className="h-3.5 w-3.5" /> Synth Muted
-                    </button>
-                  )}
-
                   <button
                     type="button"
-                    onClick={() => setEmbedLoaded((v) => !v)}
+                    onClick={() => setFinaleEmbedOpen(!finaleEmbedOpen)}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--grid)]/40 bg-[var(--grid)]/10 px-3.5 py-2 text-xs font-medium text-[var(--grid)] hover:bg-[var(--grid)]/20"
                   >
                     <Play className="h-3.5 w-3.5" />
-                    {embedLoaded ? 'Hide YouTube Player' : 'Load YouTube Player'}
+                    {finaleEmbedOpen ? 'Hide YouTube Player' : 'Load YouTube Player'}
                   </button>
 
                   <a
-                    href="https://youtu.be/7rfORHOYT28?si=VjDbYZTaef4j5-PT"
+                    href={currentRadioTrack.officialUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-2 text-xs text-[var(--text)] hover:border-[var(--grid)]"
@@ -406,11 +322,25 @@ export const PlatinumProtocolModal: React.FC = () => {
                   </a>
                 </div>
 
-                {embedLoaded && (
+                {radioError && (
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                    <span>{radioError}</span>
+                    <a
+                      href={currentRadioTrack.officialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="shrink-0 underline hover:text-white"
+                    >
+                      Open Official Track
+                    </a>
+                  </div>
+                )}
+
+                {finaleEmbedOpen && (
                   <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
                     <iframe
                       title="Music Enthusiast Finale Track (YouTube)"
-                      src="https://www.youtube-nocookie.com/embed/7rfORHOYT28?rel=0"
+                      src={`https://www.youtube-nocookie.com/embed/${currentRadioTrack.youtubeId}?rel=0`}
                       className="aspect-video w-full"
                       allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
