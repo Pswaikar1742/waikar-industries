@@ -775,21 +775,42 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             rightSlot={<OrbHotspot orbNumber={7} />}
           />
 
-          <div className="relative mb-10 h-40 sm:h-48 overflow-hidden rounded-2xl">
-            <img
-              src="/assets/images/boulevard-neon.webp"
-              alt="Neon Miami Beach Boulevard at night"
-              loading="lazy"
-              className="h-full w-full object-cover opacity-55"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent" />
-            <div className="absolute bottom-5 left-6">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--vice)]">
-                32+ Developers • 50+ Students Trained
+          <div className="mb-10 grid gap-4 sm:grid-cols-3">
+            <div className="relative h-56 overflow-hidden rounded-2xl bg-[#0B0E15]">
+              <img
+                src="/assets/images/bamc-seminar-1.webp"
+                alt="Prathmesh Waikar teaching Quantum gates at Blackbox AI Mavericks Club"
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--vice)]">
+                BAMC Session // Quantum Computing
               </span>
-              <p className="mt-1 font-display text-lg font-semibold text-white">
-                Blackbox AI Mavericks Club (JNEC) & National Hackathon Squads.
-              </p>
+            </div>
+            <div className="relative h-56 overflow-hidden rounded-2xl bg-[#0B0E15]">
+              <img
+                src="/assets/images/bamc-seminar-2.webp"
+                alt="Prathmesh Waikar presenting at JNEC auditorium workshop"
+                loading="lazy"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--grid)]">
+                Hands-On Workshop // JNEC
+              </span>
+            </div>
+            <div className="relative h-56 overflow-hidden rounded-2xl bg-[#0B0E15]">
+              <img
+                src="/assets/images/bamc-seminar-3.webp"
+                alt="Full student audience during BAMC technical seminar"
+                loading="lazy"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--sunset)]">
+                32+ Builders • 50+ Students Trained
+              </span>
             </div>
           </div>
 
@@ -815,16 +836,29 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                     <li key={i}>{h}</li>
                   ))}
                 </ul>
-                {init.repoUrl && (
-                  <a
-                    href={init.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--grid)] hover:underline"
-                  >
-                    Paradox Event Repo <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  {init.repoUrl && (
+                    <a
+                      href={init.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--grid)] hover:underline"
+                    >
+                      Paradox Event Repo <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {init.links?.map((lk) => (
+                    <a
+                      key={lk.url}
+                      href={lk.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--vice)] transition-colors"
+                    >
+                      {lk.label} <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
