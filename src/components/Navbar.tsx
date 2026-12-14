@@ -9,6 +9,8 @@ import {
   X,
   ChevronDown,
   Sparkles,
+  Radio,
+  SkipForward,
 } from 'lucide-react';
 import { useDiscovery, type SectorId } from '../context/DiscoveryContext';
 
@@ -46,6 +48,11 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
     discoveredCount,
     implementedCount,
     wantedStars,
+    platinumUnlocked,
+    radioPlaying,
+    currentRadioTrack,
+    toggleRadio,
+    nextRadioTrack,
   } = useDiscovery();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sectorsOpen, setSectorsOpen] = useState(false);
@@ -222,6 +229,33 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
               <Terminal className="h-3.5 w-3.5" />
             </button>
 
+            {platinumUnlocked && (
+              <div className="flex items-center gap-0.5 rounded-full border border-[var(--vice)]/40 bg-[var(--vice)]/10 px-1.5 py-0.5">
+                <button
+                  type="button"
+                  onClick={toggleRadio}
+                  className="flex items-center gap-1 rounded-full px-1.5 py-1 text-[11px] font-medium text-[var(--vice)] hover:bg-white/5 transition-colors"
+                  title={`Vice FM Site Radio — ${currentRadioTrack.title} (${radioPlaying ? 'Playing' : 'Paused'})`}
+                  aria-label="Site-wide Vice FM Radio"
+                  aria-pressed={radioPlaying}
+                >
+                  <Radio className="h-3.5 w-3.5" />
+                  <span className="hidden xl:inline max-w-[110px] truncate">
+                    {radioPlaying ? currentRadioTrack.title : 'Radio'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={nextRadioTrack}
+                  className="rounded-full p-1 text-[var(--muted)] hover:text-[var(--text)]"
+                  title="Next Radio Track"
+                  aria-label="Next Radio Track"
+                >
+                  <SkipForward className="h-3 w-3" />
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={toggleSound}
@@ -284,6 +318,33 @@ export const Navbar: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
               <Terminal className="h-3.5 w-3.5 text-[var(--grid)]" />
               Terminal
             </button>
+            {platinumUnlocked && (
+              <div className="flex items-center gap-0.5 rounded-full border border-[var(--vice)]/40 bg-[var(--vice)]/10 px-1.5 py-0.5">
+                <button
+                  type="button"
+                  onClick={toggleRadio}
+                  className="flex items-center gap-1 rounded-full px-1.5 py-1 text-[11px] font-medium text-[var(--vice)] hover:bg-white/5 transition-colors"
+                  title={`Vice FM Site Radio — ${currentRadioTrack.title} (${radioPlaying ? 'Playing' : 'Paused'})`}
+                  aria-label="Site-wide Vice FM Radio"
+                  aria-pressed={radioPlaying}
+                >
+                  <Radio className="h-3.5 w-3.5" />
+                  <span className="hidden xl:inline max-w-[110px] truncate">
+                    {radioPlaying ? currentRadioTrack.title : 'Radio'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={nextRadioTrack}
+                  className="rounded-full p-1 text-[var(--muted)] hover:text-[var(--text)]"
+                  title="Next Radio Track"
+                  aria-label="Next Radio Track"
+                >
+                  <SkipForward className="h-3 w-3" />
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={toggleSound}

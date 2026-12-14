@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { EASTER_EGGS, type EasterEggEntry } from '../data/easterEggs';
+import { RADIO_TRACKS, type RadioTrack } from '../data/radio';
 
 export type ExperienceMode = 'professional' | 'explore';
 export type SectorId = '00' | '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08';
@@ -120,6 +121,13 @@ interface DiscoveryContextValue {
   discoveredCount: number;
   devRoomUnlocked: boolean;
   platinumUnlocked: boolean;
+  radioPlaying: boolean;
+  radioTrackIndex: number;
+  currentRadioTrack: RadioTrack;
+  toggleRadio: () => void;
+  selectRadioTrack: (index: number) => void;
+  nextRadioTrack: () => void;
+  prevRadioTrack: () => void;
 }
 
 const DiscoveryContext = createContext<DiscoveryContextValue | null>(null);
@@ -141,6 +149,11 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [winterMode, setWinterMode] = useState(false);
   const [wantedStars, setWantedStars] = useState(0);
   const [toasts, setToasts] = useState<DiscoveryToast[]>([]);
+  const [radioPlaying, setRadioPlaying] = useState(false);
+  const [radioTrackIndex, setRadioTrackIndex] = useState(0);
+  const radioCtxRef = useRef<AudioContext | null>(null);
+  const radioTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const radioStepRef = useRef(0);
 
   // Keep synchronous ref aligned with persisted state
   useEffect(() => {
@@ -523,6 +536,34 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     ]
   );
 
+  const unlockRadioAudio = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!radioCtxRef.current || radioCtxRef.current.state === 'closed') {
+        radioCtxRef.current = new AudioCtx();
+      }
+      if (radioCtxRef.current.state === 'suspended') {
+        void radioCtxRef.current.resume().catch(() => {});
+      }
+    } catch {
+      // ignore WebAudio restrictions
+    }
+  }, []);
+
+  const stopRadioEngine = useCallback(() => {
+    if (radioTimerRef.current) {
+      clearInterval(radioTimerRef.current);
+      radioTimerRef.current = null;
+    }
+    if (radioCtxRef.current && radioCtxRef.current.state === 'running') {
+      void radioCtxRef.current.suspend().catch(() => {});
+    }
+  }, []);
+
   const resetDiscovery = useCallback(() => {
     discoveredRef.current = new Set();
     setPersisted(DEFAULT_PERSISTED);
@@ -530,7 +571,122 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setDetectiveMode(false);
     setGuidingWind(false);
     setWinterMode(false);
-  }, []);
+    setRadioPlaying(false);
+    setRadioTrackIndex(0);
+    radioStepRef.current = 0;
+    stopRadioEngine();
+  }, [stopRadioEngine]);
+
+  // Persistent original Web Audio Vice FM Radio synthesizer (loops sequentially across all 9 tracks)
+  useEffect(() => {
+    if (!radioPlaying || !soundEnabled) {
+      stopRadioEngine();
+      return;
+    }
+
+    const track = RADIO_TRACKS[radioTrackIndex] ?? RADIO_TRACKS[0];
+    const stepMs = Math.round((60 / track.bpm / 2) * 1000);
+    radioStepRef.current = 0;
+
+    const playStep = () => {
+      const ctx = radioCtxRef.current;
+      if (!ctx || ctx.state !== 'running') return;
+      try {
+        const step = radioStepRef.current;
+        const noteFreq = track.notes[step % track.notes.length];
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = track.wave;
+        osc.frequency.setValueAtTime(noteFreq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.18, stepMs / 1000 - 0.02));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + Math.max(0.2, stepMs / 1000));
+
+        // Subtle bass pulse on every 4th step
+        if (step % 4 === 0) {
+          const bass = ctx.createOscillator();
+          const bassGain = ctx.createGain();
+          bass.type = 'sine';
+          bass.frequency.setValueAtTime(track.notes[0] / 2, now);
+          bassGain.gain.setValueAtTime(0.001, now);
+          bassGain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+          bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          bass.connect(bassGain);
+          bassGain.connect(ctx.destination);
+          bass.start(now);
+          bass.stop(now + 0.38);
+        }
+      } catch {
+        // ignore audio scheduling errors
+      }
+
+      radioStepRef.current += 1;
+      if (radioStepRef.current >= 32) {
+        radioStepRef.current = 0;
+        setRadioTrackIndex((idx) => (idx + 1) % RADIO_TRACKS.length);
+      }
+    };
+
+    playStep();
+    radioTimerRef.current = setInterval(playStep, stepMs);
+    return () => {
+      if (radioTimerRef.current) {
+        clearInterval(radioTimerRef.current);
+        radioTimerRef.current = null;
+      }
+    };
+  }, [radioPlaying, radioTrackIndex, soundEnabled, stopRadioEngine]);
+
+  useEffect(() => {
+    if (!soundEnabled && radioPlaying) {
+      setRadioPlaying(false);
+    }
+  }, [soundEnabled, radioPlaying]);
+
+  const toggleRadio = useCallback(() => {
+    unlockRadioAudio();
+    setRadioPlaying((prev) => {
+      const next = !prev;
+      if (next && !soundEnabled) {
+        setSoundEnabled(true);
+      }
+      return next;
+    });
+  }, [soundEnabled, unlockRadioAudio]);
+
+  const selectRadioTrack = useCallback(
+    (index: number) => {
+      unlockRadioAudio();
+      const safe = ((index % RADIO_TRACKS.length) + RADIO_TRACKS.length) % RADIO_TRACKS.length;
+      radioStepRef.current = 0;
+      setRadioTrackIndex(safe);
+      setRadioPlaying(true);
+      if (!soundEnabled) setSoundEnabled(true);
+    },
+    [soundEnabled, unlockRadioAudio]
+  );
+
+  const nextRadioTrack = useCallback(() => {
+    unlockRadioAudio();
+    radioStepRef.current = 0;
+    setRadioTrackIndex((idx) => (idx + 1) % RADIO_TRACKS.length);
+    setRadioPlaying(true);
+    if (!soundEnabled) setSoundEnabled(true);
+  }, [soundEnabled, unlockRadioAudio]);
+
+  const prevRadioTrack = useCallback(() => {
+    unlockRadioAudio();
+    radioStepRef.current = 0;
+    setRadioTrackIndex((idx) => (idx - 1 + RADIO_TRACKS.length) % RADIO_TRACKS.length);
+    setRadioPlaying(true);
+    if (!soundEnabled) setSoundEnabled(true);
+  }, [soundEnabled, unlockRadioAudio]);
 
   return (
     <DiscoveryContext.Provider
@@ -542,7 +698,15 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         theme: persisted.theme,
         setTheme,
         soundEnabled,
-        toggleSound: () => setSoundEnabled((s) => !s),
+        toggleSound: () => {
+          if (soundEnabled) {
+            setSoundEnabled(false);
+            setRadioPlaying(false);
+            stopRadioEngine();
+          } else {
+            setSoundEnabled(true);
+          }
+        },
         reducedMotion,
         toggleReducedMotion: () => setReducedMotion((r) => !r),
         discoveredIds: persisted.discoveredIds,
@@ -571,6 +735,13 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         discoveredCount,
         devRoomUnlocked,
         platinumUnlocked,
+        radioPlaying,
+        radioTrackIndex,
+        currentRadioTrack: RADIO_TRACKS[radioTrackIndex] ?? RADIO_TRACKS[0],
+        toggleRadio,
+        selectRadioTrack,
+        nextRadioTrack,
+        prevRadioTrack,
       }}
     >
       {children}

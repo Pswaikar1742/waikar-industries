@@ -49,6 +49,7 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
     setActiveOverlay,
     markProjectRead,
     discoveredIds,
+    theme,
   } = useDiscovery();
 
   const [transitionPhase, setTransitionPhase] = useState<'idle' | 'zoom-out' | 'dive-in'>('idle');
@@ -130,10 +131,14 @@ export const ExploreAtlas: React.FC<ExploreAtlasProps> = ({ onSelectProject }) =
         <picture>
           <source media="(max-width: 640px)" srcSet="/assets/images/miami-aerial-night-mobile.webp" />
           <img
-            src="/assets/images/miami-aerial-night.webp"
-            alt="Aerial coastal night view of Miami districts"
+            src={
+              theme === 'grid'
+                ? '/assets/images/tron-grid-horizon.webp'
+                : '/assets/images/leonida-vice-atlas-map.webp'
+            }
+            alt="Stylized Vice City coastal district map"
             loading="lazy"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
           />
         </picture>
         <div

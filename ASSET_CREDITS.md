@@ -22,6 +22,8 @@ All raster assets in `public/assets/images/` are locally bundled, optimized WebP
 | `koala-arch.webp` | Prathmesh Waikar | Local `Koala/` repository | Owner Project | Architecture diagram, converted to WebP |
 | `kamehouse-preview.webp` | Prathmesh Waikar | Local `KameHousePortfolio/` | Owner Project | Historical preview, converted to WebP |
 | `bamc-seminar-1..3.webp` | Prathmesh Waikar | `PSW Talks` (BAMC JNEC) | Owner Event Photos (Published with speaker/owner authorization) | Resized (1200px), converted to WebP; audience non-identifiable |
-| `spotify-wrapped-1..2.webp` | Prathmesh Waikar | Personal Spotify Wrapped | Personal Memorabilia | Cropped status bar & share UI, converted to WebP |
+| `spotify-wrapped-1..3.webp`, `platinum-protocol-complete.webp`, `platinum-music-card.webp` | Prathmesh Waikar | Personal Spotify Wrapped & Custom Platinum Cards | Personal Memorabilia — Owner Authorized | Optimized WebP, personal identifiers omitted |
+| `vicecity-*.webp`, `colony-hotel-neon.webp`, `ocean-drive-cars-neon.webp`, `oceanview-hotel-night.webp`, `miami-bay-aerial-sunset.webp`, `vice-palms-reflection.webp`, `vicefm-dashboard-*.webp`, `tron-grid-horizon.webp`, `leonida-vice-atlas-map.webp` | Prathmesh Waikar (Curated Asset Pack) | `spotify assets to add/` | Owner-Supplied Visual Assets | Resized (max 1440px) and converted to WebP |
+| `public/assets/audio/*.wav` & Web Audio Vice FM Synth | Prathmesh Waikar | `Waikar_Industries_Asset_Reference_Pack.zip` & `src/data/radio.ts` | Original Author | Unmodified generic cues + 9 original in-repo synthwave motifs (no third-party MP3s) |
 | `gta-vi-memorabilia.webp` | Prathmesh Waikar | User-supplied screenshot | Personal Memorabilia | Resized (700px), converted to WebP |
 | `public/assets/icons/*.svg`, `audio/*.wav` | Prathmesh Waikar | `Waikar_Industries_Asset_Reference_Pack.zip` | Original Author | Unmodified generic icons & audio cues |

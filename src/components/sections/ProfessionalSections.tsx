@@ -77,25 +77,25 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
 
   const heroImage =
     theme === '2002'
-      ? '/assets/images/vice-2002-palms.webp'
+      ? '/assets/images/vicecity-convertible.webp'
       : theme === 'lux'
       ? '/assets/images/lux-piano.webp'
       : theme === 'grid'
-      ? '/assets/images/miami-aerial-night.webp'
+      ? '/assets/images/tron-grid-horizon.webp'
       : theme === 'upside-down'
       ? '/assets/images/lost-memories-forest.webp'
       : '/assets/images/miami-sunset-hero.webp';
 
   const contactBg =
     theme === '2002'
-      ? '/assets/images/boulevard-neon.webp'
+      ? '/assets/images/oceanview-hotel-night.webp'
       : theme === 'lux'
       ? '/assets/images/lux-piano.webp'
       : theme === 'grid'
-      ? '/assets/images/miami-aerial-night.webp'
+      ? '/assets/images/tron-grid-horizon.webp'
       : theme === 'upside-down'
       ? '/assets/images/lost-memories-forest.webp'
-      : '/assets/images/ocean-drive-neon.webp';
+      : '/assets/images/colony-hotel-neon.webp';
 
   return (
     <div>
