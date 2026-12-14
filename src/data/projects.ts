@@ -230,33 +230,36 @@ export const PROJECTS: ProjectCaseStudy[] = [
     featured: true,
   },
   {
-    id: 'drishti',
+    id: 'seaquel',
     code: 'PRJ-07',
-    name: 'Project Drishti',
-    tagline: 'AI-Powered UFDR Forensic Analysis Tool with Hybrid Intelligence Architecture',
-    classification: 'Hackathon Prototype',
-    timeframe: 'Oct 2025',
+    name: 'SeaQuel',
+    tagline: 'Natural Language Interface for ARGO Oceanographic Float Data with Local AI',
+    classification: 'Completed Build',
+    timeframe: 'Oct 2025 – Dec 2026',
     problem:
-      'Universal Forensic Extraction Device Reports (UFDR) are massive and heterogeneous, slowing down manual investigation by non-technical officers.',
+      'Oceanographic ARGO float NetCDF datasets (thousands of profiles) require specialized scientific tooling and SQL expertise to query and visualize.',
     context:
-      'Smart India Hackathon (SIH25198) prototype.',
+      'Built for Smart India Hackathon 2025 by Team SeaQuel and hardened on branch `punecon2026-demo` with a deterministic `seaquel_core` pipeline.',
     contribution:
-      'Designed the hybrid intelligence conversational query workflow for structured forensic extraction.',
+      'Engineered the deterministic `QueryPlan` compiler, read-only SQLite execution guardrails, NetCDF ingestion pipeline, and Streamlit + Plotly scientific interface.',
     architecture: [
-      'Hybrid query router separating deterministic forensic lookups from natural-language synthesis',
+      'Deterministic QueryPlan parser (with optional Qwen2.5-Coder 7B via Ollama) validated by `validate_query_plan()`',
+      'Parameterized `compile_plan_to_sql()` executing against read-only SQLite (`PRAGMA query_only=ON`, 10s timeout) + query result cache',
+      'ChromaDB `oceanography_knowledge` retrieval + Plotly T/S vs. reversed `dbar` pressure & `scatter_geo` float maps',
     ],
-    stack: ['Python', 'Applied AI', 'Forensic Data Parsing'],
+    stack: ['Python', 'Streamlit', 'SQLite', 'Ollama (Qwen2.5-Coder 7B)', 'ChromaDB', 'Plotly', 'xarray'],
     results: [
-      'Completed SIH25198 prototype repository.',
+      '42/42 unit, integration, and Paper #32 benchmark tests passing (12/12 structured execution, 8/8 paraphrase probes, 5/5 retrieval, 4/4 hybrid evidence).',
+      'Streamlit UI end-to-end smoke test passing (`HTTP 200`, deterministic `15.8430 °C` verification).',
     ],
     limitations: [
-      'Marked explicitly as prototype; tested on sample/synthetic forensic structures.',
+      'Local SQLite snapshot bounds queryable WMO floats and date ranges to ingested NetCDF datasets.',
     ],
     lessons: [
-      'Investigative tools must prioritize deterministic evidence citations over fluent summaries.',
+      'Compiling natural language into a frozen, schema-validated `QueryPlan` before SQL generation eliminates arbitrary SQL injection and hallucinated aggregations.',
     ],
-    repoUrl: 'https://github.com/Pswaikar1742/Drishti',
-    featured: false,
+    repoUrl: 'https://github.com/Pswaikar1742',
+    featured: true,
   },
   {
     id: 'stellarpledge',

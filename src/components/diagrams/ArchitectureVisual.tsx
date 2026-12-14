@@ -83,6 +83,15 @@ export const ArchitectureVisual: React.FC<ArchitectureVisualProps> = ({
         { label: 'Audit Evidence', sub: 'Zero-Mock Report', accent: '#D4B477' },
       ],
     },
+    seaquel: {
+      subtitle: 'Deterministic NL-to-SQL & ARGO NetCDF Pipeline (42/42 Tests)',
+      nodes: [
+        { label: 'QueryPlan', sub: 'Qwen2.5 / Parser', accent: '#00E5FF' },
+        { label: 'SQL Compiler', sub: 'SELECT-Only Guard', accent: '#FF9955' },
+        { label: 'SQLite (ro)', sub: 'ARGO Profiles', accent: '#FF4FA3' },
+        { label: 'Plotly + Chroma', sub: 'T/S & Evidence', accent: '#D4B477' },
+      ],
+    },
   };
 
   const spec = schematics[projectId] ?? {
@@ -96,6 +105,12 @@ export const ArchitectureVisual: React.FC<ArchitectureVisualProps> = ({
 
   return (
     <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-[#0E131D] to-[#080A0F] p-6 aspect-[16/10] shadow-2xl">
+      <img
+        src="/assets/images/miami-aerial-night.webp"
+        alt=""
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-20"

@@ -12,7 +12,7 @@ export const LOADOUT: LoadoutCategory[] = [
     id: 'languages',
     label: 'Programming Languages',
     items: [
-      { name: 'Python', demonstratedIn: ['GreenScale', 'OpsMedic', 'Aegis-Verify', 'AuditForge', 'Drishti'] },
+      { name: 'Python', demonstratedIn: ['GreenScale', 'OpsMedic', 'Aegis-Verify', 'AuditForge', 'SeaQuel'] },
       { name: 'TypeScript / JavaScript', demonstratedIn: ['Wings RAGBuster', 'AegisOps', 'StellarPledge', 'Portfolio'] },
       { name: 'Go', demonstratedIn: ['Wings RAGBuster (Fiber Gateway)'] },
       { name: 'C++ / Java', demonstratedIn: ['C++ Systems Studies', 'Academic Labs'] },
@@ -44,7 +44,7 @@ export const LOADOUT: LoadoutCategory[] = [
     label: 'Applied AI',
     items: [
       { name: 'Multi-Agent Orchestration', demonstratedIn: ['AegisOps', 'OpsMedic'] },
-      { name: 'Deterministic + LLM Hybrid Pipelines', demonstratedIn: ['Aegis-Verify TITAN', 'Drishti', 'Wings RAGBuster'] },
+      { name: 'Deterministic + LLM Hybrid Pipelines', demonstratedIn: ['Aegis-Verify TITAN', 'SeaQuel', 'Wings RAGBuster'] },
       { name: 'MCP Behavioral Auditing', demonstratedIn: ['AuditForge'] },
       { name: 'Quantum ML Circuits', demonstratedIn: ['C-DAC Quantum Brain-a-thon'] },
     ],
@@ -55,7 +55,7 @@ export const LOADOUT: LoadoutCategory[] = [
     items: [
       { name: 'Dependency Graph Extraction', demonstratedIn: ['Wings RAGBuster'] },
       { name: 'Forensic Document & Pixel Sieves', demonstratedIn: ['Aegis-Verify', 'Aegis-Guard'] },
-      { name: 'UFDR Structured Parsing', demonstratedIn: ['Project Drishti'] },
+      { name: 'NetCDF / SQLite / ChromaDB Pipelines', demonstratedIn: ['SeaQuel'] },
       { name: 'Supabase / PostgreSQL', demonstratedIn: ['AegiSpace'] },
     ],
   },

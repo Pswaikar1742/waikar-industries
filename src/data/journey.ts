@@ -57,11 +57,11 @@ export const JOURNEY: JourneyMilestone[] = [
   {
     id: 'j-2025-10',
     date: 'Oct 2025',
-    title: 'Project Drishti (SIH) & StellarPledge',
+    title: 'SeaQuel (SIH 2025) & StellarPledge',
     category: 'Engineering',
     description:
-      'Built a hybrid-intelligence forensic UFDR prototype for Smart India Hackathon and a Soroban smart-contract crowdfunding prototype.',
-    repoUrl: 'https://github.com/Pswaikar1742/Drishti',
+      'Built SeaQuel with Team SeaQuel—an offline-capable natural language interface for ARGO oceanographic NetCDF data—and a Soroban smart-contract crowdfunding prototype.',
+    repoUrl: 'https://github.com/Pswaikar1742/StellarPledge',
   },
   {
     id: 'j-2025-04',

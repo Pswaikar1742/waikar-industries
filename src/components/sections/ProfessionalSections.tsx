@@ -335,6 +335,24 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             rightSlot={<OrbHotspot orbNumber={3} />}
           />
 
+          <div className="relative mb-10 h-44 sm:h-56 overflow-hidden rounded-2xl">
+            <img
+              src="/assets/images/miami-aerial-night.webp"
+              alt="Aerial night skyline representing distributed operations"
+              loading="lazy"
+              className="h-full w-full object-cover opacity-55"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent" />
+            <div className="absolute bottom-5 left-6 max-w-md">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--sunset)]">
+                Field Execution
+              </span>
+              <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-white">
+                Community building at JNEC and 24–48 hour national hackathon engineering sprints.
+              </p>
+            </div>
+          </div>
+
           <div className="grid gap-10 md:grid-cols-2">
             {OPERATIONS.map((op) => (
               <div key={op.id} className="border-l-2 border-[var(--sunset)]/50 pl-6 space-y-3">
@@ -439,7 +457,37 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             }
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <button
+              type="button"
+              onClick={() => {
+                unlockEgg('EE-035');
+                setActiveOverlay('typewriter');
+              }}
+              className="group relative overflow-hidden rounded-2xl lg:col-span-4 min-h-[240px] text-left"
+              aria-label="Inspect Safe Room Typewriter archive"
+            >
+              <img
+                src="/assets/images/vintage-typewriter.webp"
+                alt="Vintage mechanical typewriter in the Codex archive"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/45 to-transparent" />
+              <div className="relative z-10 flex h-full flex-col justify-end p-6">
+                <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--gold)]">
+                  Safe Room // Archive
+                </span>
+                <p className="mt-1 font-display text-xl font-bold text-white">
+                  Field Notes & Studies
+                </p>
+                <p className="mt-1 text-xs text-[var(--muted)]">
+                  Click to open checkpoint log
+                </p>
+              </div>
+            </button>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:col-span-8">
             {CODEX_ENTRIES.map((entry) => (
               <div
                 key={entry.id}
@@ -475,6 +523,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </section>
 
@@ -545,6 +594,24 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </div>
             }
           />
+
+          <div className="relative mb-10 h-40 sm:h-48 overflow-hidden rounded-2xl">
+            <img
+              src="/assets/images/vice-2002-palms.webp"
+              alt="Coastal sunset palms along the causeway"
+              loading="lazy"
+              className="h-full w-full object-cover opacity-60"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/40 to-transparent" />
+            <div className="absolute bottom-5 left-6">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--sunset)]">
+                2024 – 2026 // Verified Timeline
+              </span>
+              <p className="mt-1 font-display text-lg font-semibold text-white">
+                From early graphics & C++ studies to national hackathon podiums.
+              </p>
+            </div>
+          </div>
 
           <div className="relative space-y-8 border-l border-white/15 pl-7 ml-2">
             {JOURNEY.map((m) => (
@@ -630,9 +697,9 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
       <section id="sector-08" className="relative overflow-hidden py-24 sm:py-28">
         <img
           src="/assets/images/ocean-drive-neon.webp"
-          alt=""
+          alt="Ocean Drive neon art-deco street at night"
           loading="lazy"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div
           aria-hidden="true"
