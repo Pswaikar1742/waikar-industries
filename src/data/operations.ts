@@ -11,15 +11,15 @@ export interface OperationRecord {
 export const OPERATIONS: OperationRecord[] = [
   {
     id: 'reeba-internship',
-    role: 'Founder’s Office Intern',
-    organization: 'RebaLife Sciences Private Limited (Reeba)',
+    role: 'Founder’s Office Intern — Systems & Operations',
+    organization: 'Reeba Life (RebaLife Sciences Private Limited)',
     period: 'Jul 2026 – Oct 2026',
     type: 'Internship',
     summary:
-      'Three-month internship working directly with founders and management across operations, technical execution, vendor coordination, and web platform delivery.',
+      'Built FastAPI, PostgreSQL, Redis, and Docker-backed operational workflows while coordinating directly with founders and cross-functional teams.',
     deliverables: [
-      'Supported cross-functional execution, research, and operational workflows across active product initiatives.',
-      'Delivered responsive web and operational tooling tasks while maintaining strict confidentiality over internal business data.',
+      'Implemented backend workflows for lead intake, deduplication, approval-gated access, CRM integrations, and operational reporting.',
+      'Delivered role-specific Control Tower workspaces and REEBA Connect B2B flows, including an outbound-dispatch pause mechanism during integration work.',
     ],
   },
   {

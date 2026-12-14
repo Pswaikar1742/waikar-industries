@@ -84,12 +84,20 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
         id="sector-00"
         className="relative flex min-h-[84vh] items-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Full-Bleed Coastal Sunset Backdrop with Directional Gradient */}
-        <img
-          src={heroImage}
-          alt="Miami coastal skyline at sunset"
-          className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
-        />
+        {/* Full-Bleed Coastal Sunset Backdrop with Responsive Mobile WebP & Directional Gradient */}
+        <picture>
+          {theme !== '2002' && (
+            <source media="(max-width: 640px)" srcSet="/assets/images/miami-sunset-hero-mobile.webp" />
+          )}
+          <img
+            src={heroImage}
+            alt="Miami coastal skyline at sunset"
+            width={1440}
+            height={810}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </picture>
         {/* Vibrant Vice City Pink/Orange/Cyan Atmosphere + Directional Readability Gradient */}
         <div
           aria-hidden="true"
@@ -200,7 +208,10 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </a>
               <button
                 type="button"
-                onClick={() => setActiveOverlay('briefing')}
+                onClick={() => {
+                  unlockEgg('EE-013');
+                  setActiveOverlay('briefing');
+                }}
                 className="inline-flex items-center gap-1 hover:text-[var(--sunset)] transition-colors"
               >
                 <Sparkles className="h-3.5 w-3.5" /> Optional Briefing
@@ -663,6 +674,24 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                   title="Bonfire Checkpoint"
                 >
                   <img src="/assets/icons/bonfire.svg" alt="" className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-063')}
+                  aria-label="Inspect Vintage Journal"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--gold)]"
+                  title="Vintage Journal"
+                >
+                  <img src="/assets/icons/journal.svg" alt="" className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-015')}
+                  aria-label="Inspect Field Intel"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--grid)]"
+                  title="Field Intel"
+                >
+                  <img src="/assets/icons/dossier.svg" alt="" className="h-4 w-4" />
                 </button>
               </div>
             }

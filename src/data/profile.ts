@@ -50,7 +50,7 @@ export const PROFILE: ProfileData = {
     linkedin: 'https://linkedin.com/in/prathmesh-waikar',
     email: 'pswaikar1742@gmail.com',
     resumeUrl: '/Prathmesh_Waikar_Resume.pdf',
-    resumeNote: 'July 2026 Résumé (PDF, personal phone redacted for public web).',
+    resumeNote: 'January 2027 Résumé (PDF, personal phone redacted for public web).',
   },
   photoUrl: null,
 };

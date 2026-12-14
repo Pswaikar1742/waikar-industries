@@ -1,14 +1,28 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { DiscoveryProvider, useDiscovery, type SectorId } from './context/DiscoveryContext';
 import { Navbar } from './components/Navbar';
 import { ProfessionalSections } from './components/sections/ProfessionalSections';
-import { ExploreAtlas } from './components/explore/ExploreAtlas';
-import { ProjectDrawer } from './components/ProjectDrawer';
-import { CommandTerminal } from './components/CommandTerminal';
-import { TrophyDrawer } from './components/TrophyDrawer';
-import { SecretOverlays } from './components/SecretOverlays';
 import { DiscoveryToastStack } from './components/DiscoveryToast';
 import type { ProjectCaseStudy } from './data/projects';
+
+const ExploreAtlas = lazy(() =>
+  import('./components/explore/ExploreAtlas').then((m) => ({ default: m.ExploreAtlas }))
+);
+const ProjectDrawer = lazy(() =>
+  import('./components/ProjectDrawer').then((m) => ({ default: m.ProjectDrawer }))
+);
+const CommandTerminal = lazy(() =>
+  import('./components/CommandTerminal').then((m) => ({ default: m.CommandTerminal }))
+);
+const TrophyDrawer = lazy(() =>
+  import('./components/TrophyDrawer').then((m) => ({ default: m.TrophyDrawer }))
+);
+const SecretOverlays = lazy(() =>
+  import('./components/SecretOverlays').then((m) => ({ default: m.SecretOverlays }))
+);
+const CreditsModal = lazy(() =>
+  import('./components/CreditsModal').then((m) => ({ default: m.CreditsModal }))
+);
 
 const VALID_SECTORS: SectorId[] = ['00', '01', '02', '03', '04', '05', '06', '07', '08'];
 
@@ -16,6 +30,15 @@ const PortfolioShell: React.FC = () => {
   const { mode, markSectorVisited, reducedMotion, toggleReducedMotion, soundEnabled, toggleSound } =
     useDiscovery();
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
+  const [creditsOpen, setCreditsOpen] = useState(false);
+
+  // Idle-prefetch ExploreAtlas chunk after initial paint so mode switching is instant
+  useEffect(() => {
+    const t = setTimeout(() => {
+      void import('./components/explore/ExploreAtlas');
+    }, 2000);
+    return () => clearTimeout(t);
+  }, []);
 
   const navigateSector = useCallback(
     (id: SectorId) => {
@@ -34,7 +57,6 @@ const PortfolioShell: React.FC = () => {
     [markSectorVisited, mode, reducedMotion]
   );
 
-  // Sync browser back/forward navigation
   useEffect(() => {
     const syncFromHash = () => {
       const m = window.location.hash.match(/^#sector-(\d{2})$/);
@@ -66,23 +88,38 @@ const PortfolioShell: React.FC = () => {
 
       <Navbar onNavigateSector={navigateSector} />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 min-h-[84vh]">
         {mode === 'professional' ? (
           <ProfessionalSections
             onSelectProject={setSelectedProject}
             onNavigateSector={navigateSector}
           />
         ) : (
-          <ExploreAtlas onSelectProject={setSelectedProject} />
+          <Suspense
+            fallback={
+              <div className="flex min-h-[70vh] items-center justify-center text-sm text-[var(--muted)]">
+                Loading Vice City Atlas…
+              </div>
+            }
+          >
+            <ExploreAtlas onSelectProject={setSelectedProject} />
+          </Suspense>
         )}
       </main>
 
-      <footer className="border-t border-[var(--border)] bg-[var(--surface)]/50 py-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="font-mono-tech text-xs text-[var(--muted)]">
+      <footer className="border-t border-white/[0.08] bg-[var(--surface)]/50 py-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="text-xs text-[var(--muted)]">
             Waikar Industries • Prathmesh Suresh Waikar (The Architect) • Vice City After Dark
           </p>
-          <div className="flex flex-wrap items-center gap-4 font-mono-tech text-xs text-[var(--muted)]">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
+            <button
+              type="button"
+              onClick={() => setCreditsOpen(true)}
+              className="hover:text-[var(--text)]"
+            >
+              Credits & Licenses
+            </button>
             <button type="button" onClick={toggleReducedMotion} className="hover:text-[var(--text)]">
               Motion: {reducedMotion ? 'Reduced' : 'Standard'}
             </button>
@@ -93,10 +130,13 @@ const PortfolioShell: React.FC = () => {
         </div>
       </footer>
 
-      <ProjectDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
-      <CommandTerminal />
-      <TrophyDrawer />
-      <SecretOverlays onNavigateSector={navigateSector} />
+      <Suspense fallback={null}>
+        <ProjectDrawer project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <CommandTerminal />
+        <TrophyDrawer />
+        <SecretOverlays onNavigateSector={navigateSector} />
+        <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
+      </Suspense>
       <DiscoveryToastStack />
     </div>
   );

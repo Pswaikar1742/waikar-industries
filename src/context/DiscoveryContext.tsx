@@ -314,6 +314,22 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         };
       }
 
+      if (cmd === 'LEONIDA') {
+        unlockEgg('EE-002');
+        return { ok: true, output: ['[GTA VI // CITY SIGN] Vice / Leonida sign logged.'] };
+      }
+
+      if (cmd === 'STARS') {
+        unlockEgg('EE-004');
+        setWantedStars(6);
+        return { ok: true, output: ['[GTA VI // SIX STARS] Maximum wanted level active.'] };
+      }
+
+      if (cmd === 'ENDURE') {
+        unlockEgg('EE-032');
+        return { ok: true, output: ['[THE LAST OF US // ENDURE] Endure and survive.'] };
+      }
+
       if (cmd === '2002') {
         unlockEgg('EE-009');
         setTheme('2002');
