@@ -73,6 +73,22 @@ const CREDITS: CreditItem[] = [
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg',
     modifications: 'Resized (1400px) and converted to WebP',
   },
+  {
+    asset: 'raven-perched.webp',
+    author: 'Diliff',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Corvus_corax_(Common_Raven),_Yosemite_NP,_CA,_US_-_Diliff.jpg',
+    modifications: 'Resized (900px) and converted to WebP',
+  },
+  {
+    asset: 'lost-memories-forest.webp',
+    author: 'Geograph contributor',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sunlight_peeks_through_the_ethereal_mist,_through_the_towering_columns_of_trees_-_geograph.org.uk_-_7706553.jpg',
+    modifications: 'Resized (900px) and converted to WebP',
+  },
 ];
 
 export const CreditsModal: React.FC<{ open: boolean; onClose: () => void }> = ({
