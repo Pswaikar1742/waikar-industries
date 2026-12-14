@@ -75,7 +75,26 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
   };
 
   const heroImage =
-    theme === '2002' ? '/assets/images/vice-2002-palms.webp' : '/assets/images/miami-sunset-hero.webp';
+    theme === '2002'
+      ? '/assets/images/vice-2002-palms.webp'
+      : theme === 'lux'
+      ? '/assets/images/lux-piano.webp'
+      : theme === 'grid'
+      ? '/assets/images/miami-aerial-night.webp'
+      : theme === 'upside-down'
+      ? '/assets/images/lost-memories-forest.webp'
+      : '/assets/images/miami-sunset-hero.webp';
+
+  const contactBg =
+    theme === '2002'
+      ? '/assets/images/boulevard-neon.webp'
+      : theme === 'lux'
+      ? '/assets/images/lux-piano.webp'
+      : theme === 'grid'
+      ? '/assets/images/miami-aerial-night.webp'
+      : theme === 'upside-down'
+      ? '/assets/images/lost-memories-forest.webp'
+      : '/assets/images/ocean-drive-neon.webp';
 
   return (
     <div>
@@ -86,7 +105,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
       >
         {/* Full-Bleed Coastal Sunset Backdrop with Responsive Mobile WebP & Directional Gradient */}
         <picture>
-          {theme !== '2002' && (
+          {theme === 'vice' && (
             <source media="(max-width: 640px)" srcSet="/assets/images/miami-sunset-hero-mobile.webp" />
           )}
           <img
@@ -868,10 +887,10 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
       {/* 08 — CONTACT (Atmospheric Closing Chapter) */}
       <section id="sector-08" className="relative overflow-hidden py-24 sm:py-28">
         <img
-          src="/assets/images/ocean-drive-neon.webp"
-          alt="Ocean Drive neon art-deco street at night"
+          src={contactBg}
+          alt="Atmospheric Vice City closing backdrop"
           loading="lazy"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition-opacity duration-500"
         />
         <div
           aria-hidden="true"

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { X, Sparkles, ShieldAlert, Save, DoorOpen } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X, Sparkles, ShieldAlert, Save, DoorOpen, Music, ExternalLink, Play } from 'lucide-react';
 import { useDiscovery, type SectorId } from '../context/DiscoveryContext';
 
 const PIANO_NOTES = [
@@ -49,6 +50,28 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.4);
+    } catch {
+      // ignore WebAudio errors
+    }
+  };
+
+  const playSynthArpeggio = () => {
+    try {
+      const ctx = new AudioContext();
+      const freqs = [220, 277.18, 329.63, 440, 329.63, 277.18];
+      freqs.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = f;
+        const t = ctx.currentTime + i * 0.14;
+        gain.gain.setValueAtTime(0.06, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.26);
+      });
     } catch {
       // ignore WebAudio errors
     }
@@ -346,6 +369,55 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               />
             </div>
 
+            <div className="grid gap-4 sm:grid-cols-2 items-center rounded-xl bg-white/[0.03] p-4">
+              <div>
+                <h3 className="flex items-center gap-1.5 font-display text-sm font-semibold text-[var(--vice)] mb-1">
+                  <Music className="h-4 w-4" /> Final Reward — Music Enthusiast
+                </h3>
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
+                  5,116 songs & Spotify Wrapped archive. Play the synthwave cue or open the full
+                  track & Wrapped story below.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={playSynthArpeggio}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--vice)] px-3 py-1.5 text-xs font-semibold text-[#080A0F]"
+                  >
+                    <Play className="h-3.5 w-3.5" /> Play Synth Cue
+                  </button>
+                  <a
+                    href="https://youtu.be/7rfORHOYT28?si=VjDbYZTaef4j5-PT"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-[var(--text)] hover:border-[var(--grid)]"
+                  >
+                    YouTube Track <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href="https://www.spotify.com/wrapped-share/d0fe6b2c341d4977ba084e984092d0f7?si=lzMJFiaCTqmd2v9X6GpaYQ&utm_source=whatsapp&feature=wrapped&destination=datastories&lang=en&sci=spotify%3Acard-config%3A3w1OwZ6MaDZcwFOo4YSBJr"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 px-3 py-1.5 text-xs text-emerald-300 hover:bg-emerald-500/10"
+                  >
+                    Spotify Wrapped <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <img
+                  src="/assets/images/spotify-wrapped-1.webp"
+                  alt="Spotify Wrapped 5,116 songs"
+                  className="rounded-lg border border-white/10 w-full object-cover"
+                />
+                <img
+                  src="/assets/images/spotify-wrapped-2.webp"
+                  alt="Spotify Wrapped top song"
+                  className="rounded-lg border border-white/10 w-full object-cover"
+                />
+              </div>
+            </div>
+
             <div className="rounded-xl bg-white/[0.03] p-4">
               <h3 className="font-display text-sm font-semibold text-[var(--gold)] mb-1">
                 Terminal Command Reference
@@ -474,17 +546,23 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
   }
 
   if (activeOverlay === 'briefing') {
+    const lines = [
+      'OPERATION: VICE CITY AFTER DARK',
+      'OPERATOR: PRATHMESH SURESH WAIKAR // THE ARCHITECT',
+      'OBJECTIVE: INSPECT COMPLETED SYSTEMS, OPERATIONS & ACCEPTED PAPERS',
+      'SECONDARY: EXPLORE ATLAS & UNLOCK 40 CULTURAL REFERENCES',
+    ];
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
         role="dialog"
         aria-modal="true"
         aria-label="Optional Mission Briefing"
       >
-        <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#0A0D14] p-6 shadow-2xl">
+        <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--grid)]/40 bg-[#080A0F] p-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="flex items-center gap-2 font-mono-tech text-xs text-[var(--grid)]">
-              <Sparkles className="h-4 w-4" /> OPTIONAL BRIEFING // COD-013
+              <Sparkles className="h-4 w-4" /> TACTICAL BRIEFING // COD-013
             </span>
             <button
               type="button"
@@ -494,17 +572,20 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               Skip Briefing
             </button>
           </div>
-          <div className="mt-4 space-y-2 text-sm text-[var(--text)]/90 leading-relaxed">
-            <p className="font-mono-tech text-xs text-[var(--sunset)]">
-              OPERATION: VICE CITY AFTER DARK
-            </p>
-            <p>Inspect verified engineering builds, operations, and national podiums.</p>
-            <p className="text-xs text-[var(--muted)]">
-              Switch to Explore Mode or open the Terminal (~) anytime to uncover hidden cultural
-              references.
-            </p>
+          <div className="mt-4 space-y-2.5 font-mono-tech text-xs leading-relaxed">
+            {lines.map((line, i) => (
+              <motion.p
+                key={line}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.14, duration: 0.25 }}
+                className={i === 0 ? 'text-[var(--sunset)] font-semibold' : 'text-[var(--text)]/90'}
+              >
+                &gt; {line}
+              </motion.p>
+            ))}
           </div>
-          <div className="mt-5 flex justify-end">
+          <div className="mt-6 flex justify-end">
             <button
               type="button"
               onClick={() => setActiveOverlay('none')}

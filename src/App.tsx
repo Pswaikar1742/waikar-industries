@@ -27,7 +27,7 @@ const CreditsModal = lazy(() =>
 const VALID_SECTORS: SectorId[] = ['00', '01', '02', '03', '04', '05', '06', '07', '08'];
 
 const PortfolioShell: React.FC = () => {
-  const { mode, markSectorVisited, reducedMotion, toggleReducedMotion, soundEnabled, toggleSound, winterMode } =
+  const { mode, markSectorVisited, reducedMotion, toggleReducedMotion, soundEnabled, toggleSound, winterMode, theme } =
     useDiscovery();
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -155,6 +155,17 @@ const PortfolioShell: React.FC = () => {
         <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
       </Suspense>
       <DiscoveryToastStack />
+      {theme === 'grid' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-10 opacity-20"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(0,229,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,229,255,0.18) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+      )}
       {winterMode && (
         <div
           aria-hidden="true"

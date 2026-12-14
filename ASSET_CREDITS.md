@@ -22,5 +22,6 @@ All raster assets in `public/assets/images/` are locally bundled, optimized WebP
 | `koala-arch.webp` | Prathmesh Waikar | Local `Koala/` repository | Owner Project | Architecture diagram, converted to WebP |
 | `kamehouse-preview.webp` | Prathmesh Waikar | Local `KameHousePortfolio/` | Owner Project | Historical preview, converted to WebP |
 | `bamc-seminar-1..3.webp` | Prathmesh Waikar | `PSW Talks` (BAMC JNEC) | Owner Event Photos | Resized (1200px), converted to WebP |
+| `spotify-wrapped-1..2.webp` | Prathmesh Waikar | Personal Spotify Wrapped | Personal Memorabilia | Cropped status bar, converted to WebP |
 | `gta-vi-memorabilia.webp` | Prathmesh Waikar | User-supplied screenshot | Personal Memorabilia | Resized (700px), converted to WebP |
 | `public/assets/icons/*.svg`, `audio/*.wav` | Prathmesh Waikar | `Waikar_Industries_Asset_Reference_Pack.zip` | Original Author | Unmodified generic icons & audio cues |
