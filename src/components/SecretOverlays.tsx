@@ -13,7 +13,8 @@ const PIANO_NOTES = [
 export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void }> = ({
   onNavigateSector,
 }) => {
-  const { activeOverlay, setActiveOverlay, soundEnabled, discoveredIds, setTheme } = useDiscovery();
+  const { activeOverlay, setActiveOverlay, soundEnabled, discoveredIds, setTheme, unlockEgg } =
+    useDiscovery();
   const [savedStamp, setSavedStamp] = useState<string | null>(null);
 
   useEffect(() => {
@@ -96,6 +97,8 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
                   type="button"
                   onClick={() => {
                     playNote(note.freq);
+                    unlockEgg('EE-020');
+                    unlockEgg('EE-022');
                     setActiveOverlay('none');
                     onNavigateSector(note.sector);
                   }}
@@ -114,6 +117,16 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
                 className="text-xs font-medium text-[#B8A3AA] hover:text-[#D4B477]"
               >
                 Restore Vice City Palette
+              </button>
+              <button
+                type="button"
+                onClick={() => unlockEgg('EE-021')}
+                aria-label="Inspect Devil Coin"
+                title="Pentecostal Coin"
+                className="inline-flex items-center gap-1.5 text-xs text-[#D4B477] hover:text-white"
+              >
+                <img src="/assets/icons/coin.svg" alt="" className="h-4 w-4" />
+                <span>Coin</span>
               </button>
               <span className="font-mono-tech text-[11px] text-[#E11D48]">
                 pswaikar1742@gmail.com
@@ -211,7 +224,10 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
             <div className="mt-4 flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setSavedStamp(new Date().toLocaleTimeString())}
+                onClick={() => {
+                  unlockEgg('EE-036');
+                  setSavedStamp(new Date().toLocaleTimeString());
+                }}
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--gold)] px-4 py-2 text-xs font-semibold text-[#080A0F]"
               >
                 <Save className="h-3.5 w-3.5" />
@@ -279,15 +295,21 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               />
             </div>
 
-            <div className="rounded-xl bg-white/[0.03] p-4">
-              <h3 className="font-display text-sm font-semibold text-[var(--vice)] mb-1">
-                Why This Portfolio Was Rebuilt
-              </h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                The previous prototype bundled four heavy `.glb` 3D scenes and a first-person camera
-                controller. Rebuilding around editorial photography and a lightweight SVG/CSS Atlas
-                keeps load times fast while preserving the cinematic spirit.
-              </p>
+            <div className="grid gap-4 sm:grid-cols-2 items-center rounded-xl bg-white/[0.03] p-4">
+              <div>
+                <h3 className="font-display text-sm font-semibold text-[var(--vice)] mb-1">
+                  Historical Portfolio Prototype (KameHouse)
+                </h3>
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
+                  Earlier interactive 3D/WebGL portfolio exploration that evolved into this
+                  lightweight Vice City After Dark architecture.
+                </p>
+              </div>
+              <img
+                src="/assets/images/kamehouse-preview.webp"
+                alt="Historical KameHouse portfolio prototype preview"
+                className="rounded-lg border border-white/10 w-full object-cover"
+              />
             </div>
 
             <div className="rounded-xl bg-white/[0.03] p-4">

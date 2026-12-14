@@ -160,7 +160,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Autonomous SRE tooling needs strict guardrails and clear operator-in-the-loop checkpoints.',
     ],
     repoUrl: 'https://github.com/Pswaikar1742/AegisOps',
-    liveUrl: 'https://aegis-ops-5wig.vercel.app',
     culturalSignal: {
       title: 'Dark Souls Bonfire & Failure Loops',
       note: 'Every incident is a checkpoint: observe the pattern, diagnose why the run failed, and harden the system before the next attempt.',
@@ -177,7 +176,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     problem:
       'Service degradation (memory leaks, P99 latency spikes) often escalates into full outages before manual alerts are triaged.',
     context:
-      'Standalone Python SRE agent prototype exploring OpenTelemetry-driven SLO breach detection and structured LLM diagnosis.',
+      'Early standalone Python SRE prototype preceding the AegisOps multi-agent cockpit, exploring OpenTelemetry-driven SLO breach detection.',
     contribution:
       'Implemented the Perceive-Reason-Act loop ingesting OpenTelemetry metrics, traces, and logs into structured JSON remediation recommendations.',
     architecture: [
@@ -256,9 +255,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Local SQLite snapshot bounds queryable WMO floats and date ranges to ingested NetCDF datasets.',
     ],
     lessons: [
-      'Compiling natural language into a frozen, schema-validated `QueryPlan` before SQL generation eliminates arbitrary SQL injection and hallucinated aggregations.',
+      'Constraining natural language into a frozen, schema-validated `QueryPlan` over read-only SQLite (`PRAGMA query_only=ON`, 10s timeout) significantly reduces arbitrary SQL risks across the 42-case test suite.',
     ],
-    repoUrl: 'https://github.com/Pswaikar1742',
+    repoUrl: 'https://github.com/Pswaikar1742/SeaQuel',
     featured: true,
   },
   {
@@ -322,7 +321,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     lessons: [
       'Explicit human-in-the-loop override gates make multi-agent revenue automation auditable for enterprise reviewers.',
     ],
-    repoUrl: 'https://github.com/Pswaikar1742',
+    repoUrl: 'https://github.com/Sytrax1742/Aegis-Nexus',
     featured: true,
   },
 ];

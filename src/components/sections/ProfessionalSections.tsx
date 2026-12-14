@@ -84,12 +84,20 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
         id="sector-00"
         className="relative flex min-h-[84vh] items-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Full-Bleed Coastal Sunset Backdrop with Directional Gradient */}
-        <img
-          src={heroImage}
-          alt="Miami coastal skyline at sunset"
-          className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
-        />
+        {/* Full-Bleed Coastal Sunset Backdrop with Responsive Mobile WebP & Directional Gradient */}
+        <picture>
+          {theme !== '2002' && (
+            <source media="(max-width: 640px)" srcSet="/assets/images/miami-sunset-hero-mobile.webp" />
+          )}
+          <img
+            src={heroImage}
+            alt="Miami coastal skyline at sunset"
+            width={1440}
+            height={810}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </picture>
         {/* Vibrant Vice City Pink/Orange/Cyan Atmosphere + Directional Readability Gradient */}
         <div
           aria-hidden="true"
@@ -146,14 +154,26 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 Explore Projects <ChevronRight className="h-4 w-4" />
               </a>
 
-              <a
-                href={`mailto:${PROFILE.links.email}?subject=Resume%20Request%20%E2%80%94%20Prathmesh%20Waikar`}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-[var(--gold)]/60 transition-colors"
-                title={PROFILE.links.resumeNote}
-              >
-                <FileText className="h-4 w-4 text-[var(--gold)]" />
-                Request Résumé
-              </a>
+              {PROFILE.links.resumeUrl ? (
+                <a
+                  href={PROFILE.links.resumeUrl}
+                  download="Prathmesh_Waikar_Resume.pdf"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-[var(--gold)]/60 transition-colors"
+                  title={PROFILE.links.resumeNote}
+                >
+                  <FileText className="h-4 w-4 text-[var(--gold)]" />
+                  Download Résumé (PDF)
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${PROFILE.links.email}?subject=Resume%20Request%20%E2%80%94%20Prathmesh%20Waikar`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-[var(--gold)]/60 transition-colors"
+                  title={PROFILE.links.resumeNote}
+                >
+                  <FileText className="h-4 w-4 text-[var(--gold)]" />
+                  Request Résumé
+                </a>
+              )}
 
               <a
                 href="#sector-08"
@@ -188,7 +208,10 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </a>
               <button
                 type="button"
-                onClick={() => setActiveOverlay('briefing')}
+                onClick={() => {
+                  unlockEgg('EE-013');
+                  setActiveOverlay('briefing');
+                }}
                 className="inline-flex items-center gap-1 hover:text-[var(--sunset)] transition-colors"
               >
                 <Sparkles className="h-3.5 w-3.5" /> Optional Briefing
@@ -331,8 +354,21 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
           <SectionHeading
             index="02 // OPERATIONS & LEADERSHIP"
             title="Operations"
-            subtitle="Completed engineering leadership and competitive sprint delivery."
-            rightSlot={<OrbHotspot orbNumber={3} />}
+            subtitle="Completed engineering internship, community leadership, and competitive sprint delivery."
+            rightSlot={
+              <div className="flex items-center gap-2.5">
+                <OrbHotspot orbNumber={3} />
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-044')}
+                  title="Outpost Liberated"
+                  aria-label="Inspect Outpost Flag"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--sunset)] transition-colors"
+                >
+                  <img src="/assets/icons/flag.svg" alt="" className="h-4 w-4" />
+                </button>
+              </div>
+            }
           />
 
           <div className="relative mb-10 h-44 sm:h-56 overflow-hidden rounded-2xl">
@@ -464,6 +500,15 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                 >
                   <img src="/assets/icons/holocron.svg" alt="" className="h-4 w-4" />
                   Holocron
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-050')}
+                  aria-label="Inspect Companion Cube"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--vice)] transition-colors"
+                  title="Companion Cube"
+                >
+                  <img src="/assets/icons/cube.svg" alt="" className="h-4 w-4" />
                 </button>
               </div>
             }
@@ -621,6 +666,33 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
                   <img src="/assets/icons/firefly.svg" alt="" className="h-4 w-4" />
                   Firefly
                 </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-045')}
+                  aria-label="Light Bonfire Checkpoint"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--sunset)]"
+                  title="Bonfire Checkpoint"
+                >
+                  <img src="/assets/icons/bonfire.svg" alt="" className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-063')}
+                  aria-label="Inspect Vintage Journal"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--gold)]"
+                  title="Vintage Journal"
+                >
+                  <img src="/assets/icons/journal.svg" alt="" className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-015')}
+                  aria-label="Inspect Field Intel"
+                  className="rounded-lg bg-white/[0.04] p-2 text-[var(--muted)] hover:text-[var(--grid)]"
+                  title="Field Intel"
+                >
+                  <img src="/assets/icons/dossier.svg" alt="" className="h-4 w-4" />
+                </button>
               </div>
             }
           />
@@ -760,18 +832,29 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             title="Contact"
             subtitle="Open to backend, platform engineering, SRE, and applied AI roles."
             rightSlot={
-              <button
-                type="button"
-                onClick={() => {
-                  unlockEgg('EE-019');
-                  setActiveOverlay('lux');
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 bg-black/50 px-4 py-1.5 text-xs font-medium tracking-widest text-[var(--gold)] backdrop-blur-md hover:border-[var(--vice)] hover:text-[var(--vice)] transition-colors"
-                title="LUX Penthouse Lounge"
-              >
-                <img src="/assets/icons/lux.svg" alt="" className="h-3.5 w-3.5" />
-                LUX
-              </button>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => unlockEgg('EE-022')}
+                  aria-label="Tune Vice FM"
+                  className="rounded-full border border-white/15 bg-black/50 p-2 text-[var(--vice)] backdrop-blur-md hover:border-[var(--vice)] transition-colors"
+                  title="Vice FM Radio"
+                >
+                  <img src="/assets/icons/cassette.svg" alt="" className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    unlockEgg('EE-019');
+                    setActiveOverlay('lux');
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 bg-black/50 px-4 py-1.5 text-xs font-medium tracking-widest text-[var(--gold)] backdrop-blur-md hover:border-[var(--vice)] hover:text-[var(--vice)] transition-colors"
+                  title="LUX Penthouse Lounge"
+                >
+                  <img src="/assets/icons/lux.svg" alt="" className="h-3.5 w-3.5" />
+                  LUX
+                </button>
+              </div>
             }
           />
 

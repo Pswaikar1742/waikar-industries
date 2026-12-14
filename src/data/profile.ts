@@ -49,8 +49,8 @@ export const PROFILE: ProfileData = {
     github: 'https://github.com/Pswaikar1742',
     linkedin: 'https://linkedin.com/in/prathmesh-waikar',
     email: 'pswaikar1742@gmail.com',
-    resumeUrl: null,
-    resumeNote: 'Résumé PDF pending upload — request directly via email or LinkedIn.',
+    resumeUrl: '/Prathmesh_Waikar_Resume.pdf',
+    resumeNote: 'January 2027 Résumé (PDF, personal phone redacted for public web).',
   },
   photoUrl: null,
 };

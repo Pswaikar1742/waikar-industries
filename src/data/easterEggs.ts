@@ -320,7 +320,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Choose projects, resume or contact",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-023",
@@ -362,7 +362,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Subtle snow overlay",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-026",
@@ -460,7 +460,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Explorer achievement",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-033",
@@ -516,7 +516,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Collectible",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-037",
@@ -628,7 +628,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Transition",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-045",
@@ -642,7 +642,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Treasure clue",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-046",
@@ -712,7 +712,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Discovery toast",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-051",
@@ -894,7 +894,7 @@ export const EASTER_EGGS: EasterEggEntry[] = [
     "reward": "Warm sunset and journal",
     "status": "planned",
     "public_content_rule": "Use completed, verified work only; no mandatory discovery.",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "EE-064",

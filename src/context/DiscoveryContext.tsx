@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { EASTER_EGGS, type EasterEggEntry } from '../data/easterEggs';
 
 export type ExperienceMode = 'professional' | 'explore';
@@ -46,11 +46,21 @@ function loadPersisted(): PersistedState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PERSISTED;
     const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return DEFAULT_PERSISTED;
+    const validEggIds = new Set(EASTER_EGGS.map((e) => e.id));
     return {
-      discoveredIds: Array.isArray(parsed.discoveredIds) ? parsed.discoveredIds : [],
-      collectedOrbs: Array.isArray(parsed.collectedOrbs) ? parsed.collectedOrbs : [],
-      visitedSectors: Array.isArray(parsed.visitedSectors) ? parsed.visitedSectors : ['00'],
-      readProjects: Array.isArray(parsed.readProjects) ? parsed.readProjects : [],
+      discoveredIds: Array.isArray(parsed.discoveredIds)
+        ? parsed.discoveredIds.filter((id: unknown): id is string => typeof id === 'string' && validEggIds.has(id))
+        : [],
+      collectedOrbs: Array.isArray(parsed.collectedOrbs)
+        ? parsed.collectedOrbs.filter((n: unknown): n is number => typeof n === 'number' && n >= 1 && n <= 7)
+        : [],
+      visitedSectors: Array.isArray(parsed.visitedSectors)
+        ? parsed.visitedSectors.filter((s: unknown): s is string => typeof s === 'string')
+        : ['00'],
+      readProjects: Array.isArray(parsed.readProjects)
+        ? parsed.readProjects.filter((p: unknown): p is string => typeof p === 'string')
+        : [],
       theme: ['vice', '2002', 'lux', 'grid', 'upside-down'].includes(parsed.theme)
         ? parsed.theme
         : 'vice',
@@ -88,6 +98,8 @@ interface DiscoveryContextValue {
   setDetectiveMode: (val: boolean) => void;
   guidingWind: boolean;
   setGuidingWind: (val: boolean) => void;
+  winterMode: boolean;
+  setWinterMode: (val: boolean) => void;
   wantedStars: number;
   setWantedStars: (stars: number) => void;
   toasts: DiscoveryToast[];
@@ -107,6 +119,7 @@ const DiscoveryContext = createContext<DiscoveryContextValue | null>(null);
 
 export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [persisted, setPersisted] = useState<PersistedState>(loadPersisted);
+  const discoveredRef = useRef<Set<string>>(new Set(persisted.discoveredIds));
   const [mode, setMode] = useState<ExperienceMode>('professional');
   const [activeSector, setActiveSector] = useState<SectorId>('00');
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -118,11 +131,13 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [activeOverlay, setActiveOverlay] = useState<OverlayId>('none');
   const [detectiveMode, setDetectiveMode] = useState(false);
   const [guidingWind, setGuidingWind] = useState(false);
+  const [winterMode, setWinterMode] = useState(false);
   const [wantedStars, setWantedStars] = useState(0);
   const [toasts, setToasts] = useState<DiscoveryToast[]>([]);
 
-  // Persist discovery state
+  // Keep synchronous ref aligned with persisted state
   useEffect(() => {
+    discoveredRef.current = new Set(persisted.discoveredIds);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
     } catch {
@@ -130,12 +145,10 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, [persisted]);
 
-  // Apply theme attribute
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', persisted.theme);
   }, [persisted.theme]);
 
-  // Apply reduced motion class
   useEffect(() => {
     document.documentElement.classList.toggle('reduced-motion', reducedMotion);
   }, [reducedMotion]);
@@ -160,7 +173,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const pushToast = useCallback(
     (egg: EasterEggEntry) => {
-      const uid = `${egg.id}-${Date.now()}`;
+      const uid = `${egg.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       setToasts((prev) => [
         ...prev.slice(-3),
         {
@@ -172,7 +185,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           tier: getTierForEgg(egg),
         },
       ]);
-      playCue(egg.id === 'EE-035' ? 'checkpoint' : 'discover');
+      playCue(egg.id === 'EE-035' || egg.id === 'EE-045' ? 'checkpoint' : 'discover');
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.uid !== uid));
       }, 5000);
@@ -180,33 +193,31 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [playCue]
   );
 
+  // Pure, StrictMode-safe unlockEgg using synchronous ref guard
   const unlockEgg = useCallback(
     (eggId: string): boolean => {
       const egg = EASTER_EGGS.find((e) => e.id === eggId);
-      if (!egg) return false;
-      let newlyUnlocked = false;
-      setPersisted((prev) => {
-        if (prev.discoveredIds.includes(eggId)) return prev;
-        newlyUnlocked = true;
-        return { ...prev, discoveredIds: [...prev.discoveredIds, eggId] };
-      });
-      if (newlyUnlocked) {
-        pushToast(egg);
-      }
-      return newlyUnlocked;
+      if (!egg || discoveredRef.current.has(eggId)) return false;
+      discoveredRef.current.add(eggId);
+      setPersisted((prev) =>
+        prev.discoveredIds.includes(eggId)
+          ? prev
+          : { ...prev, discoveredIds: [...prev.discoveredIds, eggId] }
+      );
+      pushToast(egg);
+      return true;
     },
     [pushToast]
   );
 
-  // Check Developer Room unlock (EE-086) whenever discoveredIds >= 7
   const devRoomUnlocked =
     persisted.discoveredIds.includes('EE-086') || persisted.discoveredIds.length >= 7;
 
   useEffect(() => {
-    if (persisted.discoveredIds.length >= 7 && !persisted.discoveredIds.includes('EE-086')) {
+    if (persisted.discoveredIds.length >= 7 && !discoveredRef.current.has('EE-086')) {
       unlockEgg('EE-086');
     }
-  }, [persisted.discoveredIds, unlockEgg]);
+  }, [persisted.discoveredIds.length, unlockEgg]);
 
   const setTheme = useCallback((theme: ThemeId) => {
     setPersisted((prev) => ({ ...prev, theme }));
@@ -216,8 +227,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     (orbNumber: number) => {
       setPersisted((prev) => {
         if (prev.collectedOrbs.includes(orbNumber)) return prev;
-        const nextOrbs = [...prev.collectedOrbs, orbNumber].sort((a, b) => a - b);
-        return { ...prev, collectedOrbs: nextOrbs };
+        return { ...prev, collectedOrbs: [...prev.collectedOrbs, orbNumber].sort((a, b) => a - b) };
       });
       playCue('discover');
     },
@@ -225,10 +235,10 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 
   useEffect(() => {
-    if (persisted.collectedOrbs.length === 7 && !persisted.discoveredIds.includes('EE-078')) {
+    if (persisted.collectedOrbs.length === 7 && !discoveredRef.current.has('EE-078')) {
       unlockEgg('EE-078');
     }
-  }, [persisted.collectedOrbs, persisted.discoveredIds, unlockEgg]);
+  }, [persisted.collectedOrbs.length, unlockEgg]);
 
   const markSectorVisited = useCallback((sector: SectorId) => {
     setActiveSector(sector);
@@ -239,10 +249,10 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   useEffect(() => {
-    if (persisted.visitedSectors.length >= 9 && !persisted.discoveredIds.includes('EE-041')) {
+    if (persisted.visitedSectors.length >= 9 && !discoveredRef.current.has('EE-041')) {
       unlockEgg('EE-041');
     }
-  }, [persisted.visitedSectors, persisted.discoveredIds, unlockEgg]);
+  }, [persisted.visitedSectors.length, unlockEgg]);
 
   const markProjectRead = useCallback((projectId: string) => {
     setPersisted((prev) => {
@@ -252,10 +262,10 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   useEffect(() => {
-    if (persisted.readProjects.length >= 6 && !persisted.discoveredIds.includes('EE-016')) {
+    if (persisted.readProjects.length >= 6 && !discoveredRef.current.has('EE-016')) {
       unlockEgg('EE-016');
     }
-  }, [persisted.readProjects, persisted.discoveredIds, unlockEgg]);
+  }, [persisted.readProjects.length, unlockEgg]);
 
   const runTerminalCommand = useCallback(
     (rawCmd: string): { ok: boolean; output: string[] } => {
@@ -268,7 +278,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return {
           ok: true,
           output: [
-            'WAIKAR INDUSTRIES // ARCHITECT SHELL v2.0',
+            'WAIKAR INDUSTRIES // ARCHITECT SHELL v2.1',
             'Public commands: HELP, STATUS, SECTORS, THEME VICE, CLEAR',
             'Secret commands exist. Curiosity is rewarded.',
           ],
@@ -288,6 +298,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
       if (cmd === 'THEME VICE' || cmd === 'VICE') {
         setTheme('vice');
+        setWinterMode(false);
         return { ok: true, output: ['Theme restored: VICE CITY AFTER DARK.'] };
       }
 
@@ -301,6 +312,22 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             '163h logged. 1 Gold, 26 Bronze. Six-star status active.',
           ],
         };
+      }
+
+      if (cmd === 'LEONIDA') {
+        unlockEgg('EE-002');
+        return { ok: true, output: ['[GTA VI // CITY SIGN] Vice / Leonida sign logged.'] };
+      }
+
+      if (cmd === 'STARS') {
+        unlockEgg('EE-004');
+        setWantedStars(6);
+        return { ok: true, output: ['[GTA VI // SIX STARS] Maximum wanted level active.'] };
+      }
+
+      if (cmd === 'ENDURE') {
+        unlockEgg('EE-032');
+        return { ok: true, output: ['[THE LAST OF US // ENDURE] Endure and survive.'] };
       }
 
       if (cmd === '2002') {
@@ -318,7 +345,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setActiveOverlay('lux');
         return {
           ok: true,
-          output: ['[LUCIFER // LUX] Welcome to the penthouse lounge. "Tell me, what do you truly desire?"'],
+          output: ['[LUCIFER // LUX] Welcome to the penthouse lounge.'],
         };
       }
 
@@ -387,7 +414,7 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         unlockEgg('EE-054');
         return {
           ok: true,
-          output: ['[DOOM 1993 // IDDQD] Degreelessness mode acknowledged. Check Journey for the Python raycaster.'],
+          output: ['[DOOM 1993 // IDDQD] Degreelessness mode acknowledged.'],
         };
       }
 
@@ -396,7 +423,40 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setDetectiveMode(true);
         return {
           ok: true,
-          output: ['[CYBERPUNK 2077 // OVERCLOCK] Architectural telemetry & Detective Mode enabled.'],
+          output: ['[CYBERPUNK 2077 // OVERCLOCK] Architectural telemetry enabled.'],
+        };
+      }
+
+      if (cmd === 'WINTER' || cmd === 'VALAR MORGHULIS') {
+        unlockEgg('EE-025');
+        setWinterMode((w) => !w);
+        return {
+          ok: true,
+          output: ['[GAME OF THRONES // WINTER] Atmospheric frost state toggled.'],
+        };
+      }
+
+      if (cmd === 'BONFIRE') {
+        unlockEgg('EE-045');
+        return {
+          ok: true,
+          output: ['[DARK SOULS // BONFIRE] Engineering retrospective checkpoint lit.'],
+        };
+      }
+
+      if (cmd === 'VICEFM') {
+        unlockEgg('EE-022');
+        return {
+          ok: true,
+          output: ['[GTA VICE CITY // VICE FM] Synthwave signal tuned.'],
+        };
+      }
+
+      if (cmd === 'PORTAL') {
+        unlockEgg('EE-050');
+        return {
+          ok: true,
+          output: ['[PORTAL // COMPANION CUBE] Artifact logged in Explorer Inventory.'],
         };
       }
 
@@ -429,10 +489,12 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 
   const resetDiscovery = useCallback(() => {
+    discoveredRef.current = new Set();
     setPersisted(DEFAULT_PERSISTED);
     setWantedStars(0);
     setDetectiveMode(false);
     setGuidingWind(false);
+    setWinterMode(false);
   }, []);
 
   const implementedCount = EASTER_EGGS.filter((e) => e.implemented).length;
@@ -461,6 +523,8 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setDetectiveMode,
         guidingWind,
         setGuidingWind,
+        winterMode,
+        setWinterMode,
         wantedStars,
         setWantedStars,
         toasts,
