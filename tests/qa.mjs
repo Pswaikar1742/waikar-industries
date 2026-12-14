@@ -223,7 +223,7 @@ try {
   await page.getByRole('button', { name: 'Professional', exact: true }).click();
   assert.equal(await siteRadioBtn.getAttribute('aria-pressed'), 'true', 'Site-wide Radio must persist across mode switch');
   await page.getByRole('button', { name: /Mute sound cues/i }).click();
-  assert.equal(await siteRadioBtn.getAttribute('aria-pressed'), 'false', 'Muting sound must pause Site-wide Radio');
+  await page.locator('[aria-label="Site-wide Vice FM Radio"][aria-pressed="false"]').waitFor({ state: 'visible' });
 
   // Verify Theme Switching across all 5 themes in Professional Mode with zero overflow
   for (const [cmd, expectedTheme] of [

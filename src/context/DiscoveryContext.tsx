@@ -698,7 +698,15 @@ export const DiscoveryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         theme: persisted.theme,
         setTheme,
         soundEnabled,
-        toggleSound: () => setSoundEnabled((s) => !s),
+        toggleSound: () => {
+          if (soundEnabled) {
+            setSoundEnabled(false);
+            setRadioPlaying(false);
+            stopRadioEngine();
+          } else {
+            setSoundEnabled(true);
+          }
+        },
         reducedMotion,
         toggleReducedMotion: () => setReducedMotion((r) => !r),
         discoveredIds: persisted.discoveredIds,
