@@ -9,6 +9,40 @@ export const ArchitectureVisual: React.FC<ArchitectureVisualProps> = ({
   projectId,
   projectName,
 }) => {
+  if (projectId === 'seaquel') {
+    return (
+      <div className="relative overflow-hidden rounded-xl bg-[#0B0E15] aspect-[16/10] shadow-2xl">
+        <img
+          src="/assets/images/seaquel-ui.webp"
+          alt="SeaQuel live Streamlit oceanographic analysis interface"
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+        <span className="absolute bottom-3 left-4 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--grid)]">
+          Live App Capture // 2,553 ARGO Profiles • 42/42 Tests
+        </span>
+      </div>
+    );
+  }
+
+  if (projectId === 'auragate') {
+    return (
+      <div className="relative overflow-hidden rounded-xl bg-[#0B0E15] aspect-[16/10] shadow-2xl">
+        <img
+          src="/assets/images/auragate-ui.webp"
+          alt="AuraGate guest verification interface"
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+        <span className="absolute bottom-3 left-4 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--vice)]">
+          UI Capture // Quantum Hacks 2026 Round 1 Winner
+        </span>
+      </div>
+    );
+  }
+
   if (projectId === 'aegis-verify') {
     return (
       <div className="relative overflow-hidden rounded-xl bg-[#0B0E15] aspect-[16/10] shadow-2xl">

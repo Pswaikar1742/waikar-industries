@@ -84,20 +84,20 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
         id="sector-00"
         className="relative flex min-h-[84vh] items-end overflow-hidden border-b border-white/[0.08]"
       >
-        {/* Full-Bleed Coastal Sunset Backdrop */}
+        {/* Full-Bleed Coastal Sunset Backdrop with Directional Gradient */}
         <img
           src={heroImage}
           alt="Miami coastal skyline at sunset"
           className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
         />
-        {/* Editorial Vignette & Vice City Lighting */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/45 via-[#080A0F]/65 to-[#080A0F]"
-        />
+        {/* Vibrant Vice City Pink/Orange/Cyan Atmosphere + Directional Readability Gradient */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-transparent to-[#FF4FA3]/15"
         />
 
         {/* Subtle Sunset Clickable Collectible */}
@@ -392,32 +392,44 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             {REAL_ACHIEVEMENTS.map((ach) => (
               <div
                 key={ach.id}
-                className="flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#151A25] to-[#0E1118] p-6 border-t-2 border-[var(--gold)]/60"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#151A25] to-[#0E1118] border-t-2 border-[var(--gold)]/60"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--gold)]">
-                      <Award className="h-4 w-4" />
-                      {ach.rank}
-                    </span>
-                    <span className="font-mono-tech text-xs text-[var(--muted)]">{ach.year}</span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-[var(--text)]">{ach.title}</h3>
-                  <p className="mt-1 text-xs font-medium text-[var(--vice)]">{ach.event}</p>
-                  <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{ach.detail}</p>
-                </div>
-                {ach.repoUrl && (
-                  <div className="mt-5 pt-3 border-t border-white/[0.06]">
-                    <a
-                      href={ach.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--gold)] transition-colors"
-                    >
-                      Inspect Submission <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                {ach.imageUrl && (
+                  <div className="h-36 w-full overflow-hidden bg-[#0A0D14]">
+                    <img
+                      src={ach.imageUrl}
+                      alt={ach.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top opacity-85 hover:opacity-100 transition-opacity"
+                    />
                   </div>
                 )}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--gold)]">
+                        <Award className="h-4 w-4" />
+                        {ach.rank}
+                      </span>
+                      <span className="font-mono-tech text-xs text-[var(--muted)]">{ach.year}</span>
+                    </div>
+                    <h3 className="font-display text-xl font-bold text-[var(--text)]">{ach.title}</h3>
+                    <p className="mt-1 text-xs font-medium text-[var(--vice)]">{ach.event}</p>
+                    <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">{ach.detail}</p>
+                  </div>
+                  {ach.repoUrl && (
+                    <div className="mt-5 pt-3 border-t border-white/[0.06]">
+                      <a
+                        href={ach.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text)] hover:text-[var(--gold)] transition-colors"
+                      >
+                        Inspect Submission <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -536,6 +548,24 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             rightSlot={<OrbHotspot orbNumber={5} />}
           />
 
+          <div className="relative mb-10 h-36 sm:h-44 overflow-hidden rounded-2xl">
+            <img
+              src="/assets/images/datacenter-racks.webp"
+              alt="Server infrastructure racks"
+              loading="lazy"
+              className="h-full w-full object-cover opacity-50"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent" />
+            <div className="absolute bottom-4 left-6">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--grid)]">
+                Infrastructure & Applied AI
+              </span>
+              <p className="mt-0.5 font-display text-lg font-semibold text-white">
+                Kubernetes, OpenTelemetry, FastAPI, Go Fiber, LangGraph & Deterministic Pipelines.
+              </p>
+            </div>
+          </div>
+
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {LOADOUT.map((cat) => (
               <div key={cat.id} className="space-y-4">
@@ -569,7 +599,7 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
           <SectionHeading
             index="06 // PROGRESSION & ACADEMICS"
             title="The Journey"
-            subtitle={`${PROFILE.education.degree} (${PROFILE.education.minor}) at ${PROFILE.education.institution}, ${PROFILE.education.university} — Expected ${PROFILE.education.expectedGraduation}.`}
+            subtitle={`${PROFILE.education.degree} (${PROFILE.education.minor}) at ${PROFILE.education.institution}, ${PROFILE.education.university} — Expected ${PROFILE.education.expectedGraduation} (CGPA: 8.80/10).`}
             rightSlot={
               <div className="flex items-center gap-2.5">
                 <OrbHotspot orbNumber={6} />
@@ -654,6 +684,24 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
             subtitle="Student technical community leadership, workshops, and collaborative hackathon squads."
             rightSlot={<OrbHotspot orbNumber={7} />}
           />
+
+          <div className="relative mb-10 h-40 sm:h-48 overflow-hidden rounded-2xl">
+            <img
+              src="/assets/images/boulevard-neon.webp"
+              alt="Neon Miami Beach Boulevard at night"
+              loading="lazy"
+              className="h-full w-full object-cover opacity-55"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/90 via-[#080A0F]/45 to-transparent" />
+            <div className="absolute bottom-5 left-6">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--vice)]">
+                32+ Developers • 50+ Students Trained
+              </span>
+              <p className="mt-1 font-display text-lg font-semibold text-white">
+                Blackbox AI Mavericks Club (JNEC) & National Hackathon Squads.
+              </p>
+            </div>
+          </div>
 
           <div className="grid gap-8 md:grid-cols-2">
             {NEXUS_INITIATIVES.map((init) => (

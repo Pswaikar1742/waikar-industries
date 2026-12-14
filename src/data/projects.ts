@@ -106,7 +106,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     problem:
       'Automated document verification often relies on opaque black-box LLM judgments that cannot be audited by compliance reviewers.',
     context:
-      'Built for the Supervity Autopilot Hackathon (Sales Track Finale, Mumbai), securing 2nd Place National out of 23 finalist teams.',
+      'Built for CodeQuest 2026 by Supervity & CodeQuesters, securing 3rd Place National out of 2,100+ competing applications.',
     contribution:
       'Co-architected the 7-layer TITAN deterministic sieve pipeline and explainable `ForensicAutopsy` scoring engine.',
     architecture: [
@@ -117,7 +117,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     stack: ['Python', 'FastAPI', 'OpenCV / PIL', 'OSINT Heuristics', 'Vercel'],
     results: [
-      '2nd Place National at Supervity Autopilot Hackathon (Sales Track Finale, Mumbai).',
+      '3rd Place National at CodeQuest 2026 (2,100+ competing applications).',
       'Produces deterministic, line-by-line deduction traces for PDF/PNG/JPG specimens.',
     ],
     limitations: [
@@ -262,33 +262,67 @@ export const PROJECTS: ProjectCaseStudy[] = [
     featured: true,
   },
   {
-    id: 'stellarpledge',
-    code: 'PRJ-08',
-    name: 'StellarPledge',
-    tagline: 'Automated Creator Crowdfunding Protocol on Stellar Soroban Testnet',
+    id: 'auragate',
+    code: 'PRJ-09',
+    name: 'AuraGate',
+    tagline: 'Context-Aware, Zero-Friction Visitor & Resident Gate Security Platform',
     classification: 'Hackathon Prototype',
-    timeframe: 'Oct 2025',
+    timeframe: 'Apr 2026',
     problem:
-      'Traditional crowdfunding platforms charge 5–10% fees and rely on manual reward fulfillment.',
+      'Traditional gated-community logbooks suffer from guard typing errors, delivery-gate bottlenecks, and missed notifications when residents have DND enabled.',
     context:
-      'Built for the Stellar Build-a-thon on Stellar Testnet.',
+      'Round 1 Winner at Quantum Hacks 2026; full-stack prototype with Next.js analytics dashboard and FastAPI backend.',
     contribution:
-      'Built React 19 frontend integration and Soroban smart contract escrow/perk automation.',
+      'Architected the 4-pillar escalation pipeline (Edge OCR, Voice-First Guard UI, Omni-Channel IVR escalation, and TOTP QR anti-spoofing).',
     architecture: [
-      'Soroban smart contract escrow on Stellar Testnet',
-      'React 19 web client for campaign creation and automated perk distribution',
+      'MediaPipe & Tesseract.js edge recognition for delivery-agent vs. visitor friction tiers',
+      'Go WebSockets + Redis timer + Twilio IVR escalation for DND bypass',
+      'Next.js admin analytics & FastAPI backend with Neo4j anomaly detection',
     ],
-    stack: ['React 19', 'JavaScript', 'Rust / Soroban', 'Stellar Testnet'],
+    stack: ['TypeScript', 'Next.js', 'Python', 'FastAPI', 'Neo4j', 'Redis', 'Twilio'],
     results: [
-      'Completed functional testnet prototype for Stellar Build-a-thon.',
+      'Round 1 Winner at Quantum Hacks 2026.',
+      'Completed multi-screen UI prototype and system architecture.',
     ],
     limitations: [
-      'Deployed to Stellar Testnet only; not audited for mainnet financial custody.',
+      'PoC prototype; camera verification simulated in local demo environment.',
     ],
     lessons: [
-      'Deterministic smart-contract state machines simplify milestone-based perk releases.',
+      'Designing tiered friction (OCR for frequent deliveries vs. liveness for unknown visitors) prevents gate bottlenecks.',
     ],
-    repoUrl: 'https://github.com/Pswaikar1742/StellarPledge',
+    repoUrl: 'https://github.com/Pswaikar1742/auragate-core',
+    liveUrl: 'https://auragate-core.vercel.app',
     featured: false,
+  },
+  {
+    id: 'aegis-nexus',
+    code: 'PRJ-10',
+    name: 'Aegis-Nexus',
+    tagline: '6-Agent Autonomous Revenue Governance Command Center',
+    classification: 'Hackathon Prototype',
+    timeframe: 'May 2026',
+    problem:
+      'B2B sales pipelines suffer from fragmented CRM handoffs, unverified compliance clauses, and manual proposal bottlenecks.',
+    context:
+      'Built for the Supervity Autopilot Hackathon (Sales Track Finale, Mumbai), winning 2nd Place National out of 23 elite teams.',
+    contribution:
+      'Architected the client-side AgentMesh orchestrator coordinating 6 specialized workflows with human-in-the-loop VP margin override.',
+    architecture: [
+      'RAG Ingestion Ops -> LeadIntel Agent -> PolicyGuard Compliance Agent',
+      'VP Override Console halting non-compliant deals for human approval',
+      'Parallel execution layer for CRM Sync, OneDrive Doc Ops, and Slack Comms',
+    ],
+    stack: ['Python', 'FastAPI', 'Next.js 15', 'React 19', 'Supervity AI', 'Docker Compose'],
+    results: [
+      '2nd Place National at Supervity Autopilot Hackathon Finale in Mumbai (out of 23 teams).',
+    ],
+    limitations: [
+      'Hackathon finale prototype; external CRM/OneDrive connectors require tenant OAuth credentials.',
+    ],
+    lessons: [
+      'Explicit human-in-the-loop override gates make multi-agent revenue automation auditable for enterprise reviewers.',
+    ],
+    repoUrl: 'https://github.com/Pswaikar1742',
+    featured: true,
   },
 ];

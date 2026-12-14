@@ -19,8 +19,8 @@ export const NEXUS_INITIATIVES: NexusInitiative[] = [
     description:
       'Student-driven AI and systems engineering community focused on practical building, peer mentorship, and technical events.',
     highlights: [
-      'Organized flagship campus technical events including Vortex and Paradox (1 & 2).',
-      'Delivered hands-on workshops introducing students to Agentic AI workflows and modern developer tooling.',
+      'Founded an AI-focused community of 32+ developers at JNEC; organized flagship events including Vortex and Paradox (1 & 2).',
+      'Conducted a full-day hands-on workshop on Agentic AI, training 50+ students in building autonomous workflows.',
       'Built custom interactive web challenges (e.g., Paradox Act 2) for event participants.',
     ],
     repoUrl: 'https://github.com/Pswaikar1742/ACT2',
