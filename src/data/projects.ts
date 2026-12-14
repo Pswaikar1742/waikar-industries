@@ -94,7 +94,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       title: 'Batman Detective Mode & Assassin’s Creed Eagle Vision',
       note: 'Surfacing hidden entry points and dependency edges turns an opaque directory tree into a readable tactical schematic.',
     },
-    featured: true,
+    featured: false,
   },
   {
     id: 'aegis-verify',
@@ -322,6 +322,38 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Explicit human-in-the-loop override gates make multi-agent revenue automation auditable for enterprise reviewers.',
     ],
     repoUrl: 'https://github.com/Sytrax1742/Aegis-Nexus',
+    featured: true,
+  },
+  {
+    id: 'teleduct',
+    code: 'PRJ-11',
+    name: 'TeleDuct',
+    tagline: 'Cross-Layer Agent & Inference Telemetry Foundation (Completed Team Capstone)',
+    classification: 'Completed Build',
+    timeframe: 'Jun 2026 – Nov 2026',
+    problem:
+      'Conventional agent observability tools stop at the post-sampling API boundary, leaving inference-runtime and device-level bottlenecks invisible.',
+    context:
+      'Final-year B.Tech team capstone (`TeleDuct-FYP-AO`); completed external review on 28 Nov 2026.',
+    contribution:
+      'Co-authored foundational telemetry contracts, trace/span identifiers, and offline validation tests while documenting strict attribution boundaries.',
+    architecture: [
+      'Application/Agent trace & span identifier propagation contract',
+      'Telemetry schema & OpenTelemetry-aligned collector contract for inference-runtime and device signals',
+      'Offline Python `unittest` validation suite verifying contract invariants',
+    ],
+    stack: ['Python', 'OpenTelemetry Concepts', 'Telemetry Contracts', 'unittest'],
+    results: [
+      'Completed final-year capstone external review on 28 Nov 2026.',
+      'Delivered verified telemetry contract foundation and offline test suite.',
+    ],
+    limitations: [
+      'Foundation v0.1 validates telemetry contracts and offline tests; does not claim per-request CUDA causality or energy accounting.',
+    ],
+    lessons: [
+      'Explicitly separating shared-device telemetry from per-request causal claims keeps system observability scientifically honest.',
+    ],
+    repoUrl: 'https://github.com/chavan-abhishek/TeleDuct-FYP-AO',
     featured: true,
   },
 ];

@@ -54,6 +54,8 @@ try {
 
   const pdfResp = await page.request.get(`${BASE}Prathmesh_Waikar_Resume.pdf`);
   assert.equal(pdfResp.status(), 200, 'Resume PDF must return HTTP 200');
+  const techPdfResp = await page.request.get(`${BASE}Prathmesh_Waikar_Technical_Resume.pdf`);
+  assert.equal(techPdfResp.status(), 200, 'Technical Resume PDF must return HTTP 200');
 
   await page.getByRole('button', { name: /Credits & Licenses/i }).click();
   await page.waitForSelector('h2:has-text("Asset Credits & Licenses")');

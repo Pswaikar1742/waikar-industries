@@ -17,6 +17,7 @@ export interface ProfileData {
     linkedin: string;
     email: string;
     resumeUrl: string | null;
+    technicalResumeUrl: string | null;
     resumeNote: string;
   };
   photoUrl: string | null;
@@ -30,8 +31,8 @@ export const PROFILE: ProfileData = {
   summary:
     'Computer Science undergraduate at JNEC, MGM University building Kubernetes autoscalers, autonomous SRE tooling, multi-agent code intelligence, and deterministic forensic pipelines.',
   education: {
-    degree: 'B.Tech in Computer Science and Engineering',
-    minor: 'Minor in IoT',
+    degree: 'B.Tech in Computer Science and Engineering (Honours with Research)',
+    minor: 'Minor in IoT • Semester 8',
     institution: 'Jawaharlal Nehru Engineering College (JNEC)',
     university: 'MGM University, Chhatrapati Sambhajinagar',
     expectedGraduation: 'May 2027',
@@ -50,7 +51,8 @@ export const PROFILE: ProfileData = {
     linkedin: 'https://linkedin.com/in/prathmesh-waikar',
     email: 'pswaikar1742@gmail.com',
     resumeUrl: '/Prathmesh_Waikar_Resume.pdf',
-    resumeNote: 'January 2027 Résumé (PDF, personal phone redacted for public web).',
+    technicalResumeUrl: '/Prathmesh_Waikar_Technical_Resume.pdf',
+    resumeNote: 'December 2026 Public Résumé (1 page) & Public Technical Master Résumé (2 pages).',
   },
   photoUrl: null,
 };

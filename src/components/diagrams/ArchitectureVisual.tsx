@@ -60,6 +60,23 @@ export const ArchitectureVisual: React.FC<ArchitectureVisualProps> = ({
     );
   }
 
+  if (projectId === 'auditforge') {
+    return (
+      <div className="relative overflow-hidden rounded-xl bg-[#0B0E15] aspect-[16/10] shadow-2xl">
+        <img
+          src="/assets/images/auditforge-ui.webp"
+          alt="AuditForge MCP Security Auditor dashboard"
+          loading="lazy"
+          className="h-full w-full object-cover object-top"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent" />
+        <span className="absolute bottom-3 left-4 font-mono-tech text-[11px] uppercase tracking-wider text-[var(--grid)]">
+          Dashboard Capture // Pswaikar1742/AuditForge (178 Tests)
+        </span>
+      </div>
+    );
+  }
+
   if (projectId === 'ragbuster') {
     return (
       <div className="relative overflow-hidden rounded-xl bg-[#0B0E15] aspect-[16/10] shadow-2xl">
@@ -124,6 +141,15 @@ export const ArchitectureVisual: React.FC<ArchitectureVisualProps> = ({
         { label: 'SQL Compiler', sub: 'SELECT-Only Guard', accent: '#FF9955' },
         { label: 'SQLite (ro)', sub: 'ARGO Profiles', accent: '#FF4FA3' },
         { label: 'Plotly + Chroma', sub: 'T/S & Evidence', accent: '#D4B477' },
+      ],
+    },
+    teleduct: {
+      subtitle: 'Cross-Layer Telemetry Contract Foundation (Capstone)',
+      nodes: [
+        { label: 'Agent Spans', sub: 'TraceId / SpanId', accent: '#00E5FF' },
+        { label: 'OTel Contract', sub: 'Cross-Layer Schema', accent: '#FF9955' },
+        { label: 'Runtime Signals', sub: 'Bounded Attribution', accent: '#FF4FA3' },
+        { label: 'Offline Suite', sub: 'unittest Verified', accent: '#D4B477' },
       ],
     },
   };

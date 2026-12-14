@@ -10,6 +10,15 @@ export interface JourneyMilestone {
 
 export const JOURNEY: JourneyMilestone[] = [
   {
+    id: 'j-2026-11',
+    date: 'Nov 2026',
+    title: 'TeleDuct Capstone External Review & IEEE PuneCon Acceptances',
+    category: 'Engineering',
+    description:
+      'Completed final-year team capstone external review (28 Nov 2026) for TeleDuct telemetry contracts, and received presentation acceptance for IEEE PuneCon 2026 Papers #30 and #32 (publication pending).',
+    repoUrl: 'https://github.com/chavan-abhishek/TeleDuct-FYP-AO',
+  },
+  {
     id: 'j-2026-10',
     date: 'Oct 2026',
     title: 'AuditForge — OpenForge Hackathon 2026',

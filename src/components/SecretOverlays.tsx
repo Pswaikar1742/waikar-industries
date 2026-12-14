@@ -169,7 +169,7 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
           </div>
           <div className="mt-4 space-y-3 font-mono-tech text-xs leading-relaxed text-[var(--text)]/90">
             <p>SUBJECT: Prathmesh Suresh Waikar (“The Architect”)</p>
-            <p>CLEARANCE: B.Tech CSE (Minor in IoT), JNEC MGM University — May 2027</p>
+            <p>CLEARANCE: B.Tech CSE (Honours with Research), Semester 8 — May 2027</p>
             <p>
               VERIFIED SYSTEMS: Kubernetes scale-to-zero (GreenScale), Autonomous SRE (OpsMedic &
               AegisOps), Deterministic Document Forensics (Aegis-Verify TITAN), MCP Security

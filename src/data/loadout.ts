@@ -35,7 +35,7 @@ export const LOADOUT: LoadoutCategory[] = [
     items: [
       { name: 'Kubernetes & KEDA', demonstratedIn: ['GreenScale', 'KubeGreen'] },
       { name: 'Docker & Docker Compose', demonstratedIn: ['Wings RAGBuster', 'GreenScale'] },
-      { name: 'OpenTelemetry (Metrics/Traces/Logs)', demonstratedIn: ['OpsMedic'] },
+      { name: 'OpenTelemetry (Metrics/Traces/Logs)', demonstratedIn: ['OpsMedic', 'TeleDuct'] },
       { name: 'Vercel Edge / Static Deployments', demonstratedIn: ['AegisOps', 'Aegis-Verify', 'Portfolio'] },
     ],
   },

@@ -1,7 +1,7 @@
 export interface CodexEntry {
   id: string;
   title: string;
-  kind: 'Technical Study' | 'Interactive Presentation' | 'Quantum Experiment';
+  kind: 'Accepted Paper (Pending Publication)' | 'Technical Study' | 'Interactive Presentation' | 'Quantum Experiment';
   year: string;
   summary: string;
   topics: string[];
@@ -9,6 +9,26 @@ export interface CodexEntry {
 }
 
 export const CODEX_ENTRIES: CodexEntry[] = [
+  {
+    id: 'punecon-30',
+    title: 'IEEE PuneCon 2026 Paper #30 — Enterprise Agentic AI Architectural Bottlenecks',
+    kind: 'Accepted Paper (Pending Publication)',
+    year: '2026',
+    summary:
+      'Accepted for presentation at IEEE PuneCon 2026. Analyzes architectural bottlenecks and governance patterns in enterprise multi-agent workflows. Presentation accepted; publication pending.',
+    topics: ['Agentic AI', 'IEEE PuneCon 2026', 'Architecture', 'Accepted for Presentation'],
+    repoUrl: 'https://github.com/Sytrax1742/Aegis-Nexus',
+  },
+  {
+    id: 'punecon-32',
+    title: 'IEEE PuneCon 2026 Paper #32 — Deterministic Oceanographic NetCDF Analysis (SeaQuel)',
+    kind: 'Accepted Paper (Pending Publication)',
+    year: '2026',
+    summary:
+      'Accepted for presentation at IEEE PuneCon 2026. Evaluates neuro-symbolic query planning and read-only SQLite execution for ARGO float datasets. Presentation accepted; publication pending.',
+    topics: ['SeaQuel', 'IEEE PuneCon 2026', 'NetCDF', 'Accepted for Presentation'],
+    repoUrl: 'https://github.com/Pswaikar1742/SeaQuel',
+  },
   {
     id: 'kubegreen-study',
     title: 'KubeGreen Practical Evaluation',

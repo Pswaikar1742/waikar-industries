@@ -155,15 +155,26 @@ export const ProfessionalSections: React.FC<ProfessionalSectionsProps> = ({
               </a>
 
               {PROFILE.links.resumeUrl ? (
-                <a
-                  href={PROFILE.links.resumeUrl}
-                  download="Prathmesh_Waikar_Resume.pdf"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-[var(--gold)]/60 transition-colors"
-                  title={PROFILE.links.resumeNote}
-                >
-                  <FileText className="h-4 w-4 text-[var(--gold)]" />
-                  Download Résumé (PDF)
-                </a>
+                <>
+                  <a
+                    href={PROFILE.links.resumeUrl}
+                    download="Prathmesh_Waikar_Public_Resume.pdf"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md hover:border-[var(--gold)]/60 transition-colors"
+                    title={PROFILE.links.resumeNote}
+                  >
+                    <FileText className="h-4 w-4 text-[var(--gold)]" />
+                    Résumé — 1 page
+                  </a>
+                  {PROFILE.links.technicalResumeUrl && (
+                    <a
+                      href={PROFILE.links.technicalResumeUrl}
+                      download="Prathmesh_Waikar_Technical_Resume.pdf"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--grid)]/60 transition-colors"
+                    >
+                      Technical Résumé — 2 pages
+                    </a>
+                  )}
+                </>
               ) : (
                 <a
                   href={`mailto:${PROFILE.links.email}?subject=Resume%20Request%20%E2%80%94%20Prathmesh%20Waikar`}
