@@ -1,4 +1,12 @@
 node_modules
 dist
-.DS_Store
+.env
+.env.*
+*.pem
+*.key
 *.log
+*.tsbuildinfo
+.DS_Store
+test-results
+playwright-report
+.vite

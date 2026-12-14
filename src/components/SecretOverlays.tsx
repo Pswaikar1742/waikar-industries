@@ -279,15 +279,21 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               />
             </div>
 
-            <div className="rounded-xl bg-white/[0.03] p-4">
-              <h3 className="font-display text-sm font-semibold text-[var(--vice)] mb-1">
-                Why This Portfolio Was Rebuilt
-              </h3>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                The previous prototype bundled four heavy `.glb` 3D scenes and a first-person camera
-                controller. Rebuilding around editorial photography and a lightweight SVG/CSS Atlas
-                keeps load times fast while preserving the cinematic spirit.
-              </p>
+            <div className="grid gap-4 sm:grid-cols-2 items-center rounded-xl bg-white/[0.03] p-4">
+              <div>
+                <h3 className="font-display text-sm font-semibold text-[var(--vice)] mb-1">
+                  Historical Portfolio Prototype (KameHouse)
+                </h3>
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
+                  Earlier interactive 3D/WebGL portfolio exploration that evolved into this
+                  lightweight Vice City After Dark architecture.
+                </p>
+              </div>
+              <img
+                src="/assets/images/kamehouse-preview.webp"
+                alt="Historical KameHouse portfolio prototype preview"
+                className="rounded-lg border border-white/10 w-full object-cover"
+              />
             </div>
 
             <div className="rounded-xl bg-white/[0.03] p-4">
