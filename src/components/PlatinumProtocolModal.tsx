@@ -12,6 +12,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Sparkles,
+  Radio,
+  Pause,
 } from 'lucide-react';
 import { useDiscovery } from '../context/DiscoveryContext';
 
@@ -26,6 +28,10 @@ export const PlatinumProtocolModal: React.FC = () => {
     soundEnabled,
     toggleSound,
     reducedMotion,
+    radioPlaying,
+    currentRadioTrack,
+    toggleRadio,
+    nextRadioTrack,
   } = useDiscovery();
 
   const [stage, setStage] = useState<FinaleStage>('mission');
@@ -173,6 +179,14 @@ export const PlatinumProtocolModal: React.FC = () => {
                 </p>
               </div>
 
+              <div className="overflow-hidden rounded-xl border border-[var(--gold)]/30 bg-[#080A0F]">
+                <img
+                  src="/assets/images/platinum-protocol-complete.webp"
+                  alt="Mission Complete — The Architect — 40/40 Discovered"
+                  className="mx-auto max-h-64 w-full object-contain"
+                />
+              </div>
+
               <div className="grid gap-3 sm:grid-cols-3 font-mono-tech text-xs">
                 <div className="rounded-xl border border-[var(--grid)]/30 bg-white/[0.03] p-4">
                   <span className="text-[var(--muted)]">DISCOVERIES</span>
@@ -219,9 +233,9 @@ export const PlatinumProtocolModal: React.FC = () => {
             {/* Cinematic Vice City Sunset Banner */}
             <div className="relative overflow-hidden border-b border-white/10">
               <img
-                src="/assets/images/miami-sunset-hero.webp"
+                src="/assets/images/vicecity-convertible.webp"
                 alt="Vice City coastal sunset"
-                className="h-52 sm:h-60 w-full object-cover object-center opacity-75"
+                className="h-52 sm:h-60 w-full object-cover object-center opacity-80"
               />
               <div
                 aria-hidden="true"
@@ -291,8 +305,7 @@ export const PlatinumProtocolModal: React.FC = () => {
                       Finale Reward — Music Enthusiast Archive
                     </h3>
                     <p className="mt-1 text-xs text-[var(--muted)]">
-                      5,116 songs & Spotify Wrapped archive. User-controlled audio & authorized
-                      YouTube player below.
+                      5,116 songs, 67,037 minutes & site-wide Vice FM Radio unlocked in the navbar.
                     </p>
                   </div>
                   <button
@@ -313,7 +326,31 @@ export const PlatinumProtocolModal: React.FC = () => {
                   </button>
                 </div>
 
+                <div className="overflow-hidden rounded-xl border border-white/10 bg-[#080A0F]">
+                  <img
+                    src="/assets/images/platinum-music-card.webp"
+                    alt="Beyond the Code — The Music Enthusiast Wrapped 2025"
+                    loading="lazy"
+                    className="w-full object-cover"
+                  />
+                </div>
+
                 <div className="flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    onClick={toggleRadio}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--grid)] px-3.5 py-2 text-xs font-semibold text-[#080A0F] hover:opacity-90"
+                  >
+                    {radioPlaying ? <Pause className="h-3.5 w-3.5" /> : <Radio className="h-3.5 w-3.5" />}
+                    {radioPlaying ? `Pause Radio: ${currentRadioTrack.title}` : 'Play Site Radio (9 Tracks)'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextRadioTrack}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs text-[var(--text)] hover:border-[var(--vice)]"
+                  >
+                    Next Track
+                  </button>
                   {soundEnabled ? (
                     <button
                       type="button"
@@ -381,16 +418,22 @@ export const PlatinumProtocolModal: React.FC = () => {
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-3 gap-2.5">
                   <img
                     src="/assets/images/spotify-wrapped-1.webp"
-                    alt="Spotify Wrapped — 5,116 songs archive"
+                    alt="Spotify Wrapped — Top Artists & 67,037 Minutes Listened"
                     loading="lazy"
                     className="rounded-lg border border-white/10 w-full object-cover"
                   />
                   <img
                     src="/assets/images/spotify-wrapped-2.webp"
-                    alt="Spotify Wrapped — Top song listening stats"
+                    alt="Spotify Wrapped — Top Artist & Top Album"
+                    loading="lazy"
+                    className="rounded-lg border border-white/10 w-full object-cover"
+                  />
+                  <img
+                    src="/assets/images/spotify-wrapped-3.webp"
+                    alt="Spotify Wrapped — Listening Age & Aux Duty"
                     loading="lazy"
                     className="rounded-lg border border-white/10 w-full object-cover"
                   />

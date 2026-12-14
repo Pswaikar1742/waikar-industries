@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { X, Sparkles, ShieldAlert, Save, DoorOpen } from 'lucide-react';
+import { X, Sparkles, ShieldAlert, Save, DoorOpen, Radio, Play, Pause, SkipBack, SkipForward } from 'lucide-react';
 import { useDiscovery, type SectorId } from '../context/DiscoveryContext';
+import { RADIO_TRACKS } from '../data/radio';
 
 const PIANO_NOTES = [
   { key: 'C', label: 'Projects', sector: '01' as SectorId, freq: 261.63 },
@@ -23,6 +24,13 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
     unlockEgg,
     winterMode,
     setWinterMode,
+    radioPlaying,
+    radioTrackIndex,
+    currentRadioTrack,
+    toggleRadio,
+    selectRadioTrack,
+    nextRadioTrack,
+    prevRadioTrack,
   } = useDiscovery();
   const [savedStamp, setSavedStamp] = useState<string | null>(null);
   const [station, setStation] = useState<'Wave 103' | 'Fever 105' | 'Flash FM'>('Wave 103');
@@ -347,13 +355,88 @@ export const SecretOverlays: React.FC<{ onNavigateSector: (id: SectorId) => void
               />
             </div>
 
+            {/* Exclusive Dev Room Looping Radio Deck */}
+            <div className="rounded-xl border border-[var(--vice)]/35 bg-[#090C14] overflow-hidden">
+              <div className="relative h-28 w-full overflow-hidden">
+                <img
+                  src="/assets/images/vicefm-dashboard-night.webp"
+                  alt="Vice FM car dashboard equalizer"
+                  className="h-full w-full object-cover opacity-75"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#090C14] via-[#090C14]/50 to-transparent"
+                />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--vice)]">
+                      <Radio className="h-3.5 w-3.5" /> Exclusive Dev Room Radio • Loop All
+                    </span>
+                    <p className="font-display text-sm font-semibold text-white truncate">
+                      {currentRadioTrack.title}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={prevRadioTrack}
+                      className="rounded-lg border border-white/15 bg-black/50 p-1.5 text-white hover:border-[var(--vice)]"
+                      aria-label="Previous radio track"
+                    >
+                      <SkipBack className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleRadio}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--vice)] px-3 py-1.5 text-xs font-semibold text-[#080A0F] hover:opacity-90"
+                      aria-label={radioPlaying ? 'Pause Dev Room Radio' : 'Play Dev Room Radio'}
+                    >
+                      {radioPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                      {radioPlaying ? 'Pause' : 'Play'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextRadioTrack}
+                      className="rounded-lg border border-white/15 bg-black/50 p-1.5 text-white hover:border-[var(--vice)]"
+                      aria-label="Next radio track"
+                    >
+                      <SkipForward className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="grid gap-1.5 p-3 sm:grid-cols-3">
+                {RADIO_TRACKS.map((track, idx) => {
+                  const active = idx === radioTrackIndex;
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => selectRadioTrack(idx)}
+                      className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] transition-colors ${
+                        active
+                          ? 'bg-[var(--vice)]/20 text-[var(--vice)] border border-[var(--vice)]/40 font-semibold'
+                          : 'bg-white/[0.03] text-[var(--muted)] hover:text-[var(--text)]'
+                      }`}
+                    >
+                      <span className="truncate pr-2">
+                        {idx + 1}. {track.title}
+                      </span>
+                      <span className="font-mono-tech text-[10px] opacity-70">{track.durationLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="rounded-xl border border-[var(--gold)]/25 bg-[var(--gold)]/[0.04] p-4">
               <h3 className="font-display text-sm font-semibold text-[var(--gold)] mb-1">
                 40/40 Grand Finale — The Platinum Protocol
               </h3>
               <p className="text-xs text-[var(--muted)] leading-relaxed">
                 Discovering all 40 active Easter eggs unlocks The Platinum Protocol: a mission
-                completion sequence, Vice City sunset credits, and the Music Enthusiast archive.
+                completion sequence, Vice City sunset credits, and a site-wide Radio button across
+                the entire portfolio.
               </p>
             </div>
 

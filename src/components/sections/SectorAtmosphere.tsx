@@ -2,10 +2,23 @@ import React from 'react';
 import { useDiscovery, type SectorId } from '../../context/DiscoveryContext';
 
 const VICE_TEXTURES: Partial<Record<SectorId, string>> = {
-  '01': '/assets/images/miami-aerial-night.webp',
-  '03': '/assets/images/boulevard-neon.webp',
+  '01': '/assets/images/miami-bay-aerial-sunset.webp',
+  '02': '/assets/images/ocean-drive-cars-neon.webp',
+  '03': '/assets/images/colony-hotel-neon.webp',
+  '04': '/assets/images/oceanview-hotel-night.webp',
   '05': '/assets/images/datacenter-racks.webp',
-  '07': '/assets/images/ocean-drive-neon.webp',
+  '06': '/assets/images/vice-palms-reflection.webp',
+  '07': '/assets/images/vicecity-street-neon.webp',
+};
+
+const RETRO_2002_TEXTURES: Partial<Record<SectorId, string>> = {
+  '01': '/assets/images/vicecity-convertible.webp',
+  '02': '/assets/images/vicefm-dashboard-sunset.webp',
+  '03': '/assets/images/vice-2002-palms.webp',
+  '04': '/assets/images/oceanview-hotel-night.webp',
+  '05': '/assets/images/vicefm-dashboard-night.webp',
+  '06': '/assets/images/vicecity-street-neon.webp',
+  '07': '/assets/images/boulevard-neon.webp',
 };
 
 export const SectorAtmosphere: React.FC<{ sectorId: SectorId }> = ({ sectorId }) => {
@@ -14,13 +27,13 @@ export const SectorAtmosphere: React.FC<{ sectorId: SectorId }> = ({ sectorId })
 
   const textureUrl =
     theme === '2002'
-      ? isAlt
-        ? '/assets/images/vice-2002-palms.webp'
-        : '/assets/images/boulevard-neon.webp'
+      ? RETRO_2002_TEXTURES[sectorId] ?? '/assets/images/vice-2002-palms.webp'
       : theme === 'lux'
       ? '/assets/images/lux-piano.webp'
       : theme === 'grid'
-      ? '/assets/backgrounds/atlas-grid.svg'
+      ? isAlt
+        ? '/assets/images/tron-grid-horizon.webp'
+        : '/assets/backgrounds/atlas-grid.svg'
       : theme === 'upside-down'
       ? '/assets/images/lost-memories-forest.webp'
       : VICE_TEXTURES[sectorId];

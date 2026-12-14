@@ -164,17 +164,28 @@ try {
     await page.getByRole('button', { name: new RegExp(`^${sec}\\s`) }).click();
   }
 
-  // Assert 39/40: Secret Developer Room is UNLOCKED (>=7), but The Platinum Protocol is LOCKED
+  // Assert 39/40: Secret Developer Room is UNLOCKED (>=7), Dev Room Radio is exclusive there, Site Radio is locked, Platinum Protocol is LOCKED
   const label39 = await page.getByRole('button', { name: /Explorer Trophies/i }).getAttribute('aria-label');
   assert.match(label39 || '', /39 of 40 discovered/, `Expected 39/40 discovered, got: ${label39}`);
+  assert.equal(await page.getByRole('button', { name: 'Site-wide Vice FM Radio' }).count(), 0, 'Site-wide Radio must remain locked at 39/40');
   await page.getByRole('button', { name: /Explorer Trophies/i }).click();
   await page.waitForSelector('text=Secret Developer Room (UNLOCKED)');
   await page.waitForSelector('text=The Platinum Protocol (39/40 discoveries)');
+  await page.getByRole('button', { name: /Enter Room/i }).click();
+  await page.waitForSelector('text=Exclusive Dev Room Radio');
+  // Verify Dev Room Radio: Play, Next, Prev, Pause
+  await page.getByRole('button', { name: 'Play Dev Room Radio' }).click();
+  await page.getByRole('button', { name: 'Pause Dev Room Radio' }).waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Next radio track' }).click();
+  await page.waitForSelector('text=Run Away With Me');
+  await page.getByRole('button', { name: 'Previous radio track' }).click();
+  await page.waitForSelector('text=My Only Vice');
+  await page.getByRole('button', { name: 'Pause Dev Room Radio' }).click();
+  await page.getByRole('button', { name: 'Play Dev Room Radio' }).waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
 
-  // Verify 40th discovery (Sector 08) unlocks & auto-launches The Platinum Protocol
+  // Verify 40th discovery (Sector 08) unlocks & auto-launches The Platinum Protocol + unlocks Site-wide Radio
   await page.getByRole('button', { name: /^08\s/ }).click();
-  // Wait for Platinum Protocol dialog (with reduced-motion already toggled on earlier, it opens in finale stage; toggle reduced-motion off first or test replay)
   const finaleDialog = page.getByRole('dialog', { name: /The Platinum Protocol/i });
   await finaleDialog.waitFor({ state: 'visible' });
 
@@ -184,8 +195,10 @@ try {
   await finaleDialog.getByRole('button', { name: /Skip Sequence/i }).click();
   await finaleDialog.getByText(/Vice City After Dark — Complete/i).waitFor({ state: 'visible' });
   await finaleDialog.getByText(/End Credits \/\/ Waikar Industries/i).waitFor({ state: 'visible' });
+  assert.equal(await page.getByRole('button', { name: 'Site-wide Vice FM Radio' }).count(), 1, 'Site-wide Radio must unlock at 40/40');
 
-  // Audio controls: Synth must be muted initially, then enabled when unmuted; YouTube embed loads only on click
+  // Audio controls: Mute -> Synth Muted, Unmute -> Play Finale Synth; YouTube embed loads only on click
+  await finaleDialog.getByRole('button', { name: /Mute audio cues/i }).click();
   await finaleDialog.getByRole('button', { name: /Synth Muted/i }).waitFor({ state: 'visible' });
   await finaleDialog.getByRole('button', { name: /Unmute audio cues/i }).click();
   await finaleDialog.getByRole('button', { name: /Play Finale Synth/i }).waitFor({ state: 'visible' });
@@ -203,8 +216,16 @@ try {
   assert.match(finalLabel || '', /40 of 40 discovered/, `Expected 40/40 discovered, got: ${finalLabel}`);
   assert.equal(await finaleDialog.count(), 0, 'Finale must not auto-reopen on reload once seen');
 
-  // Verify Theme Switching across all 5 themes in Professional Mode with zero overflow
+  // Verify Site-Wide Radio persists across navigation & mode switching, and pauses on mute
+  const siteRadioBtn = page.getByRole('button', { name: 'Site-wide Vice FM Radio' });
+  await siteRadioBtn.click();
+  assert.equal(await siteRadioBtn.getAttribute('aria-pressed'), 'true', 'Site-wide Radio must start playing');
   await page.getByRole('button', { name: 'Professional', exact: true }).click();
+  assert.equal(await siteRadioBtn.getAttribute('aria-pressed'), 'true', 'Site-wide Radio must persist across mode switch');
+  await page.getByRole('button', { name: /Mute sound cues/i }).click();
+  assert.equal(await siteRadioBtn.getAttribute('aria-pressed'), 'false', 'Muting sound must pause Site-wide Radio');
+
+  // Verify Theme Switching across all 5 themes in Professional Mode with zero overflow
   for (const [cmd, expectedTheme] of [
     ['2002', '2002'],
     ['LUX', 'lux'],
